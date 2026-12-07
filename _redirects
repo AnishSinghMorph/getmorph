@@ -1,0 +1,7 @@
+# Netlify redirects. vercel.json and .htaccess are ignored here, so the
+# misspelling redirects for the air show page need restating in this format.
+/aeroshowexperience   /aero-show-experience   301
+/aeroshow             /aero-show-experience   301
+/aero-show            /aero-show-experience   301
+/aero-india           /aero-show-experience   301
+/aero-india-2027      /aero-show-experience   301

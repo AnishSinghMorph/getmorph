@@ -1,0 +1,218 @@
+[
+  {
+    "slug": "baxter-experiences",
+    "client": "Baxter",
+    "scope": "Experiences",
+    "place": "Bengaluru",
+    "video": "t2VRKmE_jAs",
+    "service": "experience-centers",
+    "image": "/stills/work-1.webp"
+  },
+  {
+    "slug": "rmz-ecoworld-30-experiences",
+    "client": "RMZ Ecoworld 30",
+    "scope": "Experiences",
+    "place": "Bengaluru",
+    "video": "ygWE5RAKmsM",
+    "service": "experience-centers",
+    "image": "/stills/work-2.webp"
+  },
+  {
+    "slug": "business-sweden-space-experiences",
+    "client": "Business Sweden",
+    "scope": "Space & Experiences",
+    "place": "Delhi",
+    "video": "3L84RIGT1qc",
+    "service": "experience-centers",
+    "image": "/stills/work-3.webp"
+  },
+  {
+    "slug": "tata-elxsi-experiences",
+    "client": "Tata Elxsi",
+    "scope": "Experiences",
+    "place": "Bengaluru",
+    "video": "bsy6-iSL6MA",
+    "service": "experience-centers",
+    "image": "/stills/work-4.webp"
+  },
+  {
+    "slug": "wipro-silicon-valley-innovation-centre",
+    "client": "Wipro",
+    "scope": "Silicon Valley Innovation Centre",
+    "place": "California",
+    "video": "ZWbDoDyjpTU",
+    "service": "experience-centers",
+    "image": "/stills/work-5.webp"
+  },
+  {
+    "slug": "mall-of-asia-abstract",
+    "client": "Mall Of Asia",
+    "scope": "Abstract",
+    "place": "Bengaluru",
+    "video": "xLHhSmBTKas",
+    "service": "immersive-experiences",
+    "image": "/stills/work-6.webp"
+  },
+  {
+    "slug": "mall-of-asia-nature",
+    "client": "Mall Of Asia",
+    "scope": "Nature",
+    "place": "Bengaluru",
+    "video": "zx0-oBEa-2E",
+    "service": "immersive-experiences",
+    "image": "/stills/work-7.webp"
+  },
+  {
+    "slug": "bangalore-airport-dynamic",
+    "client": "Bangalore Airport",
+    "scope": "Dynamic",
+    "place": "Bengaluru",
+    "video": "U3YfI6lSyk8",
+    "service": "immersive-experiences",
+    "image": "/stills/work-8.webp"
+  },
+  {
+    "slug": "wipro-brand-experience-centre",
+    "client": "Wipro",
+    "scope": "Brand Experience Centre ",
+    "place": "Bengaluru",
+    "video": "bReEBY_qPB8",
+    "service": "phygital-experiences",
+    "image": "/stills/work-9.webp"
+  },
+  {
+    "slug": "herbalife-interactive-cycling-experience",
+    "client": "Herbalife",
+    "scope": "Interactive Cycling Experience",
+    "place": "Bengaluru",
+    "video": "YWtDtmT7xY4",
+    "service": "phygital-experiences",
+    "image": "/stills/work-10.webp"
+  },
+  {
+    "slug": "international-airport-ipl-cricket-mania",
+    "client": "International Airport",
+    "scope": "IPL Cricket Mania",
+    "place": "Bengaluru",
+    "video": "dBgzWE2AO_M",
+    "service": "phygital-experiences",
+    "image": "/stills/work-11.webp"
+  },
+  {
+    "slug": "blr-pulse-app-promotion",
+    "client": "BLR Pulse",
+    "scope": "App Promotion",
+    "place": "Bengaluru",
+    "video": "GtbWJoEJQDc",
+    "service": "phygital-experiences",
+    "image": "/stills/work-12.webp"
+  },
+  {
+    "slug": "glance-website",
+    "client": "Glance",
+    "scope": "Website",
+    "place": "Bengaluru",
+    "video": "xB6sNPw_W3E",
+    "service": "interactive-applications",
+    "image": "/stills/work-13.webp"
+  },
+  {
+    "slug": "liphue-smart-mirror-ecommerce",
+    "client": "Liphue",
+    "scope": "Smart Mirror & Ecommerce",
+    "place": "Hyderabad",
+    "video": "7KFArNfgaxM",
+    "service": "interactive-applications",
+    "image": "/stills/work-14.webp"
+  },
+  {
+    "slug": "astrazeneca-virtual-reality",
+    "client": "AstraZeneca",
+    "scope": "Virtual Reality",
+    "place": "Dubai",
+    "video": "eRNI9VhUiwM",
+    "service": "immersive-experiences",
+    "image": "/stills/work-15.webp"
+  },
+  {
+    "slug": "infosys-bpm-virtual-onboarding",
+    "client": "Infosys BPM",
+    "scope": "Virtual Onboarding",
+    "place": "Bengaluru",
+    "video": "90aSJxtVq6s",
+    "service": "interactive-applications",
+    "image": "/stills/work-16.webp"
+  },
+  {
+    "slug": "etihad-etihad-guest",
+    "client": "Etihad",
+    "scope": "Etihad Guest",
+    "place": "UAE",
+    "video": "NsewLwPLYjc",
+    "service": "ai-film-production",
+    "image": "/stills/work-17.webp"
+  },
+  {
+    "slug": "wipro-5g-connectivity",
+    "client": "Wipro",
+    "scope": "5G Connectivity",
+    "place": "MWC",
+    "video": "eOMQkwPRoTE",
+    "service": "ai-film-production",
+    "image": "/stills/work-18.webp"
+  },
+  {
+    "slug": "adnic-automation-anywhere-testimonial-video",
+    "client": "ADNIC",
+    "scope": "Automation Anywhere - Testimonial Video",
+    "place": "Abu Dhabi",
+    "video": "iUpvgT48WQo",
+    "service": "ai-film-production",
+    "image": "/stills/work-19.webp"
+  },
+  {
+    "slug": "v-guard-product-video",
+    "client": "V-Guard",
+    "scope": "Product Video",
+    "place": "India",
+    "video": "yOfk6ZxQyG4",
+    "service": "ai-film-production",
+    "image": "/stills/work-20.webp"
+  },
+  {
+    "slug": "multiple-gitex",
+    "client": "Multiple",
+    "scope": "GITEX",
+    "place": "Dubai",
+    "video": "bTpxQyGx-w4",
+    "service": "phygital-experiences",
+    "image": "/stills/work-21.webp"
+  },
+  {
+    "slug": "sgp-ces-las-vegas",
+    "client": "SGP",
+    "scope": "CES Las Vegas",
+    "place": "Hyderabad",
+    "video": "QIH-AE-RgHc",
+    "service": "phygital-experiences",
+    "image": "/stills/work-22.webp"
+  },
+  {
+    "slug": "alfanar-middle-east-electricity",
+    "client": "Alfanar",
+    "scope": "Middle East Electricity ",
+    "place": "Dubai",
+    "video": "BCb_1dKBvxs",
+    "service": "phygital-experiences",
+    "image": "/stills/work-23.webp"
+  },
+  {
+    "slug": "informa-arab-health",
+    "client": "Informa",
+    "scope": "Arab Health",
+    "place": "Dubai",
+    "video": "oZ61D1xCTxE",
+    "service": "phygital-experiences",
+    "image": "/stills/work-24.webp"
+  }
+]

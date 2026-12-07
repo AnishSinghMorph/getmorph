@@ -1,0 +1,579 @@
+{
+  "series": [
+    {
+      "name": "SolidCore Series",
+      "description": "High Refresh Rate, High Brightness, Long Life",
+      "sizes": ["Indoor - 0.9mm to 2.5mm", "Outdoor - 2.5mm to 15mm"],
+      "image": "/collection-media/Ultraseries.webp"
+    },
+    {
+      "name": "FlexiCore Series",
+      "description": "The Flexible LED",
+      "sizes": ["Indoor - 1.25mm to 4mm"],
+      "image": "/collection-media/Flexi.webp"
+    },
+    {
+      "name": "ClearMesh Series",
+      "description": "The Transparent Mesh LED",
+      "sizes": ["Outdoor - 2.6mm to 15mm"],
+      "image": "/collection-media/ClearMesh.webp"
+    },
+    {
+      "name": "ClearGrip Series",
+      "description": "The Transparent Stick-On LED",
+      "sizes": ["Indoor - 3.9mm to 15mm"],
+      "image": "/collection-media/ClearGrip.webp"
+    },
+    {
+      "name": "HoloFusion Series",
+      "description": "The Holographic LED",
+      "sizes": ["Indoor - 3.9mm to 15mm"],
+      "image": "/collection-media/Holofusion.webp"
+    }
+  ],
+  "warranty": [
+    {
+      "title": "Our Commitment to Quality",
+      "body": "Quality isn't just a goal – it's a fundamental principle ingrained in everything we do. From the selection of raw materials to the final product assembly, every step of our manufacturing process is meticulously executed to ensure the highest standards of quality and reliability.",
+      "image": "/collection-media/w_1.webp"
+    },
+    {
+      "title": "Expert In-House Service Team",
+      "body": "Our dedicated in-house service team is comprised of highly skilled technicians and engineers who are committed to providing exceptional support to our customers. With extensive training and expertise, they ensure that our LED products are always operating at peak performance.",
+      "image": "/collection-media/w_2.webp"
+    },
+    {
+      "title": "Guaranteed Zero Downtime",
+      "body": "We understand the importance of uptime for your business. That's why we guarantee zero downtime through our proactive maintenance and timely checks. Our service team is equipped with chip-level repair capabilities to quickly address any issues that may arise.",
+      "image": "/collection-media/w_3.webp"
+    },
+    {
+      "title": "Real-Time Cloud Monitoring",
+      "body": "With our advanced cloud monitoring system, we provide real-time oversight of your LED displays. This allows us to proactively identify and address any potential issues, ensuring smooth operation and peace of mind for our customers.",
+      "image": "/collection-media/w_4.webp"
+    }
+  ],
+  "uses": [
+    "Storefronts",
+    "Building Façades",
+    "DOOH and Media",
+    "Art Installations",
+    "Technovation Centers",
+    "Engagement Experiences",
+    "Office Spaces",
+    "Events",
+    "Shopping Malls",
+    "Airports",
+    "Bus Terminal",
+    "Railway Stations"
+  ],
+  "concept": [
+    {
+      "title": "Concept",
+      "body": "Crafting innovative ideas and strategies to engage audiences and deliver impactful messages.",
+      "image": "/collection-media/Concept.webp"
+    },
+    {
+      "title": "Media",
+      "body": "Providing diverse digital display solutions for distributing content and reaching target audiences effectively.",
+      "image": "/collection-media/Media.webp"
+    },
+    {
+      "title": "Content",
+      "body": "Creating engaging and compelling material to convey the messages and captivate audiences.",
+      "image": "/collection-media/Content.webp"
+    }
+  ],
+  "capabilities": [
+    {
+      "title": "Digital brochures & catalogues",
+      "body": "No print, no photocopies, no boxes shipped home. Visitors take the whole catalogue with them and you keep the contact record."
+    },
+    {
+      "title": "3D, live-action & AI-driven films",
+      "body": "Original films built for the wall they play on - from platform reveals to capability stories that hold a crowd on a busy show floor."
+    },
+    {
+      "title": "Holographic & anamorphic content",
+      "body": "Depth without headsets. Anamorphic corner displays and holographic reveals that pull footfall from across the hall."
+    },
+    {
+      "title": "Interactive touch walls & smart tables",
+      "body": "Object recognition, case studies and product exploration. Place a model on the table and its story opens around it."
+    },
+    {
+      "title": "Gamified experiences",
+      "body": "Competitive, repeatable, memorable - including mind-controlled interactions that visitors queue to try twice."
+    },
+    {
+      "title": "VR, AR & mixed reality",
+      "body": "Put a visitor inside a platform that can't be parked on the stand, or overlay live systems data onto the hardware in front of them."
+    },
+    {
+      "title": "2D-to-3D stereoscopic conversion",
+      "body": "Your existing film library, rebuilt for stereoscopic display - new impact from footage you already own."
+    },
+    {
+      "title": "Custom installations & fabrication",
+      "body": "Full-scale replicas, cockpit mockups, models and large-scale structures, engineered for transport and on-site assembly."
+    }
+  ],
+  "events": [
+    {
+      "title": "DRDO",
+      "event": "Aero India 2025",
+      "body": "Working with DRDO, we positioned them as a leader in defence innovation through immersive visual storytelling at Aero India 2025.",
+      "video": "2gMfHcAv_-s",
+      "scope": [
+        "Virtual Reality",
+        "Event branding and theme",
+        "3D film showcasing the capabilities of the latest radar systems",
+        "330 digital posters",
+        "Product holograms",
+        "Stereoscopic 3D film"
+      ]
+    },
+    {
+      "title": "ADA",
+      "event": "Aeronautics 2047, 2026",
+      "body": "Partnering with ADA, we curated and executed a comprehensive on-ground experience that celebrated 25 years of India's Light Combat Aircraft through impactful design, content and technology.",
+      "video": "-09aEDR9X9U",
+      "scope": [
+        "Concept and theme development",
+        "Layout and on-ground logistics planning",
+        "Event branding and stage design",
+        "Set fabrication and printing",
+        "Sound systems & lighting",
+        "Content creation",
+        "Hardware and software"
+      ]
+    },
+    {
+      "title": "CII",
+      "event": "30th CII Partnership Summit, 2025",
+      "body": "At the 30th CII Partnership Summit, Visakhapatnam, we conceptualised and executed an end-to-end event experience, shaping spaces, stages and storytelling to reflect the summit's vision of Technology, Trust and Trade.",
+      "video": "k8ukYniu1jA",
+      "scope": [
+        "Concept and theme development",
+        "Layout and on-ground logistics planning",
+        "Event branding and stage design",
+        "Set fabrication and printing",
+        "Sound systems & lighting",
+        "Content creation",
+        "Hardware and software"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "title": "Full-Scale Helicopter Replica",
+      "place": "Morph Workshop, Bengaluru",
+      "image": "/collection-media/helicopter-replica-fabrication.webp",
+      "alt": "Full-scale replica helicopter under fabrication in the Morph workshop",
+      "category": "defence"
+    },
+    {
+      "title": "UAE Astronaut Programme Set",
+      "place": "MBR Space Centre, Dubai",
+      "image": "/collection-media/event-mbr-space-centre-astronaut.webp",
+      "alt": "Mohammed Bin Rashid Space Centre UAE Astronaut Programme stage and LED set built by Morph",
+      "category": "defence"
+    },
+    {
+      "title": "ASU+GSV Summit Main Stage",
+      "place": "Global Leadership Summit",
+      "image": "/collection-media/event-asu-gsv-summit-stage.webp",
+      "alt": "ASU+GSV Summit main stage with large-format curved LED backdrop built by Morph",
+      "category": "stages"
+    },
+    {
+      "title": "Armoured Vehicle Replica",
+      "place": "Defence & Security Expo",
+      "image": "/collection-media/armored-vehicle-replica-fabrication.webp",
+      "alt": "Military armoured vehicle replica being fabricated for defence exhibition",
+      "category": "defence"
+    },
+    {
+      "title": "Live at The Square",
+      "place": "ISD Sports City, Dubai",
+      "image": "/collection-media/event-live-at-the-square-dubai.webp",
+      "alt": "Live at the Square stage build with truss rig and LED backdrop at ISD Dubai, built by Morph",
+      "category": "stages"
+    },
+    {
+      "title": "VIP Hospitality Marquee",
+      "place": "Grand Banquet Pavilion, UAE",
+      "image": "/collection-media/event-luxury-marquee-banquet-pavilion.webp",
+      "alt": "VIP Hospitality Marquee with hanging chandeliers and curved LED stage built by Morph",
+      "category": "pavilions"
+    },
+    {
+      "title": "LCA Flight Simulator",
+      "place": "Interactive Cockpit Experience",
+      "image": "/collection-media/futuristic-train-cabin-render.webp",
+      "alt": "Tejas LCA flight simulator cockpit experience interior",
+      "category": "defence"
+    },
+    {
+      "title": "Pdays Festival Main Stage",
+      "place": "Dubai Festival City",
+      "image": "/collection-media/event-pdays-dubai-festival-stage.webp",
+      "alt": "Pdays Dubai festival main stage with curved lighting truss and LED screens, built by Morph",
+      "category": "stages"
+    },
+    {
+      "title": "Fighter Jet Cockpit Mockup",
+      "place": "Morph Workshop, Bengaluru",
+      "image": "/collection-media/aircraft_mockup_dehazed.webp",
+      "alt": "Aircraft cockpit mockup fabrication in progress on the workshop floor",
+      "category": "defence"
+    },
+    {
+      "title": "Grand Palace Ballroom Stage",
+      "place": "Luxury Hotel Ballroom, Dubai",
+      "image": "/collection-media/event-curved-led-stage-ballroom.webp",
+      "alt": "Curved LED screen stage production in luxury gold ballroom by Morph",
+      "category": "stages"
+    },
+    {
+      "title": "Government of Dubai Stage",
+      "place": "Official Plenary Summit, Dubai",
+      "image": "/collection-media/event-dubai-government-stage.webp",
+      "alt": "Government of Dubai conference stage with curved LED steps and backdrop, built by Morph",
+      "category": "stages"
+    },
+    {
+      "title": "Bain in Wonderland Tunnel",
+      "place": "Bain & Company Annual Gala",
+      "image": "/collection-media/event-bain-in-wonderland-entrance-tunnel.webp",
+      "alt": "Bain in Wonderland experiential marquee entrance tunnel with bulb lighting",
+      "category": "pavilions"
+    },
+    {
+      "title": "Emirates Haematology Conference",
+      "place": "7th Annual Conference, Dubai",
+      "image": "/collection-media/event-emirates-haematology-conference.webp",
+      "alt": "7th Emirates Haematology Conference stage set and LED wall in Dubai, built by Morph",
+      "category": "stages"
+    },
+    {
+      "title": "Mystery Escape Beach Stage",
+      "place": "Waterfront Event Rig, Dubai",
+      "image": "/collection-media/event-mystery-escape-beach-stage.webp",
+      "alt": "Mystery Escape outdoor beach stage with lighting truss and LED screens in Dubai, built by Morph",
+      "category": "stages"
+    },
+    {
+      "title": "MBC Gala Ballroom Showcase",
+      "place": "MBC Media Group, Dubai",
+      "image": "/collection-media/event-mbc-ramadan-gala-ballroom.webp",
+      "alt": "MBC Ramadan gala banquet ballroom with LED screens and mood lighting",
+      "category": "pavilions"
+    },
+    {
+      "title": "Aluminium Stage & Rig Structure",
+      "place": "Open-Air Corporate Grounds, Dubai",
+      "image": "/collection-media/event-outdoor-stage-rig-dubai.webp",
+      "alt": "Outdoor stage and aluminium lighting truss rig with LED screen in Dubai, built by Morph",
+      "category": "stages"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who designs and builds exhibition pavilions for Aero India?",
+      "answer": "Morph Digital Solutions designs and builds exhibition pavilions and experience centres for air shows and defence expos in India, including Aero India. We delivered work for DRDO at Aero India 2025 and for ADA on 25 Years of the Light Combat Aircraft. The full scope sits in-house: concept and design, film and 3D content, interactive technology, and physical fabrication including full-scale aircraft and vehicle replicas.",
+      "group": "faq-service"
+    },
+    {
+      "question": "When is Aero India 2027 and when should planning start?",
+      "answer": "Aero India 2027, the 16th edition, runs from 8 to 12 February 2027 at Air Force Station Yelahanka in Bengaluru. Exhibitor registration and exhibition space booking opened on 3 September 2026, so stand allocation is already under way. We recommend starting 12 to 18 weeks ahead. Custom fabrication, original film production, interactive software and simulator builds all have long lead times, and an early start is what makes formats beyond a standard booth possible.",
+      "group": "faq-service"
+    },
+    {
+      "question": "What can go inside an air show or defence expo pavilion?",
+      "answer": "Beyond panels and printed brochures: interactive touch walls and smart tables with object recognition, holographic and anamorphic displays, 3D and AI-driven films, VR, AR and mixed reality stations, gamified and mind-controlled interactions, flight simulator cockpits, and full-scale replicas of aircraft, helicopters and armoured vehicles. Digital brochures replace print entirely and capture visitor data at the same time.",
+      "group": "faq-service"
+    },
+    {
+      "question": "Can Morph build a full-scale replica fighter jet or aircraft mockup?",
+      "answer": "Yes. We run our own large-scale fabrication, and have built full-scale helicopter replicas, armoured vehicle replicas and aircraft cockpit mockups for exhibitions. Replicas are engineered for transport, on-site assembly and venue safety requirements alongside the interactive and content elements of the pavilion.",
+      "group": "faq-service"
+    },
+    {
+      "question": "Which air shows and defence exhibitions does Morph work on?",
+      "answer": "We work across aerospace and defence exhibitions in India and internationally, including Aero India in Bengaluru, DefExpo, Wings India in Hyderabad, and overseas shows such as the Dubai Airshow and Singapore Airshow. Morph operates from India with a presence in the UAE.",
+      "group": "faq-service"
+    },
+    {
+      "question": "What does an Aero India or defence expo pavilion cost?",
+      "answer": "Every pavilion is priced to its brief, so there is no standard rate. Cost depends mainly on stand size, how much is custom fabrication, the number of interactive stations, whether films are newly produced, and whether a full-scale replica or simulator is included. To get a quote, contact us at hello@getmorph.com or +91 7568 7568 00 with your show, stand size and target budget, and we'll come back with a costed proposal.",
+      "group": "faq-service"
+    },
+    {
+      "question": "Does Morph handle both the content and the physical build?",
+      "answer": "Yes. Content, technology, fabrication and installation sit under one roof, so a single team is accountable for the pavilion - design, film and 3D production, interactive software, structural fabrication, on-site installation and show-days support. That removes the coordination gaps that appear when these are split across separate vendors.",
+      "group": "faq-service"
+    },
+    {
+      "question": "What is Aero India?",
+      "answer": "Aero India is India's flagship aerospace and defence exhibition and air show, organised by the Department of Defence Production, Ministry of Defence. It combines a trade exhibition with flying displays, and brings together global aerospace and defence companies, policymakers, defence forces and international delegations. For exhibitors it functions as the primary Indian marketplace for aerospace and defence partnerships.",
+      "group": "faq-event"
+    },
+    {
+      "question": "When is Aero India 2027?",
+      "answer": "Aero India 2027 runs from 8 to 12 February 2027. It is the 16th edition. Aero India is held every two years, in odd-numbered years — the previous edition, Aero India 2025, ran from 10 to 14 February 2025.",
+      "group": "faq-event"
+    },
+    {
+      "question": "Where is Aero India held?",
+      "answer": "At Air Force Station Yelahanka in Bengaluru, Karnataka. The venue has hosted every edition, and its active runway is what allows the flying display to run alongside the exhibition halls and outdoor static display areas.",
+      "group": "faq-event"
+    },
+    {
+      "question": "Who organises Aero India?",
+      "answer": "The Department of Defence Production under the Ministry of Defence, Government of India, with the Indian Air Force, HAL and DRDO among the participating organisations. Exhibitor registration and exhibition space booking are handled through the official site, aeroindia.gov.in.",
+      "group": "faq-event"
+    },
+    {
+      "question": "Are there public days, or is it trade only?",
+      "answer": "Both. The pattern at Aero India 2025 was three business days followed by two public days: 10, 11 and 12 February were business days and 13 and 14 February were open to the public. It matters for pavilion design, because a stand has to work for scheduled buyer meetings on the business days and for high volumes of walk-up visitors on the public days.",
+      "group": "faq-event"
+    },
+    {
+      "question": "How big is Aero India?",
+      "answer": "Aero India 2025 drew around 900 exhibitors, including roughly 150 international exhibitors, alongside 26 defence ministers and 118 CEOs. At that density, being seen is a design problem rather than a presence problem — which is why the formats that pull attention from across a hall earn their cost.",
+      "group": "faq-event"
+    }
+  ],
+  "eventFacts": [
+    ["Show", "Aero India 2027 (16th edition)"],
+    ["Venue", "AFS Yelahanka, Bengaluru"],
+    ["Dates", "8–12 February 2027"],
+    ["Recommended start", "12–18 weeks out"],
+    ["Scope", "Design to installation, in-house"]
+  ],
+  "comparison": [
+    ["What it decides", "Standard booth", "Experience pavilion"],
+    [
+      "Information handover",
+      "Printed brochures and panels",
+      "Digital brochures sent to the visitor's phone, with a contact record kept"
+    ],
+    [
+      "Typical dwell time",
+      "Seconds in front of a panel",
+      "Minutes at an interactive station, simulator or film"
+    ],
+    [
+      "How product is explained",
+      "Static images and spec sheets",
+      "Object recognition, 3D films, holographic and anamorphic reveals"
+    ],
+    [
+      "Reach beyond the stand",
+      "Whoever walks past",
+      "Content built to pull footfall from across the hall"
+    ],
+    [
+      "Lead capture",
+      "Business cards collected by hand",
+      "Captured at the point of interaction, tied to what was viewed"
+    ],
+    [
+      "After the show",
+      "Boxes of leftover print",
+      "A content and software library reusable at the next show"
+    ],
+    [
+      "Lead time needed",
+      "Weeks",
+      "12–18 weeks where custom fabrication or simulators are involved"
+    ]
+  ],
+  "regionalServices": [
+    {
+      "name": "Virtual Experiences",
+      "items": [
+        "Touch and Touchless",
+        "Gesture & Motion",
+        "Immersive Web Apps",
+        "Augmented Reality",
+        "Virtual Reality",
+        "Virtual Events (Customised)",
+        "Virtual Onboarding",
+        "Virtual Tours",
+        "Web & Mobile Apps"
+      ]
+    },
+    {
+      "name": "Content Creation",
+      "items": [
+        "Live Action",
+        "VFX",
+        "2D Animation",
+        "3D Animation",
+        "Motion Design",
+        "3D Asset Creation"
+      ]
+    },
+    {
+      "name": "Experience Centres and Zones",
+      "items": [
+        "Space Design",
+        "Custom Hardware and Bespoke Applications",
+        "Mixed Reality",
+        "Holography",
+        "3D Projection Mapping",
+        "Interactive Walls/Floors",
+        "Immersive Rooms"
+      ]
+    },
+    {
+      "name": "Event Experiences",
+      "items": [
+        "Space design",
+        "Content Creation",
+        "Experience design and development",
+        "Fabrication",
+        "Hardware rentals",
+        "On Ground Support"
+      ]
+    }
+  ],
+  "regionalFilms": [
+    {
+      "name": "Virtual Experiences",
+      "films": [
+        {
+          "name": "The Digital Coach",
+          "video": "8AKm0EqsbTg"
+        },
+        {
+          "name": "Augmented Reality Smart Mirror",
+          "video": "snb7RoaFbZQ"
+        }
+      ]
+    },
+    {
+      "name": "Content Creation",
+      "films": [
+        {
+          "name": "Montage of Our Film",
+          "video": "CKecb8_l6z8"
+        },
+        {
+          "name": "Stop Motion TV Commercial",
+          "video": "2vztQ_B_Jf4"
+        },
+        {
+          "name": "An Eclectic Motion Design Video",
+          "video": "Eu6zKOBqLfk"
+        },
+        {
+          "name": "Hitech Content for Experience Centre",
+          "video": "ZWbDoDyjpTU"
+        },
+        {
+          "name": "3D Animation for Immersive Experience",
+          "video": "fHMKeBIc_4o"
+        },
+        {
+          "name": "Dubai Commercity EcoSystem Video",
+          "video": "QbkEiT1Pwmw"
+        },
+        {
+          "name": "Modon Corporate Film",
+          "video": "2LxustoucCs"
+        }
+      ]
+    },
+    {
+      "name": "Experience Centres and Zones",
+      "films": [
+        {
+          "name": "Sweden Showroom",
+          "video": "3L84RIGT1qc"
+        },
+        {
+          "name": "Smart Neb Experience",
+          "video": "pjgYyuiRQUg"
+        },
+        {
+          "name": "Arab Health Experience Zone",
+          "video": "oZ61D1xCTxE"
+        }
+      ]
+    },
+    {
+      "name": "Event Experiences",
+      "films": [
+        {
+          "name": "Gitex 2019 Dubai",
+          "video": "BHH_FIuEjcY"
+        },
+        {
+          "name": "Robert Bosch Annual Tech Event",
+          "video": "tAQlXYXznZg"
+        },
+        {
+          "name": "Taj Interactive Projection",
+          "video": "6txOQtjTh2A"
+        },
+        {
+          "name": "Alfanar Multi Experience Event Installation",
+          "video": "BCb_1dKBvxs"
+        },
+        {
+          "name": "Fewa Interactive Experiences",
+          "video": "USlOwk7uAio"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "Morph Experience Centres",
+      "href": "https://docs.google.com/presentation/d/1Z33WFMOItqiVUXY0tQ4j8kvbueougeitk9uAgc-IUWQ/edit?usp=sharing"
+    },
+    {
+      "name": "Morph Events 2023",
+      "href": "https://docs.google.com/presentation/d/1lNfbTr6IOdABF8jMGSeVjI7_loMCqUPx8OJaVZX6XnI/edit?usp=sharing"
+    },
+    {
+      "name": "Morph Creds",
+      "href": "https://docs.google.com/presentation/d/1DpHbrX2Zc5SeR1iqN-uVpnG3bbyiM0Bfvx-WYO3TGt8/edit?usp=sharing"
+    },
+    {
+      "name": "Morph Story",
+      "href": "https://docs.google.com/presentation/d/13xG8KQJ1AIpMXrDAIEjFpkM46GBW7mQrdPVSxsKlgko/edit"
+    },
+    {
+      "name": "Web portfolio",
+      "href": "https://docs.google.com/presentation/d/1r_6O1F1D4ra8jwW5-MiYAWiZs_64H-ge8gRmCXt3rYU/edit#slide=id.g25c2905b59f_2_140"
+    },
+    {
+      "name": "Morph Workfolio 2023",
+      "href": "https://docs.google.com/presentation/d/1_doeNKAUUuUIByznsC9TRSvlYknxJlPnAB9RziueGTs/edit#slide=id.g22337a931a3_0_86"
+    },
+    {
+      "name": "LED Portfolio",
+      "href": "https://docs.google.com/presentation/d/1qSYMLl0_YdKDFWGZnK0HOuiRxfK1VpPlJEuMPkMlSoI/edit?usp=sharing"
+    },
+    {
+      "name": "Immersive Cave",
+      "href": "https://docs.google.com/presentation/d/1AzHewt0Lp7LsIq9rt_2BXB7L2GXnUmDIF4ie0i7pH7w/edit#slide=id.g2452574774e_6_159"
+    },
+    {
+      "name": "Morph Showreel",
+      "href": "https://youtu.be/DXHGI9li2OU"
+    },
+    {
+      "name": "Morph events showreel",
+      "href": "https://youtu.be/_Aox3vvECGE"
+    },
+    {
+      "name": "Live shoot showreel",
+      "href": "https://youtu.be/CBwmSf03MtM"
+    }
+  ]
+}

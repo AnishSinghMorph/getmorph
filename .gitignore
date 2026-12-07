@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.DS_Store
+.env*
+/public/*.html
+/public/uae/*.html
+/public/_headers
+/public/_redirects
+/public/robots.txt
