@@ -1,6 +1,6 @@
-:HL["/getmorph/_next/static/css/8f8698c37a6c593c.css","style"]
+:HL["/getmorph/_next/static/css/148f1f4ea0b0f402.css","style"]
 :HL["/getmorph/stills/lab.webp","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"ai-powered-experience-centre","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":96,"c":"$Q2"}]]
-0:{"b":"DKXgutsNA7lQk8aISGwRV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"penUs3JtkkR40TotmCvnv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
