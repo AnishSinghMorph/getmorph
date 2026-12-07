@@ -1,0 +1,6 @@
+:HL["/getmorph/_next/static/css/3a674819f69c52f6.css","style"]
+:HL["/getmorph/stills/lab.webp","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"ai-powered-experience-centre","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"insights","h":96,"c":"$Q2"}]]
+0:{"b":"HCMLyDeJkHf-cPeMTw25S","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

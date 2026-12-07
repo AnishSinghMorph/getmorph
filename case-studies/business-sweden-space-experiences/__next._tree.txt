@@ -1,6 +1,6 @@
-:HL["/getmorph/_next/static/css/2f1c78beaacb8d16.css","style"]
+:HL["/getmorph/_next/static/css/3a674819f69c52f6.css","style"]
 :HL["/getmorph/stills/work-3.webp","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"business-sweden-space-experiences","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"case-studies","h":96,"c":"$Q2"}]]
-0:{"b":"7UrLleVtZW5hefxuGQdYU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"HCMLyDeJkHf-cPeMTw25S","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

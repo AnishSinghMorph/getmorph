@@ -1,7 +1,13 @@
-:HL["/getmorph/_next/static/css/2f1c78beaacb8d16.css","style"]
+:HL["/getmorph/_next/static/css/3a674819f69c52f6.css","style"]
 :HL["/getmorph/stills/lab.webp","image"]
 :HL["/getmorph/stills/light.webp","image"]
 :HL["/getmorph/stills/work-20.webp","image"]
+:HL["/getmorph/stills/work-3.webp","image"]
+:HL["/getmorph/stills/spatial.webp","image"]
+:HL["/getmorph/stills/work-19.webp","image"]
+:HL["/getmorph/stills/entrance.webp","image"]
+:HL["/getmorph/stills/work-10.webp","image"]
+:HL["/getmorph/stills/work-15.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"insights","h":96,"c":"$Q2"}]]
-0:{"b":"7UrLleVtZW5hefxuGQdYU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"HCMLyDeJkHf-cPeMTw25S","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

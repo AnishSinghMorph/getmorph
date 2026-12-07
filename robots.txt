@@ -29,4 +29,4 @@ User-agent: Google-Extended
 Allow: /
 
 # Sitemap files
-Sitemap: https://getmorph.com/sitemap.xml
+Sitemap: https://anishsinghmorph.github.io/getmorph/sitemap.xml

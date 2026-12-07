@@ -1,25 +1,26 @@
 1:"$Sreact.fragment"
-2:"static/chunks/app/layout-a47a5fa6442e9ceb.js"
-3:I[8761,["177","$2"],"Header"]
-4:I[7121,[],""]
-5:I[4581,[],""]
-6:I[8761,["177","$2"],"Footer"]
-7:I[6541,["177","$2"],"default"]
-c:I[484,[],"OutletBoundary"]
-d:"$Sreact.suspense"
-f:"ViewportBoundary"
-10:I[484,[],"$f"]
-12:"MetadataBoundary"
-13:I[484,[],"$12"]
-15:I[7123,[],"default",1]
-:HL["/getmorph/_next/static/css/2f1c78beaacb8d16.css","style"]
-9:X
-b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"Dubai studio"}],["$","h1",null,{"children":"Thank you."}],["$","p",null,{"children":"Your enquiry has reached the team."}],["$","a",null,{"className":"lineLink","href":"/getmorph/uae/","children":"Back to Morph UAE ↗"}]]}],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
-a:[["children",{"s":"thankyou","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qb"}]]
-8:[["children",{"s":"uae","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
-0:{"P":null,"c":["","uae","thankyou",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/getmorph/_next/static/css/2f1c78beaacb8d16.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{document.documentElement.dataset.theme=localStorage.getItem('morph-theme')||'system'}catch(e){}"}}]}],["$","body",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","$L3",null,{}],["$","main",null,{"id":"content","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"404"}],["$","h1",null,{"children":"Page not found."}],["$","a",null,{"className":"pill primary","href":"/getmorph/","children":"Back to Morph ↗"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L6",null,{}],["$","$L7",null,{}]]}]]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"7UrLleVtZW5hefxuGQdYU"}
-9:C
-11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-16:I[6869,[],"IconMark"]
-e:null
-14:[["$","title","0",{"children":"Thank you | Morph"}],["$","meta","1",{"name":"description","content":"Films, experience centres and interactive installations from Morph Digital Solutions in Bengaluru."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/getmorph/favicon.ico"}],["$","$L16","4",{}]]
+3:"static/chunks/190-5304e8a4fc4a1099.js"
+4:"static/chunks/app/layout-33822f07c07d3227.js"
+5:I[8761,["190","$3","177","$4"],"Header"]
+6:I[7121,[],""]
+7:I[4581,[],""]
+8:I[8761,["190","$3","177","$4"],"Footer"]
+9:I[6541,["190","$3","177","$4"],"default"]
+e:I[484,[],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[484,[],"$11"]
+14:"MetadataBoundary"
+15:I[484,[],"$14"]
+17:I[7123,[],"default",1]
+:HL["/getmorph/_next/static/css/3a674819f69c52f6.css","style"]
+2:T423,{"@context":"https://schema.org","@type":"Organization","@id":"https://anishsinghmorph.github.io/getmorph/#organization","name":"Morph Digital Solutions","alternateName":"Morph","url":"https://anishsinghmorph.github.io/getmorph/","description":"Creative technology, AI filmmaking and experience engineering company in Bengaluru, India.","email":"hello@getmorph.com","telephone":"+91-7568-7568-00","areaServed":["IN","AE"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["AI filmmaking","Film production","Experience centre design","Exhibition pavilion design","Immersive experiences","Interactive applications","LED displays and video walls","Film digitisation and restoration"],"sameAs":["https://www.linkedin.com/company/getmorph/","https://www.instagram.com/morph.digital.solutions/","https://www.youtube.com/@illuminum_media"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+91-7568-7568-00","email":"hello@getmorph.com","areaServed":["IN","AE"],"availableLanguage":["en"]}}b:X
+d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"Dubai studio"}],["$","h1",null,{"children":"Thank you."}],["$","p",null,{"children":"Your enquiry has reached the team."}],["$","a",null,{"className":"lineLink","href":"/getmorph/uae/","children":"Back to Morph UAE ↗"}]]}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+c:[["children",{"s":"thankyou","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qd"}]]
+a:[["children",{"s":"uae","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qc"}]]
+0:{"P":null,"c":["","uae","thankyou",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/getmorph/_next/static/css/3a674819f69c52f6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{document.documentElement.dataset.theme=localStorage.getItem('morph-theme')||'system'}catch(e){}"}}]}],["$","body",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L5",null,{}],["$","main",null,{"id":"content","children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"404"}],["$","h1",null,{"children":"Page not found."}],["$","a",null,{"className":"pill primary","href":"/getmorph/","children":"Back to Morph ↗"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L8",null,{}],["$","$L9",null,{}]]}]]}]]}],"p":false,"v":null},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"HCMLyDeJkHf-cPeMTw25S"}
+b:C
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+18:I[6869,[],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"Thank you | Morph"}],["$","meta","1",{"name":"description","content":"Films, experience centres and interactive installations from Morph Digital Solutions in Bengaluru."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/getmorph/favicon.ico"}],["$","$L18","4",{}]]

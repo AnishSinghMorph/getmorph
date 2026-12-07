@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+3:"static/chunks/190-5304e8a4fc4a1099.js"
+4:"static/chunks/app/layout-33822f07c07d3227.js"
+5:I[8761,["190","$3","177","$4"],"Header"]
+6:I[7121,[],""]
+7:I[4581,[],""]
+8:I[8761,["190","$3","177","$4"],"Footer"]
+9:I[6541,["190","$3","177","$4"],"default"]
+15:"ViewportBoundary"
+16:I[484,[],"$15"]
+17:"MetadataBoundary"
+18:I[484,[],"$17"]
+19:"$Sreact.suspense"
+1a:I[6869,[],"IconMark"]
+:HL["/getmorph/_next/static/css/3a674819f69c52f6.css","style"]
+:HL["/getmorph/stills/entrance.webp","image"]
+2:T423,{"@context":"https://schema.org","@type":"Organization","@id":"https://anishsinghmorph.github.io/getmorph/#organization","name":"Morph Digital Solutions","alternateName":"Morph","url":"https://anishsinghmorph.github.io/getmorph/","description":"Creative technology, AI filmmaking and experience engineering company in Bengaluru, India.","email":"hello@getmorph.com","telephone":"+91-7568-7568-00","areaServed":["IN","AE"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["AI filmmaking","Film production","Experience centre design","Exhibition pavilion design","Immersive experiences","Interactive applications","LED displays and video walls","Film digitisation and restoration"],"sameAs":["https://www.linkedin.com/company/getmorph/","https://www.instagram.com/morph.digital.solutions/","https://www.youtube.com/@illuminum_media"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+91-7568-7568-00","email":"hello@getmorph.com","areaServed":["IN","AE"],"availableLanguage":["en"]}}b:X
+e:X
+e:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"children":[["$","section",null,{"className":"splitHero","children":[["$","div",null,{"children":[["$","a",null,{"className":"kicker","href":"/getmorph/insights/","children":["← Insights / ","Exhibition design"]}],["$","h1",null,{"children":"Designing an immersive exhibition pavilion"}],["$","p",null,{"children":"A crowded aisle, a short conversation and an installation deadline set the design conditions for an exhibition."}]]}],["$","img",null,{"src":"/getmorph/stills/entrance.webp","alt":""}]]}],["$","div",null,{"className":"prose","children":[[["$","section","Plan for two visit lengths",{"children":[["$","h2",null,{"children":"Plan for two visit lengths"}],["$","p",null,{"children":"Give a passing visitor a clear view of the product story. Place the longer demonstration far enough inside that a group can stop without blocking the entrance."}]]}],["$","section","Rehearse with show-floor constraints",{"children":[["$","h2",null,{"children":"Rehearse with show-floor constraints"}],["$","p",null,{"children":"Run the demo with hall noise, a waiting visitor and a presenter interrupting midway. Include an offline playback route and an accessible way to try the core interaction."}]]}],["$","section","Pack for opening morning",{"children":[["$","h2",null,{"children":"Pack for opening morning"}],["$","p",null,{"children":"Label cables, spare parts and playback versions to match the installation drawing. Time a complete reset. Include venue access hours and removal in the budget alongside build and staffing."}]]}]],"$L12"]}]]}],null,"$L13"]}],"p":"$@14","v":null,"s":"$b"}}]]
+f:[["children",{"s":{"n":"slug","t":"d","k":"immersive-exhibition-pavilion","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@10","v":"$e","s":"$b"},"c":"$Q11"}]]
+c:[["children",{"s":"insights","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/getmorph/_next/static/css/3a674819f69c52f6.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{document.documentElement.dataset.theme=localStorage.getItem('morph-theme')||'system'}catch(e){}"}}]}],["$","body",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L5",null,{}],["$","main",null,{"id":"content","children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"404"}],["$","h1",null,{"children":"Page not found."}],["$","a",null,{"className":"pill primary","href":"/getmorph/","children":"Back to Morph ↗"}]]}],[]]}]}],["$","$L8",null,{}],["$","$L9",null,{}]]}]]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Designing an immersive exhibition pavilion | Morph"}],["$","meta","1",{"name":"description","content":"A crowded aisle, a short conversation and an installation deadline set the design conditions for an exhibition."}],["$","link","2",{"rel":"canonical","href":"https://anishsinghmorph.github.io/getmorph/insights/immersive-exhibition-pavilion/"}],["$","link","3",{"rel":"icon","href":"/getmorph/favicon.ico"}],["$","$L1a","4",{}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$b"}},"u":"$@1c","b":"HCMLyDeJkHf-cPeMTw25S"}
+1d:I[484,[],"OutletBoundary"]
+12:["$","a",null,{"className":"lineLink","href":"/getmorph/phygital-experiences/","children":["Phygital & Event Experiences"," ↗"]}]
+13:["$","$L1d",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]
+b:300
+1e:null
+1c:true
+b:C
+10:"$undefined"
+d:"$undefined"
+a:"$undefined"
+1b:"$undefined"
+14:"$undefined"
