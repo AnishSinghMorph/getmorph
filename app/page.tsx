@@ -146,7 +146,16 @@ export default function Home() {
             by engineering.
           </h2>
           <p>
-            We are filmmakers, designers, storytellers, software developers, technologists and experience engineers working as one integrated team in Bengaluru. We connect disciplines that usually work apart. We don’t just imagine possibilities. We build them.
+            We are filmmakers, designers, storytellers, software developers, technologists and experience engineers working as one integrated team. Our strength lies in connecting disciplines that traditionally operate independently.
+          </p>
+          <p>
+            <strong>We don’t just imagine possibilities. We build them.</strong>
+          </p>
+          <p>
+            With experience across technology, banking and financial services, healthcare, pharmaceuticals, manufacturing, aerospace, automotive, retail and hospitality, we understand how to translate complex ideas into meaningful experiences.
+          </p>
+          <p>
+            <strong>One partner. Multiple disciplines. Limitless possibilities.</strong>
           </p>
           <a className="lineLink" href={sitePath("/about/")}>
             Meet Morph ↗
@@ -187,6 +196,15 @@ export default function Home() {
             <b>↗</b>
           </a>
         ))}
+      </section>
+      <section className="section closing">
+        <span className="kicker">Creating what’s next. Together.</span>
+        <p>
+          Whether you are looking to produce a cinematic AI film, build a world-class experience centre, develop an intelligent application or create an immersive brand experience, Morph brings together the creative and technical expertise to make it happen.
+        </p>
+        <a className="pill primary" href={sitePath("/contact/")}>
+          Let’s create what’s next <span>↗</span>
+        </a>
       </section>
     </>
   );

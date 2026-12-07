@@ -50,11 +50,14 @@ export default async function Service({ params }: Params) {
             What we deliver<span>.</span>
           </h2>
         </div>
+        <div>
         <ul className="typeList">
           {s.capabilities.map((c) => (
             <li key={c}>{c}</li>
           ))}
         </ul>
+        {"outro" in s && <p className="lede wide">{s.outro}</p>}
+        </div>
       </section>
       {s.slug === "experience-centers" && <Visit />}
       {servicePages.some(page => page.parent === s.parent && page.slug !== s.slug) && (
