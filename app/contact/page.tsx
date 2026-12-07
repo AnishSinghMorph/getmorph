@@ -17,8 +17,11 @@ export default function Contact() {
         <a className="lineLink" href="mailto:hello@getmorph.com">
           hello@getmorph.com ↗
         </a>
+        <a className="lineLink" href="tel:+917568756800">
+          +91 7568 7568 00 ↗
+        </a>
         <p className="contactLinks">
-          Bengaluru, India
+          Bengaluru, India · Presence in the UAE
           <br />
           <a href="https://www.linkedin.com/company/getmorph/">
             LinkedIn

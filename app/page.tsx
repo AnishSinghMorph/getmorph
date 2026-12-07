@@ -2,6 +2,7 @@ import { sitePath } from "../lib/site";
 import { services, projects, articles } from "../lib/content";
 import Showreel from "../components/Showreel";
 import { WorkCard } from "../components/Work";
+import Clients from "../components/Clients";
 export const metadata = {
   title: { absolute: "Morph | AI Filmmaking, Experience Centres & Creative Technology" },
   description: "Morph is a Bengaluru-based AI film production and creative technology company specialising in turnkey experience centres, immersive experiences and interactive solutions.",
@@ -98,6 +99,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <Clients />
       <section className="section studio">
         <img
           loading="lazy"

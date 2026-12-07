@@ -135,6 +135,7 @@ export function Footer() {
         <div>
           <a href={sitePath("/about/")}>Bengaluru studio</a>
           <a href="mailto:hello@getmorph.com">hello@getmorph.com</a>
+          <a href="tel:+917568756800">+91 7568 7568 00</a>
         </div>
         <div>
           <a href={sitePath("/media/")}>LED catalogue</a>

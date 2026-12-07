@@ -30,7 +30,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#content" className="skip">
           Skip to content
         </a>
-        <StructuredData data={{ "@context": "https://schema.org", "@type": "Organization", "@id": absoluteUrl("/#organization"), name: "Morph Digital Solutions", alternateName: "Morph", url: absoluteUrl("/"), description: "Creative technology, AI filmmaking and experience engineering company in Bengaluru, India.", address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" } }} />
+        <StructuredData data={{ "@context": "https://schema.org", "@type": "Organization", "@id": absoluteUrl("/#organization"), name: "Morph Digital Solutions", alternateName: "Morph", url: absoluteUrl("/"), description: "Creative technology, AI filmmaking and experience engineering company in Bengaluru, India.", email: "hello@getmorph.com", telephone: "+91-7568-7568-00", areaServed: ["IN", "AE"], address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" }, knowsAbout: ["AI filmmaking", "Film production", "Experience centre design", "Exhibition pavilion design", "Immersive experiences", "Interactive applications", "LED displays and video walls", "Film digitisation and restoration"], sameAs: ["https://www.linkedin.com/company/getmorph/", "https://www.instagram.com/morph.digital.solutions/", "https://www.youtube.com/@illuminum_media"], contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: "+91-7568-7568-00", email: "hello@getmorph.com", areaServed: ["IN", "AE"], availableLanguage: ["en"] } }} />
         <Header />
         <main id="content">{children}</main>
         <Footer />
