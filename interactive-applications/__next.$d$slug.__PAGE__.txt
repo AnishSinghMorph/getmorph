@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+2:"static/chunks/app/layout-a47a5fa6442e9ceb.js"
+3:I[8761,["177","$2"],"Header"]
+4:I[7121,[],""]
+5:I[4581,[],""]
+6:I[8761,["177","$2"],"Footer"]
+7:I[6541,["177","$2"],"default"]
+14:"ViewportBoundary"
+15:I[484,[],"$14"]
+16:"MetadataBoundary"
+17:I[484,[],"$16"]
+18:"$Sreact.suspense"
+19:I[6869,[],"IconMark"]
+:HL["/getmorph/_next/static/css/2f1c78beaacb8d16.css","style"]
+:HL["/getmorph/stills/work-14.webp","image"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","section",null,{"className":"splitHero","children":[["$","div",null,{"children":[["$","span",null,{"className":"kicker","children":"Digital & AI applications"}],["$","h1",null,{"children":"Interfaces with a purpose."}],["$","p",null,{"children":"We design software that lets people explore a product, operate a space or find an answer at the point of need."}],["$","a",null,{"className":"pill primary","href":"/getmorph/contact/?service=interactive-applications","children":"Discuss a project ↗"}]]}],["$","img",null,{"src":"/getmorph/stills/work-14.webp","alt":"Digital & AI applications from the Morph archive"}]]}],["$","section",null,{"className":"section what","children":[["$","div",null,{"className":"sectionHead","children":[["$","span",null,{"className":"kicker","children":"Capabilities"}],["$","h2",null,{"children":["What we deliver",["$","span",null,{"children":"."}]]}]]}],["$","ul",null,{"className":"typeList","children":[["$","li","Conversational interfaces",{"children":"Conversational interfaces"}],["$","li","Product configurators",{"children":"Product configurators"}],["$","li","Touchscreen applications",{"children":"Touchscreen applications"}],["$","li","Real-time 3D and gamification",{"children":"Real-time 3D and gamification"}]]}]]}],false,["$","section",null,{"className":"section","children":[["$","div",null,{"className":"bar","children":[["$","h2",null,{"children":["Selected work",["$","span",null,{"children":"."}]]}],["$","a",null,{"href":"/getmorph/case-studies/?service=interactive-applications","children":"View archive ↗"}]]}],["$","div",null,{"className":"grid3","children":[["$","a","glance-website",{"className":"workCard","href":"/getmorph/case-studies/glance-website/","children":[["$","div",null,{"className":"crop","children":["$","img",null,{"style":{"viewTransitionName":"case-glance-website"},"loading":"lazy","src":"/getmorph/stills/work-13.webp","alt":"Glance — Website"}]}],["$","div",null,{"className":"cardTitle","children":[["$","h3",null,{"children":"Glance"}],["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","small",null,{"children":["Website"," · ","Bengaluru"]}]]}],["$","a","liphue-smart-mirror-ecommerce",{"className":"workCard","href":"/getmorph/case-studies/liphue-smart-mirror-ecommerce/","children":[["$","div",null,{"className":"crop","children":["$","img",null,{"style":{"viewTransitionName":"case-liphue-smart-mirror-ecommerce"},"loading":"lazy","src":"/getmorph/stills/work-14.webp","alt":"Liphue — Smart Mirror & Ecommerce"}]}],["$","div",null,{"className":"cardTitle","children":[["$","h3",null,{"children":"Liphue"}],["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","small",null,{"children":["Smart Mirror & Ecommerce"," · ","Hyderabad"]}]]}],["$","a","infosys-bpm-virtual-onboarding",{"className":"workCard","href":"/getmorph/case-studies/infosys-bpm-virtual-onboarding/","children":[["$","div",null,{"className":"crop","children":["$","img",null,{"style":{"viewTransitionName":"case-infosys-bpm-virtual-onboarding"},"loading":"lazy","src":"/getmorph/stills/work-16.webp","alt":"Infosys BPM — Virtual Onboarding"}]}],["$","div",null,{"className":"cardTitle","children":["$Le","$Lf"]}],"$L10"]}]]}]]}],"$L11",false,false],null,"$L12"]}],"p":"$@13","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"interactive-applications","s":["_not-found","_global-error","about","aero-show-experience","case-studies","concept","contact","emerging-technologies","insights","links","media","privacy","sitemap.xml","uae","warranty"]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/getmorph/_next/static/css/2f1c78beaacb8d16.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{document.documentElement.dataset.theme=localStorage.getItem('morph-theme')||'system'}catch(e){}"}}]}],["$","body",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","$L3",null,{}],["$","main",null,{"id":"content","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"404"}],["$","h1",null,{"children":"Page not found."}],["$","a",null,{"className":"pill primary","href":"/getmorph/","children":"Back to Morph ↗"}]]}],[]]}]}],["$","$L6",null,{}],["$","$L7",null,{}]]}]]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Digital & AI applications | Morph"}],["$","meta","1",{"name":"description","content":"We design software that lets people explore a product, operate a space or find an answer at the point of need."}],["$","link","2",{"rel":"canonical","href":"https://getmorph.com/interactive-applications/"}],["$","link","3",{"rel":"icon","href":"/getmorph/favicon.ico"}],["$","$L19","4",{}]]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$9"}},"u":"$@1b","b":"7UrLleVtZW5hefxuGQdYU"}
+1c:I[484,[],"OutletBoundary"]
+e:["$","h3",null,{"children":"Infosys BPM"}]
+f:["$","span",null,{"aria-hidden":"true","children":"↗"}]
+10:["$","small",null,{"children":["Virtual Onboarding"," · ","Bengaluru"]}]
+11:["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"Process"}],["$","h2",null,{"children":"From brief to delivery."}],["$","ol",null,{"className":"steps","children":[["$","li","Discovery",{"children":"Discovery"}],["$","li","Interaction design",{"children":"Interaction design"}],["$","li","Prototype",{"children":"Prototype"}],["$","li","Development",{"children":"Development"}],["$","li","Integration and testing",{"children":"Integration and testing"}]]}]]}]
+12:["$","$L1c",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]
+9:300
+1d:null
+1b:true
+9:C
+b:"$undefined"
+8:"$undefined"
+1a:"$undefined"
+13:"$undefined"

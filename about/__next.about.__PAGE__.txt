@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"static/chunks/app/layout-a47a5fa6442e9ceb.js"
+3:I[8761,["177","$2"],"Header"]
+4:I[7121,[],""]
+5:I[4581,[],""]
+6:I[8761,["177","$2"],"Footer"]
+7:I[6541,["177","$2"],"default"]
+e:I[484,[],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[484,[],"$12"]
+14:"MetadataBoundary"
+15:I[484,[],"$14"]
+16:I[6869,[],"IconMark"]
+:HL["/getmorph/_next/static/css/2f1c78beaacb8d16.css","style"]
+:HL["/getmorph/stills/work-2.webp","image"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","section",null,{"className":"splitHero","children":[["$","div",null,{"children":[["$","span",null,{"className":"kicker","children":"About Morph"}],["$","h1",null,{"children":"Creativity backed by engineering."}],["$","p",null,{"children":"We’re a Bengaluru-based creative technology studio. Our filmmakers, designers, developers and experience engineers work on the same brief from concept through installation."}]]}],["$","img",null,{"src":"/getmorph/stills/work-2.webp","alt":"Visitors exploring an interactive display at RMZ Ecoworld"}]]}],["$","section",null,{"className":"section what","children":[["$","h2",null,{"children":"One team, five disciplines."}],["$","div",null,{"className":"serviceList","children":[["$","a","ai-film-production",{"href":"/getmorph/ai-film-production/","children":[["$","strong",null,{"children":"Films & AI filmmaking"}],["$","span",null,{"children":"↗"}]]}],["$","a","experience-centers",{"href":"/getmorph/experience-centers/","children":[["$","strong",null,{"children":"Experience centres"}],["$","span",null,{"children":"↗"}]]}],["$","a","immersive-experiences",{"href":"/getmorph/immersive-experiences/","children":[["$","strong",null,{"children":"Immersive & spatial experiences"}],["$","span",null,{"children":"↗"}]]}],["$","a","interactive-applications",{"href":"/getmorph/interactive-applications/","children":[["$","strong",null,{"children":"Digital & AI applications"}],["$","span",null,{"children":"↗"}]]}],["$","a","phygital-experiences",{"href":"/getmorph/phygital-experiences/","children":[["$","strong",null,{"children":"Phygital & event experiences"}],["$","span",null,{"children":"↗"}]]}]]}]]}],["$","section",null,{"className":"section","children":[["$","h2",null,{"children":"Where we work."}],["$","p",null,{"children":"Explore enterprise, healthcare, retail and exhibition projects from Bengaluru to California and Dubai."}],["$","a",null,{"className":"lineLink","href":"/getmorph/case-studies/","children":"Open the project archive ↗"}]]}]],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+a:[["children",{"s":"about","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/getmorph/_next/static/css/2f1c78beaacb8d16.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{document.documentElement.dataset.theme=localStorage.getItem('morph-theme')||'system'}catch(e){}"}}]}],["$","body",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","$L3",null,{}],["$","main",null,{"id":"content","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"404"}],["$","h1",null,{"children":"Page not found."}],["$","a",null,{"className":"pill primary","href":"/getmorph/","children":"Back to Morph ↗"}]]}],[]]}]}],["$","$L6",null,{}],["$","$L7",null,{}]]}]]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"About the studio | Morph"}],["$","meta","1",{"name":"description","content":"Films, experience centres and interactive installations from Morph Digital Solutions in Bengaluru."}],["$","link","2",{"rel":"canonical","href":"https://getmorph.com/about/"}],["$","link","3",{"rel":"icon","href":"/getmorph/favicon.ico"}],["$","$L16","4",{}]]}]}],null]}],null]}],"p":"$@17","v":null,"s":"$9"}},"u":"$@18","b":"7UrLleVtZW5hefxuGQdYU"}
+10:null
+9:300
+18:true
+9:C
+b:"$undefined"
+8:"$undefined"
+17:"$undefined"
+11:"$undefined"

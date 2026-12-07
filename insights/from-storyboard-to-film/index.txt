@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+2:"static/chunks/app/layout-a47a5fa6442e9ceb.js"
+3:I[8761,["177","$2"],"Header"]
+4:I[7121,[],""]
+5:I[4581,[],""]
+6:I[8761,["177","$2"],"Footer"]
+7:I[6541,["177","$2"],"default"]
+d:I[484,[],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[484,[],"$10"]
+13:"MetadataBoundary"
+14:I[484,[],"$13"]
+16:I[7123,[],"default",1]
+:HL["/getmorph/_next/static/css/2f1c78beaacb8d16.css","style"]
+9:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lc",null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"from-storyboard-to-film","s":[]},"h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qb"}]]
+8:[["children",{"s":"insights","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","insights","from-storyboard-to-film",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/getmorph/_next/static/css/2f1c78beaacb8d16.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{document.documentElement.dataset.theme=localStorage.getItem('morph-theme')||'system'}catch(e){}"}}]}],["$","body",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","$L3",null,{}],["$","main",null,{"id":"content","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"404"}],["$","h1",null,{"children":"Page not found."}],["$","a",null,{"className":"pill primary","href":"/getmorph/","children":"Back to Morph ↗"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L6",null,{}],["$","$L7",null,{}]]}]]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":"$L15"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$16",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"7UrLleVtZW5hefxuGQdYU"}
+:HL["/getmorph/stills/work-20.webp","image"]
+9:C
+c:["$","article",null,{"children":[["$","section",null,{"className":"splitHero","children":[["$","div",null,{"children":[["$","a",null,{"className":"kicker","href":"/getmorph/insights/","children":["← Insights / ","AI filmmaking"]}],["$","h1",null,{"children":"From storyboard to finished film"}],["$","p",null,{"children":"A common visual brief gives live-action footage, animation and generated shots a shared point of view."}]]}],["$","img",null,{"src":"/getmorph/stills/work-20.webp","alt":""}]]}],["$","div",null,{"className":"prose","children":[[["$","section","Choose the shot",{"children":[["$","h2",null,{"children":"Choose the shot"}],["$","p",null,{"children":"Write down the subject, action, lens language and purpose of the shot. Decide what must be photographed and what can be constructed."}]]}],["$","section","Test continuity",{"children":[["$","h2",null,{"children":"Test continuity"}],["$","p",null,{"children":"Assemble a short sequence before committing to production. Check motion direction, light, character consistency and transitions between techniques."}]]}],["$","section","Finish in the edit",{"children":[["$","h2",null,{"children":"Finish in the edit"}],["$","p",null,{"children":"Review pacing, colour, sound and titles together. Prepare every required aspect ratio and check text and action inside the final crop."}]]}]],["$","a",null,{"className":"lineLink","href":"/getmorph/ai-film-production/","children":["Films & AI filmmaking"," ↗"]}]]}]]}]
+12:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+17:I[6869,[],"IconMark"]
+f:null
+15:[["$","title","0",{"children":"From storyboard to finished film | Morph"}],["$","meta","1",{"name":"description","content":"A common visual brief gives live-action footage, animation and generated shots a shared point of view."}],["$","link","2",{"rel":"canonical","href":"https://getmorph.com/insights/from-storyboard-to-film/"}],["$","link","3",{"rel":"icon","href":"/getmorph/favicon.ico"}],["$","$L17","4",{}]]

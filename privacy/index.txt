@@ -1,0 +1,24 @@
+1:"$Sreact.fragment"
+2:"static/chunks/app/layout-a47a5fa6442e9ceb.js"
+3:I[8761,["177","$2"],"Header"]
+4:I[7121,[],""]
+5:I[4581,[],""]
+6:I[8761,["177","$2"],"Footer"]
+7:I[6541,["177","$2"],"default"]
+b:I[484,[],"OutletBoundary"]
+c:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[484,[],"$e"]
+11:"MetadataBoundary"
+12:I[484,[],"$11"]
+14:I[7123,[],"default",1]
+:HL["/getmorph/_next/static/css/2f1c78beaacb8d16.css","style"]
+9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"prose","children":[["$","h1",null,{"children":"Enquiry privacy notice"}],["$","p",null,{"children":"When you send a brief through the hosted form, the form sends your contact details, service selection and message to Morph through its form provider. Morph uses these details to respond to your project enquiry."}],["$","p",null,{"children":"On the GitHub Pages version, the enquiry button opens a draft in your email app. You can review and send it there. The appearance control saves your choice on this device. Project film links open YouTube, where YouTube’s privacy settings apply."}],["$","p",null,{"children":["For questions about an enquiry you have submitted, contact"," ",["$","a",null,{"href":"mailto:hello@getmorph.com","children":"hello@getmorph.com"}],"."]}]]}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":"privacy","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","privacy",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/getmorph/_next/static/css/2f1c78beaacb8d16.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{document.documentElement.dataset.theme=localStorage.getItem('morph-theme')||'system'}catch(e){}"}}]}],["$","body",null,{"children":[["$","a",null,{"href":"#content","className":"skip","children":"Skip to content"}],["$","$L3",null,{}],["$","main",null,{"id":"content","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"section","children":[["$","span",null,{"className":"kicker","children":"404"}],["$","h1",null,{"children":"Page not found."}],["$","a",null,{"className":"pill primary","href":"/getmorph/","children":"Back to Morph ↗"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L6",null,{}],["$","$L7",null,{}]]}]]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"7UrLleVtZW5hefxuGQdYU"}
+9:C
+10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+15:I[6869,[],"IconMark"]
+d:null
+13:[["$","title","0",{"children":"Enquiry privacy notice | Morph"}],["$","meta","1",{"name":"description","content":"Films, experience centres and interactive installations from Morph Digital Solutions in Bengaluru."}],["$","link","2",{"rel":"canonical","href":"https://getmorph.com/privacy/"}],["$","link","3",{"rel":"icon","href":"/getmorph/favicon.ico"}],["$","$L15","4",{}]]
