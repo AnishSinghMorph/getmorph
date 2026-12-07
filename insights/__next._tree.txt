@@ -1,4 +1,4 @@
-:HL["/getmorph/_next/static/css/148f1f4ea0b0f402.css","style"]
+:HL["/getmorph/_next/static/css/fd1dfaa5aec80867.css","style"]
 :HL["/getmorph/stills/lab.webp","image"]
 :HL["/getmorph/stills/light.webp","image"]
 :HL["/getmorph/stills/work-20.webp","image"]
@@ -10,4 +10,4 @@
 :HL["/getmorph/stills/work-15.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"insights","h":96,"c":"$Q2"}]]
-0:{"b":"penUs3JtkkR40TotmCvnv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"1498L42prm4yg8eSvpr-W","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
