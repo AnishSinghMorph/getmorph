@@ -213,3 +213,44 @@ export const enquiry = (slug: string, project?: string) =>
   "/contact/?service=" +
   encodeURIComponent(slug) +
   (project ? "&project=" + encodeURIComponent(project) : "");
+
+// The three top-level verticals. Existing service pages sit beneath them,
+// so every service URL stays the same.
+export const verticals = [
+  {
+    name: "AI Films",
+    href: "/ai-film-production/",
+    image: "work-20",
+    line: "Cinematic AI, hybrid and live-action films for brands and enterprises.",
+    sub: [
+      ["Films & AI Filmmaking", "/ai-film-production/"],
+      ["AI video production", "/ai-video-production/"],
+      ["Corporate film production", "/film-production/"],
+      ["Film digitisation & restoration", "/film-restoration/"],
+    ],
+  },
+  {
+    name: "Experience Centres",
+    href: "/experience-centers/",
+    image: "lab",
+    line: "Turnkey centres, immersive environments and event experiences, designed and built end to end.",
+    sub: [
+      ["Corporate experience centres", "/experience-centers/"],
+      ["Innovation centres", "/innovation-centers/"],
+      ["Immersive & Spatial Experiences", "/immersive-experiences/"],
+      ["Phygital & Event Experiences", "/phygital-experiences/"],
+      ["Interactive exhibitions", "/exhibition-experiences/"],
+    ],
+  },
+  {
+    name: "Emerging Tech",
+    href: "/emerging-technologies/",
+    image: "spatial",
+    line: "Generative AI, spatial computing and intelligent applications put to practical use.",
+    sub: [
+      ["Technology library", "/emerging-technologies/"],
+      ["Digital & AI Applications", "/interactive-applications/"],
+      ["Custom simulators", "/simulators/"],
+    ],
+  },
+] as const;

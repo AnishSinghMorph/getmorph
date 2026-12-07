@@ -1,5 +1,5 @@
 import { sitePath } from "../lib/site";
-import { services, projects, articles } from "../lib/content";
+import { verticals, projects, articles } from "../lib/content";
 import Showreel from "../components/Showreel";
 import { WorkCard } from "../components/Work";
 import Clients from "../components/Clients";
@@ -26,7 +26,7 @@ export default function Home() {
               </em>
             </h1>
             <div className="mastCopy">
-              <p>We bring imagination to life through filmmaking, artificial intelligence, immersive experiences and emerging technologies.</p>
+              <p>AI films, experience centres and emerging technology for brands and enterprises worldwide.</p>
               <div className="mastActions">
                 <a className="pill primary" href={sitePath("/contact/")}>
                   Let’s talk <span>↗</span>
@@ -52,16 +52,24 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section what" id="services">
+      <section className="section what intro" aria-labelledby="intro">
         <div className="sectionHead">
-          <span className="kicker">Capabilities</span>
-          <h2>
-            What we do<span>.</span>
+          <span className="kicker">Creating what’s next</span>
+          <h2 id="intro">
+            Stories. Technology. Experiences<span>.</span>
           </h2>
-          <p className="lede">
-            From cinematic AI films to intelligent applications and fully integrated experience centres, we conceptualise, design, develop and build solutions for brands and enterprises worldwide.
+        </div>
+        <div className="introCopy">
+          <p className="introLead">
+            We bring imagination to life through filmmaking, artificial intelligence, immersive experiences and emerging technologies.
           </p>
-          <p className="lede strong">One team. From imagination to implementation.</p>
+          <p>
+            Morph is a creative technology and experience engineering company based in Bengaluru, India, working with brands and enterprises worldwide.
+          </p>
+          <p>
+            From cinematic AI films to intelligent applications and fully integrated experience centres, we conceptualise, design, develop and build solutions that transform how businesses communicate, engage and connect.
+          </p>
+          <p className="strong">One team. From imagination to implementation.</p>
           <dl className="stats">
             {[["2009", "Since"], ["1,000+", "Projects"], ["100+", "Brands"]].map(([n, l]) => (
               <div key={l}>
@@ -71,21 +79,37 @@ export default function Home() {
             ))}
           </dl>
         </div>
-        <div className="serviceList">
-          {services.map((s, i) => (
-            <a href={sitePath("/" + s.slug + "/")} key={s.slug}>
-              <img
-                src={sitePath("/stills/" + s.image + ".webp")}
-                loading="lazy"
-                alt=""
-              />
-              <em className="num">0{i + 1}</em>
-              <div>
-                <strong>{s.name}</strong>
-                <small>{s.line}</small>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </a>
+      </section>
+      <section className="section" id="services">
+        <div className="bar">
+          <div className="sectionHead">
+            <span className="kicker">What we do</span>
+            <h2>
+              Three verticals<span>.</span>
+            </h2>
+          </div>
+        </div>
+        <div className="verticals">
+          {verticals.map((v, i) => (
+            <article key={v.name}>
+              <a className="vHead" href={sitePath(v.href)}>
+                <div className="crop">
+                  <img src={sitePath("/stills/" + v.image + ".webp")} loading="lazy" alt="" />
+                </div>
+                <em className="num">0{i + 1}</em>
+                <h3>
+                  {v.name} <span aria-hidden="true">↗</span>
+                </h3>
+                <p>{v.line}</p>
+              </a>
+              <ul>
+                {v.sub.map(([name, href]) => (
+                  <li key={name}>
+                    <a href={sitePath(href)}>{name}</a>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </section>

@@ -2,7 +2,7 @@
 import { sitePath } from "../lib/site";
 
 import { useEffect, useRef, useState } from "react";
-import { services } from "../lib/content";
+import { verticals } from "../lib/content";
 
 const nav = [
   ["Work", "/case-studies/"],
@@ -108,10 +108,19 @@ export function Header() {
       )}
       {(panel === "services" || panel === "menu") && (
         <nav aria-label="More navigation" className="popover navigation">
-          {services.map((s) => (
-            <a key={s.slug} href={sitePath("/" + s.slug + "/")}>
-              {s.name} <span>↗</span>
-            </a>
+          {verticals.map((v) => (
+            <div className="navGroup" key={v.name}>
+              <a href={sitePath(v.href)}>
+                {v.name} <span>↗</span>
+              </a>
+              {v.sub
+                .filter(([, href]) => href !== v.href)
+                .map(([name, href]) => (
+                  <a className="navSub" key={href} href={sitePath(href)}>
+                    {name}
+                  </a>
+                ))}
+            </div>
           ))}
           {panel === "menu" &&
             nav.map(([n, u]) => (

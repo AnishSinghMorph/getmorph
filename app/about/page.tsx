@@ -1,5 +1,5 @@
 import { sitePath } from "../../lib/site";
-import { services } from "../../lib/content";
+import { verticals } from "../../lib/content";
 import Clients from "../../components/Clients";
 
 // Carried over from the previous getmorph.com About page.
@@ -70,11 +70,11 @@ export default function About() {
         </ul>
       </section>
       <section className="section what">
-        <h2>Five verticals.</h2>
+        <h2>Three verticals.</h2>
         <div className="serviceList">
-          {services.map((s) => (
-            <a key={s.slug} href={sitePath("/" + s.slug + "/")}>
-              <strong>{s.name}</strong>
+          {verticals.map((v) => (
+            <a key={v.name} href={sitePath(v.href)}>
+              <strong>{v.name}</strong>
               <span aria-hidden="true">↗</span>
             </a>
           ))}
