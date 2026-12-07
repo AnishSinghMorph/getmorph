@@ -42,4 +42,6 @@ for (const [source, dest] of aliases) {
 }
 await writeFile("public/_redirects", redirects.join("\n") + "\n");
 await copyFile("_headers", "public/_headers");
-await copyFile("robots.txt", "public/robots.txt");
+const origin = process.env.NEXT_PUBLIC_SITE_ORIGIN || (base === "/getmorph" ? "https://anishsinghmorph.github.io" : "https://getmorph.com");
+const robots = (await readFile("robots.txt", "utf8")).replace(/^Sitemap:.*$/m, "Sitemap: " + origin + base + "/sitemap.xml");
+await writeFile("public/robots.txt", robots);

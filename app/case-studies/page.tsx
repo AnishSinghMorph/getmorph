@@ -6,7 +6,7 @@ export const metadata = {
 export default function Work() {
   return (
     <section className="section">
-      <span className="kicker">Morph portfolio</span>
+      <span className="kicker">Ideas made real</span>
       <h1>
         Selected work<span>.</span>
       </h1>

@@ -13,7 +13,7 @@ export default function Contact() {
           <br />
           what’s next<span>.</span>
         </h1>
-        <p>Tell us about your idea, your audience and your timeline.</p>
+        <p>Whether you are planning a cinematic AI film, an experience centre or an intelligent interactive solution, tell us about your idea, your audience and your timeline.</p>
         <a className="lineLink" href="mailto:hello@getmorph.com">
           hello@getmorph.com ↗
         </a>

@@ -1,3 +1,4 @@
+import additionalGuides from "./guides.json";
 import archive from "./projects.json";
 
 export const projects = archive;
@@ -5,17 +6,22 @@ export type Project = (typeof archive)[number];
 export const services = [
   {
     slug: "ai-film-production",
-    name: "Films & AI filmmaking",
+    name: "Films & AI Filmmaking",
+    line: "Traditional, generative AI and hybrid filmmaking",
+    related: ["experience-centers", "interactive-applications"],
     short: "Film",
     title: "Powered by AI. Directed by filmmakers.",
     description:
-      "From the first storyboard to the final grade, our filmmakers combine live action, CGI and generative production.",
+      "A professional film production and generative AI filmmaking studio. Our filmmakers, creative directors and AI artists take brand films and commercials from screenplay to the final cinematic frame. A fully AI-generated film builds its images through generation. A hybrid production combines generated sequences with filmed performances, product footage or CGI.",
     image: "work-20",
     capabilities: [
       "Brand films and commercials",
       "Hybrid live action and AI",
       "3D animation and CGI",
       "Edit, sound and finishing",
+      "AI-generated commercials and character development",
+      "Multilingual versions and localisation",
+      "Product launches and enterprise case study films",
     ],
     stages: [
       "Creative brief",
@@ -27,17 +33,21 @@ export const services = [
   },
   {
     slug: "experience-centers",
-    name: "Experience centres",
+    name: "Experience Centres",
+    line: "Design, technology, content and turnkey execution",
+    related: ["immersive-experiences", "interactive-applications"],
     short: "Experience centres",
-    title: "An idea you can walk into.",
+    title: "We engineer experiences.",
     description:
-      "We turn complex businesses into spaces people can explore. Strategy, content, spatial design and audiovisual engineering come together in one visitor journey.",
+      "Morph designs and builds turnkey experience centres that turn complex business capabilities into interactive customer journeys. Visitor strategy, spatial design, software, audiovisual engineering, fabrication and installation come together in one operating brief.",
     image: "lab",
     capabilities: [
       "Executive briefing centres",
       "Innovation centres",
       "Product demonstration spaces",
       "Interactive AV and control systems",
+      "Customer, visitor and digital museum spaces",
+      "Healthcare and manufacturing exhibits",
     ],
     stages: [
       "Discovery",
@@ -49,17 +59,21 @@ export const services = [
   },
   {
     slug: "immersive-experiences",
-    name: "Immersive & spatial experiences",
+    name: "Immersive & Spatial Experiences",
+    line: "Interactive environments, simulations and extended reality",
+    related: ["experience-centers", "interactive-applications", "phygital-experiences"],
     short: "Immersive",
-    title: "Beyond the screen.",
+    title: "Beyond the screen. Beyond the ordinary.",
     description:
-      "Rooms, simulators and virtual environments that respond to the people inside them.",
+      "Rooms, simulators and virtual environments that respond to the people inside them. Real-time content, interactive technology and spatial storytelling let audiences experience products, places and possibilities, not just see them.",
     image: "spatial",
     capabilities: [
       "Projection mapping",
       "AR, VR and mixed reality",
       "Digital twins and simulators",
       "Anamorphic content",
+      "360-degree projection rooms and interactive floors",
+      "Gesture-driven installations and interactive LED",
     ],
     stages: [
       "Experience concept",
@@ -71,17 +85,21 @@ export const services = [
   },
   {
     slug: "interactive-applications",
-    name: "Digital & AI applications",
+    name: "Digital & AI Applications",
+    line: "Intelligent software and interactive solutions",
+    related: ["experience-centers", "immersive-experiences"],
     short: "Digital",
-    title: "Interfaces with a purpose.",
+    title: "Intelligence meets interaction.",
     description:
-      "We design software that lets people explore a product, operate a space or find an answer at the point of need.",
+      "We design intuitive interfaces and intelligent applications that make complex information accessible, engaging and actionable: software that lets people explore a product, operate a space or find an answer at the point of need.",
     image: "work-14",
     capabilities: [
       "Conversational interfaces",
       "Product configurators",
       "Touchscreen applications",
       "Real-time 3D and gamification",
+      "Virtual subject matter experts and sales tools",
+      "Object recognition and enterprise software",
     ],
     stages: [
       "Discovery",
@@ -93,17 +111,21 @@ export const services = [
   },
   {
     slug: "phygital-experiences",
-    name: "Phygital & event experiences",
+    name: "Phygital & Event Experiences",
+    line: "Technology-driven exhibitions and brand engagement",
+    related: ["immersive-experiences", "experience-centers", "ai-film-production"],
     short: "Events",
-    title: "Built for a live audience.",
+    title: "Physical presence. Digital possibilities.",
     description:
-      "Interactive pavilions, exhibitions and brand activations designed around what the audience sees, touches and takes away.",
+      "Interactive pavilions, exhibitions and brand activations for conferences and product launches, designed around what the audience sees, touches and takes away.",
     image: "entrance",
     capabilities: [
       "Interactive pavilions",
       "Touch walls and tables",
       "Digital product showcases",
       "Live event content",
+      "Gamified brand activations and mixed reality",
+      "Holographic displays and physical product replicas",
     ],
     stages: [
       "Audience brief",
@@ -115,10 +137,10 @@ export const services = [
   },
 ];
 
-export const articles = [
+const existingGuides = [
   {
     slug: "planning-an-experience-centre",
-    title: "What goes into an experience centre?",
+    title: "Planning an enterprise experience centre",
     topic: "Experience design",
     image: "lab",
     intro:
@@ -141,7 +163,7 @@ export const articles = [
   },
   {
     slug: "led-or-projection",
-    title: "LED wall or projection?",
+    title: "LED walls or immersive projection?",
     topic: "Emerging technologies",
     image: "light",
     intro:
@@ -164,7 +186,7 @@ export const articles = [
   },
   {
     slug: "from-storyboard-to-film",
-    title: "From storyboard to finished film",
+    title: "How professional AI films are made",
     topic: "AI filmmaking",
     image: "work-20",
     intro:
@@ -186,36 +208,7 @@ export const articles = [
     service: "ai-film-production",
   },
 ];
-export const technologies = [
-  [
-    "Generative AI",
-    "Develop and compare visual directions during film pre-production.",
-    0,
-  ],
-  [
-    "Spatial computing",
-    "Place digital information within a physical environment.",
-    2,
-  ],
-  ["Computer vision", "Use visual input to detect a change in a scene.", 3],
-  [
-    "Gesture recognition",
-    "Give a visitor touch-free control of an installation.",
-    3,
-  ],
-  ["Digital twins", "Explore a model of a physical space or system.", 2],
-  ["Real-time 3D", "Let an audience rotate, configure or navigate a scene.", 3],
-  [
-    "Advanced displays",
-    "Select display surfaces, pixel pitch and viewing geometry for the room.",
-    1,
-  ],
-  [
-    "Conversational AI",
-    "Guide a visitor through a subject using questions and follow-ups.",
-    3,
-  ],
-] as const;
+export const articles = [...existingGuides, ...additionalGuides];
 export const enquiry = (slug: string, project?: string) =>
   "/contact/?service=" +
   encodeURIComponent(slug) +

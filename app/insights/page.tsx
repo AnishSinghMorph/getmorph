@@ -7,7 +7,7 @@ export const metadata = {
 export default function Insights() {
   return (
     <section className="section">
-      <span className="kicker">Studio notes</span>
+      <span className="kicker">Ideas for what’s next</span>
       <h1>
         Insights<span>.</span>
       </h1>

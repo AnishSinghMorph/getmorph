@@ -2,7 +2,10 @@ import { sitePath } from "../lib/site";
 import { services, projects, articles } from "../lib/content";
 import Showreel from "../components/Showreel";
 import { WorkCard } from "../components/Work";
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = {
+  title: { absolute: "Morph | AI Filmmaking, Experience Centres & Creative Technology" },
+  description: "Morph is a Bengaluru-based AI film production and creative technology company specialising in turnkey experience centres, immersive experiences and interactive solutions.",
+  alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
@@ -10,7 +13,7 @@ export default function Home() {
         <div className="mastIntro">
           <div className="heroTop">
             <span className="eyebrow">
-              <i /> Creative technology studio
+              <i /> Creative technology. AI filmmaking. Experience engineering.
             </span>
             <span className="heroLoc">Bengaluru, India</span>
           </div>
@@ -22,10 +25,15 @@ export default function Home() {
               </em>
             </h1>
             <div className="mastCopy">
-              <p>Films, experience centres and interactive installations.</p>
-              <a href="#services" className="lineLink">
-                Explore our services ↓
-              </a>
+              <p>We bring imagination to life through filmmaking, artificial intelligence, immersive experiences and emerging technologies.</p>
+              <div className="mastActions">
+                <a className="pill primary" href={sitePath("/contact/")}>
+                  Let’s talk <span>↗</span>
+                </a>
+                <a href="#services" className="lineLink">
+                  Our services ↓
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -49,16 +57,24 @@ export default function Home() {
           <h2>
             What we do<span>.</span>
           </h2>
+          <p className="lede">
+            From cinematic AI films to intelligent applications and fully integrated experience centres, we conceptualise, design, develop and build solutions for brands and enterprises worldwide.
+          </p>
+          <p className="lede strong">One team. From imagination to implementation.</p>
         </div>
         <div className="serviceList">
-          {services.map((s) => (
+          {services.map((s, i) => (
             <a href={sitePath("/" + s.slug + "/")} key={s.slug}>
               <img
                 src={sitePath("/stills/" + s.image + ".webp")}
                 loading="lazy"
                 alt=""
               />
-              <strong>{s.name}</strong>
+              <em className="num">0{i + 1}</em>
+              <div>
+                <strong>{s.name}</strong>
+                <small>{s.line}</small>
+              </div>
               <span aria-hidden="true">↗</span>
             </a>
           ))}
@@ -85,20 +101,18 @@ export default function Home() {
       <section className="section studio">
         <img
           loading="lazy"
-          src={sitePath("/stills/lab.webp")}
-          alt="Touchscreen console in the Baxter experience centre"
+          src={sitePath("/stills/train.webp")}
+          alt="A fighter cockpit simulator facing a curved panoramic display"
         />
         <div>
-          <span className="kicker">The studio</span>
+          <span className="kicker">Why Morph?</span>
           <h2>
-            From first sketch
+            Creativity backed
             <br />
-            to opening day.
+            by engineering.
           </h2>
           <p>
-            Filmmakers, spatial designers, developers and AV engineers work
-            together in Bengaluru. We take a project through strategy, concept,
-            design, content, technology and build.
+            We are filmmakers, designers, storytellers, software developers, technologists and experience engineers working as one integrated team in Bengaluru. We connect disciplines that usually work apart. We don’t just imagine possibilities. We build them.
           </p>
           <a className="lineLink" href={sitePath("/about/")}>
             Meet Morph ↗
@@ -106,15 +120,29 @@ export default function Home() {
         </div>
       </section>
       <section className="section">
+        <span className="kicker">How we work</span>
+        <h2>
+          From imagination to implementation<span>.</span>
+        </h2>
+        <ol className="steps">
+          {["Strategy", "Concept", "Design", "Content", "Technology", "Build"].map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </section>
+      <section className="section">
         <div className="bar">
-          <h2>
-            Insights<span>.</span>
-          </h2>
+          <div className="sectionHead">
+            <span className="kicker">Explore what’s next</span>
+            <h2>
+                Insights<span>.</span>
+            </h2>
+          </div>
           <a className="lineLink" href={sitePath("/insights/")}>
             All insights ↗
           </a>
         </div>
-        {articles.map((a) => (
+        {articles.slice(0, 3).map((a) => (
           <a
             className="storyRow"
             key={a.slug}

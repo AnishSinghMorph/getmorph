@@ -1182,3 +1182,62 @@ html:has(dialog[open]) {
     gap: 14px;
   }
 }
+/* Home & about additions from the wireframe */
+.mastActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 18px;
+}
+.mastActions .lineLink {
+  margin-top: 0;
+}
+.lede {
+  color: var(--muted);
+  font-size: clamp(17px, 1.3vw, 20px);
+  max-width: 34ch;
+}
+.lede.strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+.serviceList .num {
+  font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+  font-style: normal;
+  min-width: 2ch;
+}
+.serviceList a > div {
+  display: grid;
+  gap: 4px;
+}
+.serviceList small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.studio > p {
+  font-size: clamp(17px, 1.4vw, 22px);
+  color: var(--muted);
+}
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-content: start;
+}
+.tags li {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+.section > .kicker + .storyRow {
+  margin-top: 24px;
+}
+.serviceList img {
+  flex-shrink: 0;
+}

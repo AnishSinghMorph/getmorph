@@ -181,8 +181,8 @@
   },
   {
     "slug": "multiple-gitex",
-    "client": "Multiple",
-    "scope": "GITEX",
+    "client": "GITEX exhibitors",
+    "scope": "Exhibition pavilions",
     "place": "Dubai",
     "video": "bTpxQyGx-w4",
     "service": "phygital-experiences",
