@@ -22,7 +22,7 @@ export default function About() {
           <span className="kicker">About Morph</span>
           <h1>Creativity backed by engineering.</h1>
           <p>
-            Morph Digital Solutions is a Bengaluru-based creative technology, AI filmmaking and experience engineering company. Our filmmakers,
+            Established in 2009, Morph Digital Solutions is a Bengaluru-based creative technology, AI filmmaking and experience engineering company with 1,000+ projects for 100+ brands. Our filmmakers,
             designers, developers and experience engineers work on the same
             brief from concept through installation.
           </p>

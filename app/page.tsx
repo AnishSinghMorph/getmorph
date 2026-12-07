@@ -62,6 +62,14 @@ export default function Home() {
             From cinematic AI films to intelligent applications and fully integrated experience centres, we conceptualise, design, develop and build solutions for brands and enterprises worldwide.
           </p>
           <p className="lede strong">One team. From imagination to implementation.</p>
+          <dl className="stats">
+            {[["2009", "Since"], ["1,000+", "Projects"], ["100+", "Brands"]].map(([n, l]) => (
+              <div key={l}>
+                <dt>{l}</dt>
+                <dd>{n}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="serviceList">
           {services.map((s, i) => (
