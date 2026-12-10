@@ -10,8 +10,8 @@ export default function Technologies() {
     <>
       <section className="splitHero">
         <div>
-          <span className="kicker">Technology made meaningful</span>
-          <h1>Emerging technologies.</h1>
+          <span className="kicker">Emerging technology</span>
+          <h1>Show what we know, not only what we sell.</h1>
           <p>
             We explore and integrate emerging technologies to solve creative
             and enterprise communication challenges. Each one links to a Morph

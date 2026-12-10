@@ -1,6 +1,6 @@
 import { sitePath } from "../../lib/site";
 import { notFound } from "next/navigation";
-import { services, projects, enquiry } from "../../lib/content";
+import { services, projects, articles, enquiry } from "../../lib/content";
 import { servicePages } from "../../lib/specialties";
 import { absoluteUrl } from "../../lib/seo";
 import { Breadcrumbs, StructuredData } from "../../components/StructuredData";
@@ -23,8 +23,12 @@ export async function generateMetadata({ params }: Params) {
   };
 }
 export default async function Service({ params }: Params) {
-  const s = await find(params);
-  const related = projects.filter((p) => p.service === s.parent);
+  const s = (await find(params)) as Awaited<ReturnType<typeof find>> & { intro?: string[]; proof?: string[]; proofTitle?: string; reading?: string[] };
+  // A named proof list (from the wireframe) leads; the rest of the discipline's archive follows.
+  const named = (s.proof ?? []).map((slug) => projects.find((p) => p.slug === slug)!);
+  const related = [...named, ...projects.filter((p) => p.service === s.parent && !named.includes(p))];
+  const intro = s.slug === s.parent && s.intro ? s.intro : [s.description];
+  const reading = (s.reading ?? []).map((slug) => articles.find((a) => a.slug === slug)!);
   return (
     <>
       <Breadcrumbs items={[[s.name, "/" + s.slug + "/"]]} />
@@ -33,7 +37,9 @@ export default async function Service({ params }: Params) {
         <div>
           <span className="kicker">{s.title}</span>
           <h1>{s.name}</h1>
-          <p>{s.description}</p>
+          {intro.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
           <a className="pill primary" href={sitePath(enquiry(s.parent, s.parent === s.slug ? undefined : s.name))}>
             Discuss a project ↗
           </a>
@@ -71,21 +77,21 @@ export default async function Service({ params }: Params) {
       <section className="section">
         <div className="bar">
           <h2>
-            Related studio work<span>.</span>
+            {s.proofTitle ?? "Related studio work"}<span>.</span>
           </h2>
           <a href={sitePath("/case-studies/?service=" + s.parent)}>
             View archive ↗
           </a>
         </div>
         <div className="grid3">
-          {related.slice(0, 3).map((p) => (
+          {related.slice(0, Math.max(3, named.length)).map((p) => (
             <WorkCard p={p} key={p.slug} />
           ))}
         </div>
       </section>
       <section className="section">
         <span className="kicker">Process</span>
-        <h2>From brief to delivery.</h2>
+        <h2>{s.stages.join(". ") === "Concept. Content. Technology. Design. Build" ? "Concept. Content. Technology. Design. Build." : "From brief to delivery."}</h2>
         <ol className="steps">
           {s.stages.map((item) => (
             <li key={item}>{item}</li>
@@ -101,6 +107,18 @@ export default async function Service({ params }: Params) {
           Filmmakers, designers, software developers and experience engineers work on your brief as one team, from concept and content through technology, build and handover. Projects span technology, banking, healthcare, manufacturing, aerospace, automotive and retail.
         </p>
       </section>
+      {reading.length > 0 && (
+        <section className="section">
+          <span className="kicker">Related reading</span>
+          {reading.map((a) => (
+            <a className="storyRow" key={a.slug} href={sitePath("/insights/" + a.slug + "/")}>
+              <span>{a.topic}</span>
+              <strong>{a.title}</strong>
+              <b aria-hidden="true">↗</b>
+            </a>
+          ))}
+        </section>
+      )}
       {s.related && (
         <section className="section">
           <span className="kicker">Explore related solutions</span>

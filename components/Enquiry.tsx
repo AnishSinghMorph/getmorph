@@ -79,7 +79,7 @@ export default function Enquiry() {
           <input type="tel" name="phone" autoComplete="tel" />
         </label>
         <label>
-          Service of interest
+          I’m interested in
           <select
             name="service"
             value={service}

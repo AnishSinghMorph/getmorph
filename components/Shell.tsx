@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { verticals } from "../lib/content";
 
 const nav = [
-  ["Work", "/case-studies/"],
-  ["Technologies", "/emerging-technologies/"],
-  ["About", "/about/"],
+  ["Case studies", "/case-studies/"],
+  ["Emerging tech", "/emerging-technologies/"],
   ["Insights", "/insights/"],
+  ["About", "/about/"],
 ];
 export function Header() {
   const [panel, setPanel] = useState("");
@@ -57,7 +57,7 @@ export function Header() {
           aria-expanded={panel === "services"}
           onClick={(e) => toggle("services", e.currentTarget)}
         >
-          Services <span>⌄</span>
+          What we do <span>⌄</span>
         </button>
         {nav.map(([name, url]) => (
           <a key={url} href={sitePath(url)}>

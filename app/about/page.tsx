@@ -20,26 +20,48 @@ export default function About() {
       <section className="splitHero">
         <div>
           <span className="kicker">About Morph</span>
-          <h1>Creativity backed by engineering.</h1>
-          <p>
-            Established in 2009, Morph Digital Solutions is a Bengaluru-based creative technology, AI filmmaking and experience engineering company with 1,000+ projects for 100+ brands. Our filmmakers,
-            designers, developers and experience engineers work on the same
-            brief from concept through installation.
-          </p>
+          <h1>
+            Creating what’s <em>NXT+</em>
+          </h1>
+          <p>Creative Technology. AI Filmmaking. Experience Engineering.</p>
         </div>
         <img
           src={sitePath("/stills/work-2.webp")}
           alt="Visitors exploring an interactive display at RMZ Ecoworld"
         />
       </section>
-      <section className="section studio">
-        <div>
-          <span className="kicker">Our story</span>
+      <section className="section what intro">
+        <div className="sectionHead">
+          <span className="kicker">Who we are</span>
+          <h2>Creativity backed by engineering.</h2>
+        </div>
+        <div className="introCopy">
+          <p className="introLead">
+            Morph Digital Solutions is a Bengaluru-based creative technology company specialising in professional AI filmmaking, cinematic content production, turnkey corporate experience centres, immersive technologies and intelligent interactive applications.
+          </p>
+          <p>
+            Established in 2009, Morph combines creative storytelling, software development, hardware integration and experience engineering to deliver solutions for global brands and enterprises.
+          </p>
+          <dl className="stats">
+            {[["2009", "Since"], ["1,000+", "Projects"], ["100+", "Brands"]].map(([n, l]) => (
+              <div key={l}>
+                <dt>{l}</dt>
+                <dd>{n}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <section className="section what">
+        <div className="sectionHead">
+          <span className="kicker">One team, concept to installation</span>
           <h2>One team. From imagination to implementation.</h2>
         </div>
-        <p>
-          We connect creative and technical disciplines that traditionally operate independently, and turn ambitious ideas into films, spaces and software people can watch, enter and operate.
-        </p>
+        <ol className="steps">
+          {["Creative development", "Software", "Display engineering", "Fabrication", "Installation"].map((d) => (
+            <li key={d}>{d}</li>
+          ))}
+        </ol>
       </section>
       {story.map(([title, text]) => (
         <section className="section what" key={title}>
@@ -50,10 +72,10 @@ export default function About() {
       <section className="section what">
         <div className="sectionHead">
           <span className="kicker">Our disciplines</span>
-          <h2>Seven crafts, one brief.</h2>
+          <h2>Six disciplines, one team.</h2>
         </div>
         <ul className="tags">
-          {["Strategy", "Storytelling", "Film", "Spatial design", "Software", "AV integration", "Fabrication"].map((d) => (
+          {["Filmmakers", "Designers", "Storytellers", "Software developers", "Technologists", "Experience engineers"].map((d) => (
             <li key={d}>{d}</li>
           ))}
         </ul>
@@ -64,13 +86,13 @@ export default function About() {
           <h2>Where complex ideas need explaining.</h2>
         </div>
         <ul className="tags">
-          {["Technology", "Banking & financial services", "Healthcare & pharmaceuticals", "Manufacturing", "Aerospace", "Automotive", "Retail & hospitality"].map((d) => (
+          {["Technology", "Banking and financial services", "Healthcare", "Pharmaceuticals", "Manufacturing", "Aerospace", "Automotive", "Retail", "Hospitality"].map((d) => (
             <li key={d}>{d}</li>
           ))}
         </ul>
       </section>
       <section className="section what">
-        <h2>Three verticals.</h2>
+        <h2>Three categories.</h2>
         <div className="serviceList">
           {verticals.map((v) => (
             <a key={v.name} href={sitePath(v.href)}>

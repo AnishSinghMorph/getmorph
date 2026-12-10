@@ -10,6 +10,11 @@ export const services = [
     line: "Traditional, generative AI and hybrid filmmaking",
     related: ["experience-centers", "interactive-applications"],
     short: "Film",
+    intro: [
+      "We are a professional film production and generative AI filmmaking studio combining cinematic storytelling with advanced production technologies.",
+      "Our filmmakers, creative directors, designers and AI artists bring together traditional live-action production, computer-generated imagery and generative AI to create compelling visual content for global audiences.",
+    ],
+    reading: ["ai-or-live-action", "from-storyboard-to-film"],
     title: "Powered by AI. Directed by filmmakers.",
     description:
       "A professional film production and generative AI filmmaking studio. Our filmmakers, creative directors and AI artists take brand films and commercials from screenplay to the final cinematic frame. A fully AI-generated film builds its images through generation. A hybrid production combines generated sequences with filmed performances, product footage or CGI.",
@@ -42,6 +47,13 @@ export const services = [
     line: "Design, technology, content and turnkey execution",
     related: ["immersive-experiences", "interactive-applications"],
     short: "Experience centres",
+    intro: [
+      "Morph designs and builds turnkey experience centres that transform complex business capabilities into compelling, interactive and memorable customer journeys.",
+      "We bring strategy, storytelling, spatial design, software development, audiovisual engineering, fabrication and installation together under one roof.",
+    ],
+    proofTitle: "Centres we’ve built",
+    proof: ["wipro-silicon-valley-innovation-centre", "wipro-brand-experience-centre", "baxter-experiences", "tata-elxsi-experiences"],
+    reading: ["experience-centre-cost-india", "ai-powered-experience-centre"],
     title: "We engineer experiences.",
     description:
       "Morph designs and builds turnkey experience centres that turn complex business capabilities into interactive customer journeys. Visitor strategy, spatial design, software, audiovisual engineering, fabrication and installation come together in one operating brief.",
@@ -60,13 +72,7 @@ export const services = [
     ],
     outro:
       "From an empty space to a fully operational technology-enabled environment, we deliver end-to-end solutions. Concept. Content. Technology. Design. Build.",
-    stages: [
-      "Discovery",
-      "Visitor journey",
-      "Spatial design",
-      "Content and software",
-      "Integration and handover",
-    ],
+    stages: ["Concept", "Content", "Technology", "Design", "Build"],
   },
   {
     slug: "immersive-experiences",
@@ -74,6 +80,12 @@ export const services = [
     line: "Interactive environments, simulations and extended reality",
     related: ["experience-centers", "interactive-applications", "phygital-experiences"],
     short: "Immersive",
+    intro: [
+      "We create immersive environments that blur the boundaries between the physical and digital worlds.",
+      "Combining real-time content, interactive technologies and spatial storytelling, we enable audiences to experience products, places and possibilities in entirely new ways.",
+    ],
+    proof: ["astrazeneca-virtual-reality", "bangalore-airport-dynamic"],
+    reading: ["led-or-projection"],
     title: "Beyond the screen. Beyond the ordinary.",
     description:
       "Rooms, simulators and virtual environments that respond to the people inside them. Real-time content, interactive technology and spatial storytelling let audiences experience products, places and possibilities, not just see them.",
@@ -107,6 +119,9 @@ export const services = [
     line: "Intelligent software and interactive solutions",
     related: ["experience-centers", "immersive-experiences"],
     short: "Digital",
+    intro: [
+      "We design and develop intelligent digital solutions that simplify communication, enhance engagement and enable new ways of interacting with information.",
+    ],
     title: "Intelligence meets interaction.",
     description:
       "We design intuitive interfaces and intelligent applications that make complex information accessible, engaging and actionable: software that lets people explore a product, operate a space or find an answer at the point of need.",
@@ -140,6 +155,11 @@ export const services = [
     line: "Technology-driven exhibitions and brand engagement",
     related: ["immersive-experiences", "experience-centers", "ai-film-production"],
     short: "Events",
+    intro: [
+      "We help brands stand out at exhibitions, conferences, product launches and corporate events through technology-driven experiences.",
+    ],
+    proof: ["multiple-gitex", "herbalife-interactive-cycling-experience", "business-sweden-space-experiences"],
+    reading: ["immersive-exhibition-pavilion", "phygital-marketing"],
     title: "Physical presence. Digital possibilities.",
     description:
       "Interactive pavilions, exhibitions and brand activations for conferences and product launches, designed around what the audience sees, touches and takes away.",
@@ -194,7 +214,7 @@ const existingGuides = [
   },
   {
     slug: "led-or-projection",
-    title: "LED walls or immersive projection?",
+    title: "LED walls vs immersive projection systems",
     topic: "Emerging technologies",
     image: "light",
     intro:
@@ -240,6 +260,21 @@ const existingGuides = [
   },
 ];
 export const articles = [...existingGuides, ...additionalGuides];
+// Who each article is written for, from the wireframe's insights plan.
+export const audiences: Record<string, string> = {
+  "experience-centre-cost-india": "CXOs and procurement",
+  "ai-or-live-action": "Marketing heads",
+  "from-storyboard-to-film": "Brands and agencies",
+  "ai-powered-experience-centre": "Innovation heads",
+  "led-or-projection": "Technology heads",
+  "choose-experience-centre-agency": "Enterprise decision-makers",
+  "emerging-technologies-in-centres": "CTOs",
+  "ai-enterprise-storytelling": "CMOs",
+  "immersive-exhibition-pavilion": "Event heads",
+  "phygital-marketing": "Brand managers",
+  "semiconductor-experience-centre": "Semiconductor companies",
+  "immersive-pharma-marketing": "Pharma companies",
+};
 export const enquiry = (slug: string, project?: string) =>
   "/contact/?service=" +
   encodeURIComponent(slug) +
@@ -249,7 +284,7 @@ export const enquiry = (slug: string, project?: string) =>
 // so every service URL stays the same.
 export const verticals = [
   {
-    name: "AI Films",
+    name: "Professional AI Filmmaking",
     href: "/ai-film-production/",
     image: "work-20",
     line: "Cinematic AI, hybrid and live-action films for brands and enterprises.",
@@ -261,27 +296,27 @@ export const verticals = [
     ],
   },
   {
-    name: "Experience Centres",
+    name: "Turnkey Experience Centres",
     href: "/experience-centers/",
     image: "lab",
-    line: "Turnkey centres, immersive environments and event experiences, designed and built end to end.",
+    line: "Experience centres, innovation centres, exhibitions and events, designed and built end to end.",
     sub: [
-      ["Corporate experience centres", "/experience-centers/"],
+      ["Experience Centres", "/experience-centers/"],
       ["Innovation centres", "/innovation-centers/"],
-      ["Immersive & Spatial Experiences", "/immersive-experiences/"],
       ["Phygital & Event Experiences", "/phygital-experiences/"],
       ["Interactive exhibitions", "/exhibition-experiences/"],
     ],
   },
   {
-    name: "Emerging Tech",
+    name: "Emerging & Immersive Technologies",
     href: "/emerging-technologies/",
     image: "spatial",
-    line: "Generative AI, spatial computing and intelligent applications put to practical use.",
+    line: "Immersive environments, intelligent applications, simulators and the technologies behind them.",
     sub: [
-      ["Technology library", "/emerging-technologies/"],
+      ["Immersive & Spatial Experiences", "/immersive-experiences/"],
       ["Digital & AI Applications", "/interactive-applications/"],
       ["Custom simulators", "/simulators/"],
+      ["Technology library", "/emerging-technologies/"],
     ],
   },
 ] as const;

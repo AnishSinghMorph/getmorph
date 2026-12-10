@@ -1,5 +1,5 @@
 import { sitePath } from "../../lib/site";
-import { articles } from "../../lib/content";
+import { articles, audiences } from "../../lib/content";
 export const metadata = {
   title: "Studio insights",
   alternates: { canonical: "/insights/" },
@@ -7,9 +7,9 @@ export const metadata = {
 export default function Insights() {
   return (
     <section className="section">
-      <span className="kicker">Ideas for what’s next</span>
+      <span className="kicker">Insights</span>
       <h1>
-        Insights<span>.</span>
+        A source of industry knowledge, not only a service provider<span>.</span>
       </h1>
       <div className="grid3">
         {articles.map((a) => (
@@ -21,7 +21,10 @@ export default function Insights() {
             <div className="crop">
               <img src={sitePath("/stills/" + a.image + ".webp")} alt="" />
             </div>
-            <small>{a.topic}</small>
+            <small>
+              {a.topic}
+              {audiences[a.slug] ? " · For " + audiences[a.slug].charAt(0).toLowerCase() + audiences[a.slug].slice(1) : ""}
+            </small>
             <h3>{a.title} ↗</h3>
           </a>
         ))}

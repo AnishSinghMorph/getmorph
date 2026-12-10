@@ -6,9 +6,9 @@ export const metadata = {
 export default function Work() {
   return (
     <section className="section">
-      <span className="kicker">Ideas made real</span>
+      <span className="kicker">Case studies</span>
       <h1>
-        Selected work<span>.</span>
+        Proven work, explained<span>.</span>
       </h1>
       <Archive />
     </section>

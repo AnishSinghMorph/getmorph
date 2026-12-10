@@ -7,13 +7,14 @@ export default function Contact() {
   return (
     <section className="section contact">
       <div>
-        <span className="kicker">Project enquiries</span>
+        <span className="kicker">Creating what’s next. Together.</span>
         <h1>
           Let’s create
           <br />
           what’s next<span>.</span>
         </h1>
-        <p>Whether you are planning a cinematic AI film, an experience centre or an intelligent interactive solution, tell us about your idea, your audience and your timeline.</p>
+        <p>Whether you are looking to produce a cinematic AI film, build a world-class experience centre, develop an intelligent application or create an immersive brand experience, Morph brings together the creative and technical expertise to make it happen.</p>
+        <p>Bengaluru, India · working with brands and enterprises worldwide</p>
         <a className="lineLink" href="mailto:hello@getmorph.com">
           hello@getmorph.com ↗
         </a>
