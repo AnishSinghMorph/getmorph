@@ -19,7 +19,7 @@ export default function Aero() {
         <a
           className="pill primary"
           href={sitePath(
-            "/contact/?service=phygital-experiences&project=Air%20show",
+            "/contact/?service=experience-centers&project=Air%20show",
           )}
         >
           Discuss a pavilion ↗

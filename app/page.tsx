@@ -86,7 +86,7 @@ export default function Home() {
           <div className="sectionHead">
             <span className="kicker">What we do</span>
             <h2>
-              Five verticals<span>.</span>
+              Three verticals<span>.</span>
             </h2>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function Home() {
                 <div className="crop">
                   <img src={sitePath("/stills/" + v.image + ".webp")} loading="lazy" alt="" />
                 </div>
-                <em className="num">0{i + 1} / 05</em>
+                <em className="num">0{i + 1} / 0{services.length}</em>
                 <h3>
                   {v.name} <span aria-hidden="true">↗</span>
                 </h3>

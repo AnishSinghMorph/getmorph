@@ -25,7 +25,7 @@ const specialties = [
     proofTitle: "Lead case study", proof: ["wipro-silicon-valley-innovation-centre", "tata-elxsi-experiences", "baxter-experiences"],
   },
   {
-    parent: "phygital-experiences", slug: "exhibition-experiences", name: "Interactive exhibition experiences",
+    parent: "experience-centers", slug: "exhibition-experiences", name: "Interactive exhibition experiences",
     title: "From the aisle to a conversation.",
     description: "A pavilion has seconds to attract a visitor and a few minutes to explain a product. We bring spatial design, media, interactive software and on-site integration into the same exhibition brief.",
     capabilities: ["Interactive exhibition pavilions", "Interactive touch walls and tables", "Holographic and anamorphic displays", "Life-sized product replicas"],
@@ -33,7 +33,7 @@ const specialties = [
     stages: ["Map the floor and audience", "Design the visitor route", "Prototype the interaction", "Rehearse off site", "Install and commission"],
   },
   {
-    parent: "immersive-experiences", slug: "simulators", name: "Custom-built simulators",
+    parent: "interactive-applications", slug: "simulators", name: "Custom-built simulators",
     title: "Let the visitor take the controls.",
     description: "A simulator gives someone a task to try, a control to operate and feedback they can understand. Define the experience around a specific learning or demonstration objective.",
     capabilities: ["Interactive product demonstrations", "Physical controls and digital feedback", "Real-time visual environments", "Facilitated learning experiences"],

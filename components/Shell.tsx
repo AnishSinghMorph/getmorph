@@ -148,10 +148,8 @@ export function Footer() {
         <div>
           <b>What we do</b>
           <a href={sitePath("/ai-film-production/")}>Films & AI</a>
-          <a href={sitePath("/experience-centers/")}>Experience Centres</a>
-          <a href={sitePath("/immersive-experiences/")}>Immersive</a>
-          <a href={sitePath("/interactive-applications/")}>Digital & AI Apps</a>
-          <a href={sitePath("/phygital-experiences/")}>Phygital & Events</a>
+          <a href={sitePath("/experience-centers/")}>Immersive Experience Centres & Events</a>
+          <a href={sitePath("/interactive-applications/")}>Digital & AI Tech</a>
         </div>
         <div>
           <b>Company</b>

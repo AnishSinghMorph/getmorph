@@ -6,7 +6,7 @@ const interests: [string, string[]][] = [
   ["AI film", ["ai-film-production"]],
   ["Experience centre", ["experience-centers"]],
   ["Intelligent application", ["interactive-applications"]],
-  ["Immersive brand experience", ["immersive-experiences", "phygital-experiences"]],
+  ["Immersive brand experience", ["experience-centers", "interactive-applications"]],
 ];
 export default function Enquiry() {
   const [service, setService] = useState("");
