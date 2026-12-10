@@ -2,7 +2,12 @@
 import { sitePath, emailEnquiries, openEnquiryDraft } from "../lib/site";
 
 import { useEffect, useState, FormEvent } from "react";
-import { services } from "../lib/content";
+const interests: [string, string[]][] = [
+  ["AI film", ["ai-film-production"]],
+  ["Experience centre", ["experience-centers"]],
+  ["Intelligent application", ["interactive-applications"]],
+  ["Immersive brand experience", ["immersive-experiences", "phygital-experiences"]],
+];
 export default function Enquiry() {
   const [service, setService] = useState("");
   const [project, setProject] = useState("");
@@ -10,7 +15,8 @@ export default function Enquiry() {
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     const s = q.get("service");
-    if (services.some((x) => x.slug === s)) setService(s!);
+    const match = interests.find(([, slugs]) => slugs.includes(s || ""));
+    if (match) setService(match[0]);
     setProject(q.get("project") || "");
   }, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -86,9 +92,9 @@ export default function Enquiry() {
             onChange={(e) => setService(e.target.value)}
           >
             <option value="">Still exploring</option>
-            {services.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {s.name}
+            {interests.map(([label]) => (
+              <option key={label} value={label}>
+                {label}
               </option>
             ))}
           </select>

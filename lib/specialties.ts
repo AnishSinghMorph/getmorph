@@ -2,7 +2,7 @@ import { services } from "./content";
 
 const specialties = [
   {
-    parent: "ai-film-production", slug: "ai-video-production", name: "AI video production",
+    parent: "ai-film-production", slug: "ai-video-production", name: "Professional AI video production",
     title: "Campaign films in every format.",
     description: "Plan a family of product videos, language versions and social cutdowns around one approved master. The production brief defines what stays consistent across versions and what each audience needs to see.",
     capabilities: ["AI-generated films and commercials", "AI-generated characters and virtual presenters", "Multilingual content and localisation", "Digital advertising and social media content"],
@@ -17,7 +17,7 @@ const specialties = [
     stages: ["Research the story", "Plan interviews and locations", "Storyboard the shoot", "Capture picture and sound", "Edit and master"],
   },
   {
-    parent: "experience-centers", slug: "innovation-centers", name: "Innovation centre design",
+    parent: "experience-centers", slug: "innovation-centers", name: "Turnkey innovation & technology centres",
     title: "A place to test an idea.",
     description: "An innovation centre makes working technology accessible to clients and engineering teams. Build the visit around a demonstration, the questions it prompts and a space to try the next idea together.",
     capabilities: ["Innovation and technology centres", "Executive briefing centres", "Hands-on demonstration stations", "Flexible layouts for changing exhibits", "Presenter controls and operating guides"],
@@ -33,14 +33,14 @@ const specialties = [
     stages: ["Map the floor and audience", "Design the visitor route", "Prototype the interaction", "Rehearse off site", "Install and commission"],
   },
   {
-    parent: "immersive-experiences", slug: "simulators", name: "Custom simulator development",
+    parent: "immersive-experiences", slug: "simulators", name: "Custom-built simulators",
     title: "Let the visitor take the controls.",
     description: "A simulator gives someone a task to try, a control to operate and feedback they can understand. Define the experience around a specific learning or demonstration objective.",
     capabilities: ["Interactive product demonstrations", "Physical controls and digital feedback", "Real-time visual environments", "Facilitated learning experiences"],
     stages: ["Define the task", "Map inputs to responses", "Build a working prototype", "Test with participants", "Tune and integrate"],
   },
   {
-    parent: "ai-film-production", slug: "film-restoration", name: "Film digitisation and restoration",
+    parent: "ai-film-production", slug: "film-restoration", name: "Film digitisation & restoration",
     title: "A working future for archive film.",
     description: "Morph’s specialist film work includes digitisation and restoration. An archive brief begins with the source material, its condition and how the restored film will be used.",
     capabilities: ["Archive assessment", "Digitisation planning", "Restoration briefs", "Preservation and viewing copies"],

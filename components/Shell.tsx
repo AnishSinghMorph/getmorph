@@ -140,6 +140,35 @@ export function Footer() {
         Let’s talk <span>↗</span>
       </a>
       <div className="footGrid">
+        <div>
+          <b>MORPH</b>
+          <span>Creating What’s NXT+</span>
+          <span>Bengaluru, India</span>
+        </div>
+        <div>
+          <b>What we do</b>
+          <a href={sitePath("/ai-film-production/")}>Films & AI</a>
+          <a href={sitePath("/experience-centers/")}>Experience Centres</a>
+          <a href={sitePath("/immersive-experiences/")}>Immersive</a>
+          <a href={sitePath("/interactive-applications/")}>Digital & AI Apps</a>
+          <a href={sitePath("/phygital-experiences/")}>Phygital & Events</a>
+        </div>
+        <div>
+          <b>Company</b>
+          <a href={sitePath("/about/")}>About</a>
+          <a href={sitePath("/case-studies/")}>Case studies</a>
+          <a href={sitePath("/emerging-technologies/")}>Emerging tech</a>
+          <a href={sitePath("/insights/")}>Insights</a>
+          <a href={sitePath("/contact/")}>Contact</a>
+        </div>
+        <div>
+          <b>Follow</b>
+          <a href="https://www.linkedin.com/company/getmorph/">LinkedIn</a>
+          <a href="https://www.youtube.com/@illuminum_media">YouTube</a>
+          <a href="https://www.instagram.com/morph.digital.solutions/">Instagram</a>
+        </div>
+      </div>
+      <div className="footGrid">
         <b>Morph Digital Solutions</b>
         <div>
           <a href={sitePath("/about/")}>Bengaluru studio</a>

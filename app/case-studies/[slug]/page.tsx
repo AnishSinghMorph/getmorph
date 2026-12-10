@@ -1,6 +1,6 @@
 import { sitePath } from "../../../lib/site";
 import { notFound } from "next/navigation";
-import { projects, services, enquiry } from "../../../lib/content";
+import { projects, services, enquiry, positioning } from "../../../lib/content";
 import { WorkCard } from "../../../components/Work";
 type Params = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -30,6 +30,7 @@ export default async function Case({ params }: Params) {
             ← Project archive
           </a>
           <h1>{p.client}</h1>
+          {positioning[p.slug] && <p className="lede">{positioning[p.slug]}</p>}
           <p>
             {p.scope} · {p.place}
           </p>

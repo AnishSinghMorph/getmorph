@@ -2,6 +2,18 @@ import additionalGuides from "./guides.json";
 import archive from "./projects.json";
 
 export const projects = archive;
+// Positioning lines from the wireframe's case study list.
+export const positioning: Record<string, string> = {
+  "wipro-silicon-valley-innovation-centre": "Global enterprise innovation centre",
+  "wipro-brand-experience-centre": "Corporate brand experience centre",
+  "baxter-experiences": "Healthcare experience centre",
+  "tata-elxsi-experiences": "Technology experience centre",
+  "business-sweden-space-experiences": "International experiential installation",
+  "bangalore-airport-dynamic": "Interactive passenger engagement",
+  "astrazeneca-virtual-reality": "Healthcare virtual reality experience",
+  "herbalife-interactive-cycling-experience": "Interactive gamified brand experience",
+  "multiple-gitex": "Technology-enabled exhibition experiences",
+};
 export type Project = (typeof archive)[number];
 export const services = [
   {
@@ -9,7 +21,7 @@ export const services = [
     name: "Films & AI Filmmaking",
     line: "Traditional, generative AI and hybrid filmmaking",
     related: ["experience-centers", "interactive-applications"],
-    short: "Film",
+    short: "Films & AI",
     intro: [
       "We are a professional film production and generative AI filmmaking studio combining cinematic storytelling with advanced production technologies.",
       "Our filmmakers, creative directors, designers and AI artists bring together traditional live-action production, computer-generated imagery and generative AI to create compelling visual content for global audiences.",
@@ -46,7 +58,7 @@ export const services = [
     name: "Experience Centres",
     line: "Design, technology, content and turnkey execution",
     related: ["immersive-experiences", "interactive-applications"],
-    short: "Experience centres",
+    short: "Experience Centres",
     intro: [
       "Morph designs and builds turnkey experience centres that transform complex business capabilities into compelling, interactive and memorable customer journeys.",
       "We bring strategy, storytelling, spatial design, software development, audiovisual engineering, fabrication and installation together under one roof.",
@@ -118,7 +130,7 @@ export const services = [
     name: "Digital & AI Applications",
     line: "Intelligent software and interactive solutions",
     related: ["experience-centers", "immersive-experiences"],
-    short: "Digital",
+    short: "Digital & AI Apps",
     intro: [
       "We design and develop intelligent digital solutions that simplify communication, enhance engagement and enable new ways of interacting with information.",
     ],
@@ -154,7 +166,7 @@ export const services = [
     name: "Phygital & Event Experiences",
     line: "Technology-driven exhibitions and brand engagement",
     related: ["immersive-experiences", "experience-centers", "ai-film-production"],
-    short: "Events",
+    short: "Phygital & Events",
     intro: [
       "We help brands stand out at exhibitions, conferences, product launches and corporate events through technology-driven experiences.",
     ],

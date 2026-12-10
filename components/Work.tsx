@@ -1,5 +1,5 @@
 import { sitePath } from "../lib/site";
-import { Project } from "../lib/content";
+import { Project, positioning } from "../lib/content";
 export function WorkCard({ p }: { p: Project }) {
   return (
     <a className="workCard" href={sitePath("/case-studies/" + p.slug + "/")}>
@@ -15,6 +15,7 @@ export function WorkCard({ p }: { p: Project }) {
         <h3>{p.client}</h3>
         <span aria-hidden="true">↗</span>
       </div>
+      {positioning[p.slug] && <p className="cardLine">{positioning[p.slug]}</p>}
       <small>
         {p.scope} · {p.place}
       </small>
