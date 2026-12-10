@@ -1,4 +1,4 @@
-:HL["/getmorph/_next/static/css/fd1dfaa5aec80867.css","style"]
+:HL["/getmorph/_next/static/css/4ebaa7348336a3ce.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"case-studies","h":96,"c":"$Q2"}]]
-0:{"b":"c_JQ-48DXs4ehOaF6AGlh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"4iS4cRe1WskhJQNUFuOpN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
