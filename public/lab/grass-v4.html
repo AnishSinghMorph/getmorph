@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morph: living field, v1</title>
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#f4efe6; --ink:#0b0a09; --signal:#ff4f12; --mute:rgba(244,239,230,.55); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#050505; }
+  body { color:var(--cream); font:400 17px/1.55 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  /* sky: near-black with a barely-there warm horizon. The field's fog colour matches the horizon band. */
+  .sky { position:fixed; inset:0; z-index:0; background:
+      radial-gradient(120% 22% at 50% 37%, rgba(60,46,30,.22), transparent 70%),
+      linear-gradient(#030303 0%, #070707 26%, #0f0d0b 37%, #060606 62%, #040404 100%); }
+  #gl { position:fixed; inset:0; width:100vw; height:100vh; z-index:1; display:block; }
+  .skip { position:fixed; left:16px; top:-60px; z-index:20; background:var(--cream); color:var(--ink); padding:10px 14px; font:500 13px "JetBrains Mono", monospace; }
+  .skip:focus { top:16px; }
+  .bar { position:fixed; inset:0 0 auto 0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:30px 5vw; pointer-events:none; }
+  .logo { font:800 22px "Barlow Condensed"; letter-spacing:.14em; }
+  .eyebrow { font:500 11px "JetBrains Mono", monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--signal); }
+  .stage { position:relative; z-index:6; height:175vh; }
+  .sticky { position:sticky; top:0; height:100vh; overflow:hidden; pointer-events:none; }
+  .head { position:absolute; left:0; right:0; top:40vh; text-align:center; transform-origin:50% 0; will-change:transform; }
+  h1 { font:800 min(16.5vw, 23vh)/.84 "Barlow Condensed"; text-transform:uppercase; letter-spacing:-.005em; }
+  h1 .ln { display:block; opacity:0; transition:opacity 2.4s 1.2s cubic-bezier(.2,.7,.2,1);
+           /* the letters rise out of the grass: their feet stay in the field */
+           -webkit-mask-image:linear-gradient(#000 52%, rgba(0,0,0,.25) 88%, transparent); mask-image:linear-gradient(#000 52%, rgba(0,0,0,.25) 88%, transparent); }
+  h1 .ln + .ln { transition-delay:1.6s; }
+  h1 .tail { display:block; margin-top:.12em; font:italic 400 .36em/1 "Instrument Serif", serif; text-transform:none; color:var(--signal); opacity:0; transform:translateY(.25em); transition:opacity 1.4s 2.8s, transform 1.6s 2.8s cubic-bezier(.2,.7,.2,1); }
+  .revealed h1 .ln { opacity:.9; }
+  .revealed h1 .tail { opacity:1; transform:none; }
+  .hint { position:fixed; left:50%; bottom:6vh; z-index:6; transform:translateX(-50%); font:500 11px "JetBrains Mono", monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--mute); opacity:0; transition:opacity 1.6s; pointer-events:none; }
+  .hint.on { opacity:.7; }
+  .cue { position:fixed; left:50%; bottom:4vh; z-index:6; transform:translateX(-50%); font:500 11px "JetBrains Mono", monospace; letter-spacing:.2em; color:var(--mute); opacity:0; transition:opacity 1.4s 2s; }
+  .revealed .cue { opacity:.8; }
+  main.content { position:relative; z-index:5; margin-top:-80vh; background:linear-gradient(rgba(7,7,7,0), #070707 30vh); padding:34vh 5vw 18vh; }
+  .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:6vw; max-width:1280px; margin:0 auto; }
+  .lede { font:400 clamp(22px, 2.1vw, 30px)/1.32 "Instrument Sans"; letter-spacing:-.01em; }
+  .lede + p { margin-top:1.2em; color:var(--mute); max-width:46ch; }
+  ul.types { list-style:none; border-top:1px solid rgba(244,239,230,.14); }
+  ul.types li { display:flex; gap:18px; padding:14px 0; border-bottom:1px solid rgba(244,239,230,.14); font:500 clamp(17px,1.5vw,21px) "Instrument Sans"; }
+  ul.types li span { font:500 11px/2.2 "JetBrains Mono"; color:var(--signal); }
+  .process { max-width:1280px; margin:14vh auto 0; display:flex; flex-wrap:wrap; gap:.3em; font:800 clamp(40px, 7vw, 110px)/.9 "Barlow Condensed"; text-transform:uppercase; }
+  .process i { font:italic 400 .5em "Instrument Serif"; color:var(--signal); text-transform:none; align-self:center; }
+  .cta { display:inline-block; margin-top:8vh; background:var(--cream); color:var(--ink); padding:18px 26px; font:600 16px "Instrument Sans"; text-decoration:none; }
+  #hud { position:fixed; left:14px; bottom:12px; z-index:30; font:500 10px "JetBrains Mono"; color:rgba(244,239,230,.4); letter-spacing:.08em; }
+  .nogl .sky { background:
+      radial-gradient(60% 40% at 50% 70%, rgba(120,140,80,.16), transparent 70%),
+      linear-gradient(#030303, #0f0d0b 37%, #11130d 60%, #050505); }
+  .nogl h1 .ln, .nogl h1 .tail { opacity:1; transform:none; transition:none; }
+  @media (max-width: 760px) { .grid { grid-template-columns:1fr; } .head { top:40vh; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" aria-hidden="true"><span class="logo">MORPH+</span><span class="eyebrow">02 — Experience centres</span></div>
+
+<section class="stage" aria-labelledby="title">
+  <div class="sticky">
+    <div class="head" id="head">
+      <h1 id="title"><span class="ln" id="l1">Spaces that</span><span class="ln" id="l2">respond</span><span class="tail">to the people inside them.</span></h1>
+    </div>
+  </div>
+</section>
+<p class="hint" id="hint">Move — the field is listening</p>
+<p class="cue" aria-hidden="true">Scroll ↓</p>
+
+<main class="content" id="content" tabindex="-1">
+  <div class="grid">
+    <div>
+      <p class="eyebrow" style="margin-bottom:22px">Experience centres</p>
+      <p class="lede">Morph designs and builds turnkey experience centres that transform complex business capabilities into compelling, interactive and memorable customer journeys.</p>
+      <p>We bring strategy, storytelling, spatial design, software development, audiovisual engineering, fabrication and installation together under one roof. From an empty space to a fully operational technology-enabled environment, we deliver end-to-end.</p>
+      <a class="cta" href="#">Plan a centre ↗</a>
+    </div>
+    <ul class="types">
+      <li><span>01</span>Corporate experience centres</li>
+      <li><span>02</span>Customer experience centres</li>
+      <li><span>03</span>Executive briefing centres</li>
+      <li><span>04</span>Innovation and technology centres</li>
+      <li><span>05</span>Product demonstration centres</li>
+      <li><span>06</span>AI-powered experience centres</li>
+      <li><span>07</span>Digital museums and visitor centres</li>
+      <li><span>08</span>Interactive brand spaces</li>
+      <li><span>09</span>Semiconductor and manufacturing centres</li>
+      <li><span>10</span>Healthcare and pharmaceutical centres</li>
+    </ul>
+  </div>
+  <p class="process">Concept<i>·</i>Content<i>·</i>Technology<i>·</i>Design<i>·</i>Build</p>
+</main>
+<div id="hud" aria-hidden="true">preparing…</div>
+
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
+
+const hud = document.getElementById('hud'), hint = document.getElementById('hint');
+const head = document.getElementById('head'), canvas = document.getElementById('gl'), cue = document.querySelector('.cue');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
+const clean = new URLSearchParams(location.search).has('clean');
+if (clean) hud.style.display = 'none';
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) { document.documentElement.classList.add('nogl'); document.body.classList.add('revealed'); hud.textContent = 'no WebGL: static fallback'; throw e; }
+if (!renderer.capabilities.isWebGL2) { document.documentElement.classList.add('nogl'); document.body.classList.add('revealed'); throw new Error('webgl2 required'); }
+
+let W = innerWidth, H = innerHeight, aspect = W / H;
+let dpr = Math.min(devicePixelRatio, coarse ? 1.5 : 2);
+renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); renderer.setClearColor(0, 0);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, aspect, .1, 120);
+camera.position.set(0, 1.6, 4); camera.lookAt(0, .2, -10);
+
+// ---------------- shared GLSL ----------------
+const NOISE = `
+  float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+    return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }`;
+const FOG = new THREE.Vector3(15/255, 13/255, 11/255); // raw display values, same as the sky's horizon band
+
+// ---------------- the field's memory: a small screen-space simulation ----------------
+// r = awakening (slow, remembered)   g = disturbance (fast, springs back)   ba = direction of passage
+let simW, simH, rtA, rtB;
+const rtOpts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
+function makeTargets() {
+  simW = 320; simH = Math.max(64, Math.round(320 / aspect));
+  rtA?.dispose(); rtB?.dispose();
+  rtA = new THREE.WebGLRenderTarget(simW, simH, rtOpts); rtB = new THREE.WebGLRenderTarget(simW, simH, rtOpts);
+  for (const rt of [rtA, rtB]) { renderer.setRenderTarget(rt); renderer.clear(); }
+  renderer.setRenderTarget(null);
+}
+const maskCanvas = document.createElement('canvas');
+const maskTex = new THREE.CanvasTexture(maskCanvas); maskTex.colorSpace = THREE.NoColorSpace;
+
+const simMat = new THREE.ShaderMaterial({
+  uniforms: { uPrev: { value: null }, uMask: { value: maskTex }, uP: { value: new THREE.Vector2(.5, .3) }, uP0: { value: new THREE.Vector2(.5, .3) },
+              uAspect: { value: aspect }, uSpeed: { value: 0 }, uPresence: { value: 0 }, uAuto: { value: 0 }, uK: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+  fragmentShader: `
+    uniform sampler2D uPrev, uMask; uniform vec2 uP, uP0; uniform float uAspect, uSpeed, uPresence, uAuto, uK; varying vec2 vUv;
+    float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p-a, ba = b-a; float h = clamp(dot(pa,ba)/max(dot(ba,ba),1e-7), 0., 1.); return length(pa - ba*h); }
+    void main(){
+      vec4 prev = texture2D(uPrev, vUv);
+      vec2 A = vec2(uAspect, 1.);
+      float d = seg(vUv*A, uP0*A, uP*A);
+      float sp = min(uSpeed, 1.5);
+      float r = .07 + .045*sp;                                  // faster movement, wider influence
+      float s = exp(-d*d/(r*r)) * uPresence;
+      vec2 m = texture2D(uMask, vUv).rg;
+      float awake = prev.r * pow(.99994, uK) + s*(.006 + .022*min(sp, 1.))*uK + uAuto*(m.r*.03 + m.g*.004)*uK;
+      float dist = max(prev.g * pow(.93, uK), s*clamp(.2 + sp*1.1, 0., 1.));
+      vec2 dir = (uP - uP0)*A; float dl = length(dir); dir = dl > 1e-5 ? dir/dl : vec2(0.);
+      vec2 flow = prev.ba * pow(.95, uK) + dir * s * clamp(sp*1.3, 0., 1.) * .45 * uK;
+      float fl = length(flow); if (fl > 1.) flow /= fl;
+      gl_FragColor = vec4(min(awake, 1.), dist, flow);
+    }`,
+  depthTest: false, depthWrite: false,
+});
+const simScene = new THREE.Scene(), simCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+simScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), simMat));
+
+// ---------------- grass: one blade, instanced ----------------
+const SEG = 6, bladeGeo = new THREE.InstancedBufferGeometry();
+{
+  const pos = [], idx = [];
+  for (let i = 0; i <= SEG; i++) { const y = i / SEG; pos.push(-.5, y, 0, .5, y, 0); }
+  for (let i = 0; i < SEG; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  bladeGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); bladeGeo.setIndex(idx);
+}
+const tier = { high: coarse ? 22000 : 70000 };
+let count = tier.high;
+function scatter() {
+  // log-distributed distance: roughly even density on screen, so the far field is naturally finer
+  const base = new Float32Array(count * 3), rnd = new Float32Array(count * 4);
+  const dN = 2.6, dF = 62, halfFov = Math.tan(THREE.MathUtils.degToRad(20)) * Math.max(aspect, 1.2) * 1.15;
+  for (let i = 0; i < count; i++) {
+    const d = dN * Math.pow(dF / dN, Math.random()), z = 4 - d, x = (Math.random() * 2 - 1) * d * halfFov;
+    base.set([x, 0, z], i * 3); rnd.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4);
+  }
+  bladeGeo.setAttribute('aBase', new THREE.InstancedBufferAttribute(base, 3));
+  bladeGeo.setAttribute('aRnd', new THREE.InstancedBufferAttribute(rnd, 4));
+  bladeGeo.instanceCount = count;
+}
+scatter();
+
+const U = {
+  uTime: { value: 0 }, uField: { value: null }, uMask: { value: maskTex }, uCursor: { value: new THREE.Vector2(.5, .3) },
+  uLight: { value: new THREE.Vector2(.5, .3) }, uLightAmt: { value: 0 }, uPresence: { value: 0 }, uAspect: { value: aspect },
+  uSink: { value: 0 }, uForce: { value: reduce ? 1 : 0 }, uFog: { value: FOG }, uRes: { value: new THREE.Vector2(W * dpr, H * dpr) }, uDpr: { value: dpr },
+};
+const grassMat = new THREE.ShaderMaterial({
+  uniforms: U, side: THREE.DoubleSide,
+  vertexShader: `
+    uniform float uTime, uPresence, uLightAmt, uSink, uAspect, uForce; uniform vec2 uCursor, uLight; uniform sampler2D uField, uMask;
+    attribute vec3 aBase; attribute vec4 aRnd;
+    varying float vY, vGrow, vLight, vMask, vFog, vAwake;
+    ${NOISE}
+    void main(){
+      vec4 c0 = projectionMatrix * viewMatrix * vec4(aBase, 1.);
+      vec2 suv = c0.xy / c0.w * .5 + .5;
+      vec4 f = texture2D(uField, suv);
+      float awake = max(f.r, uForce);
+      float mask = texture2D(uMask, suv).r;
+      // each blade wakes at its own threshold, so growth spreads organically instead of fading in
+      float th = aRnd.z * .55, grow = smoothstep(th, th + .45, awake);
+      grow = grow * grow * (3. - 2. * grow);
+      float y = position.y, t = uTime;
+      float h = mix(.2, .5, aRnd.x) * (.09 + .91 * grow) * (1. + .9 * mask * grow) * (1. - .82 * uSink);
+      float w = mix(.016, .03, aRnd.y) * (1. + c0.w * .03);
+      // wind: slow gusts travel across the field; dormant shoots barely move
+      float gust = vnoise(aBase.xz * vec2(.11, .2) + vec2(t * .42, t * .1));
+      float sway = sin(t * 1.5 + aRnd.w * 6.283 + aBase.x * .7) * .055 + (gust - .42) * .42;
+      vec2 bend = vec2(.85, -.3) * sway * (.2 + .8 * grow);
+      // the cursor: blades lean away, the trail stays flattened and springs back, a small wave follows
+      vec2 dv = suv - uCursor; dv.x *= uAspect; float cd = length(dv);
+      vec2 pd = cd > 1e-4 ? dv / cd : vec2(0.);
+      float push = exp(-cd * cd / .0121) * uPresence;
+      bend += vec2(pd.x, -pd.y) * push * .95;
+      bend += vec2(f.b, -f.a) * 1.25;
+      bend += vec2(pd.x, -pd.y) * f.g * sin(cd * 55. - t * 9.) * .14;
+      float bl = length(bend); if (bl > 1.2) { bend *= 1.2 / bl; bl = 1.2; }
+      float ang = (fract(aRnd.x * 7.31 + aRnd.w * 3.17) - .5) * 2.2;
+      vec3 across = vec3(cos(ang), 0., sin(ang));
+      vec3 p = aBase + across * position.x * w * (1. - y);
+      p.y += h * y * (1. - .32 * bl * y);
+      p.xz += bend * h * pow(y, 1.7);
+      vec4 mv = viewMatrix * vec4(p, 1.);
+      gl_Position = projectionMatrix * mv;
+      vec2 vuv = gl_Position.xy / gl_Position.w * .5 + .5;
+      vec2 dl = vuv - uLight; dl.x *= uAspect;
+      vLight = exp(-dot(dl, dl) / .07) * uLightAmt * (1. - uSink);
+      vY = y; vGrow = grow; vMask = mask * grow; vAwake = awake; vFog = smoothstep(5., 50., -mv.z);
+    }`,
+  fragmentShader: `
+    uniform vec3 uFog; uniform float uSink;
+    varying float vY, vGrow, vLight, vMask, vFog, vAwake;
+    void main(){
+      vec3 root = vec3(.010, .012, .010), tipD = vec3(.06, .07, .055), tipA = vec3(.19, .24, .13);
+      vec3 col = mix(root, mix(tipD, tipA, vAwake * vGrow), pow(vY, 1.2));
+      col *= .4 + .6 * vGrow;
+      vec3 warm = vec3(1., .8, .56);
+      col += warm * vLight * (.1 + .95 * vY * vY) * (.3 + .7 * vGrow);   // light catches the tips, not a flashlight disc
+      col += warm * vMask * .26 * vY * vY * (.45 + vLight);               // the words: tips that hold the light
+      col = mix(col, uFog, vFog) * (1. - .55 * uSink);
+      gl_FragColor = vec4(col, 1.);
+    }`,
+});
+const grass = new THREE.Mesh(bladeGeo, grassMat); grass.frustumCulled = false;
+
+// ---------------- ground ----------------
+const groundMat = new THREE.ShaderMaterial({
+  uniforms: U,
+  vertexShader: `varying vec3 vW; varying float vFog; void main(){ vec4 mv = viewMatrix * modelMatrix * vec4(position, 1.); vW = (modelMatrix * vec4(position,1.)).xyz; vFog = smoothstep(5., 50., -mv.z); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `
+    uniform sampler2D uField; uniform vec2 uRes, uLight; uniform float uAspect, uLightAmt, uSink, uForce; uniform vec3 uFog;
+    varying vec3 vW; varying float vFog;
+    ${NOISE}
+    void main(){
+      vec2 suv = gl_FragCoord.xy / uRes;
+      float awake = max(texture2D(uField, suv).r, uForce);
+      float n = vnoise(vW.xz * 1.7) * .6 + vnoise(vW.xz * 7.) * .4;
+      vec3 col = vec3(.008, .009, .008) + vec3(.012, .011, .008) * n;
+      col += vec3(.016, .02, .012) * awake;                       // explored earth darkens to damp soil-green
+      vec2 dl = suv - uLight; dl.x *= uAspect;
+      col += vec3(1., .8, .56) * exp(-dot(dl, dl) / .05) * uLightAmt * .05 * (.6 + n);
+      col = mix(col, uFog, vFog) * (1. - .55 * uSink);
+      gl_FragColor = vec4(col, 1.);
+    }`,
+});
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), groundMat);
+ground.rotation.x = -Math.PI / 2; ground.position.z = -50;
+
+// ---------------- dust (lit only near the light) + fireflies (only where the field is awake) ----------------
+const NP = coarse ? 450 : 1100, pPos = new Float32Array(NP * 3), pSeed = new Float32Array(NP * 2);
+for (let i = 0; i < NP; i++) {
+  const fire = Math.random() < .16, d = 2.4 + Math.pow(Math.random(), 1.6) * (fire ? 26 : 12);
+  pPos.set([(Math.random() * 2 - 1) * d * .55 * Math.max(aspect, 1.2), fire ? .12 + Math.random() * .55 : Math.random() * 1.5, 4 - d], i * 3);
+  pSeed.set([fire ? 1 : 0, Math.random()], i * 2);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('aSeed', new THREE.BufferAttribute(pSeed, 2));
+const pMat = new THREE.ShaderMaterial({
+  uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    uniform float uTime, uAspect, uLightAmt, uSink, uDpr, uForce; uniform vec2 uLight; uniform sampler2D uField;
+    attribute vec2 aSeed; varying float vA; varying float vKind;
+    void main(){
+      float t = uTime, s = aSeed.y * 40.;
+      vec3 p = position;
+      if (aSeed.x > .5) { p += vec3(sin(t * .31 + s) * .35, sin(t * .7 + s * 1.3) * .12, cos(t * .23 + s * .7) * .35); }
+      else { p += vec3(sin(t * .17 + s) * .25, 0., cos(t * .13 + s) * .2); p.y = mod(p.y + t * (.015 + aSeed.y * .03), 1.5); }
+      vec4 mv = viewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
+      vec2 suv = gl_Position.xy / gl_Position.w * .5 + .5;
+      vec4 f = texture2D(uField, suv);
+      vec2 dl = suv - uLight; dl.x *= uAspect;
+      float lit = exp(-dot(dl, dl) / .05) * uLightAmt;
+      if (aSeed.x > .5) {
+        float pulse = pow(.5 + .5 * sin(t * (1.2 + aSeed.y) + s), 3.);
+        vA = smoothstep(.62, .97, max(f.r, uForce * .9)) * pulse * (1. - uSink);
+        gl_PointSize = clamp(7. * uDpr * 3. / -mv.z, 1.5, 16.);
+      } else {
+        vA = lit * (.55 + f.g * .8) * (1. - uSink);
+        gl_PointSize = clamp(3.2 * uDpr * 3. / -mv.z, 1., 9.);
+      }
+      vKind = aSeed.x;
+    }`,
+  fragmentShader: `
+    varying float vA; varying float vKind;
+    void main(){
+      float d = length(gl_PointCoord - .5); float a = smoothstep(.5, 0., d); a *= a;
+      vec3 c = vKind > .5 ? vec3(.8, 1., .5) : vec3(1., .88, .7);
+      gl_FragColor = vec4(c * a * vA, 1.);
+    }`,
+});
+const points = new THREE.Points(pGeo, pMat); points.frustumCulled = false;
+scene.add(ground, grass, points);
+
+// ---------------- the words, drawn where the DOM heading sits ----------------
+let maskGrid = null, GW = 0, GH = 0, maskSum = 1;
+function drawMask() {
+  const MW = 640, MH = Math.round(640 / aspect), k = MW / W;
+  maskCanvas.width = MW; maskCanvas.height = MH;
+  const ctx = maskCanvas.getContext('2d');
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, MW, MH);
+  const lines = [document.getElementById('l1'), document.getElementById('l2')];
+  const draw = (fill, blur) => {
+    ctx.filter = `blur(${blur}px)`; ctx.fillStyle = fill; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    for (const el of lines) {
+      const r = el.getBoundingClientRect(), cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+      // head is transformed while scrolling; the mask is built unscrolled
+      ctx.font = `800 ${fs * k}px "Barlow Condensed"`;
+      ctx.fillText(el.textContent.toUpperCase(), (r.left + r.width / 2) * k, (r.top + fs * .74) * k);
+    }
+  };
+  ctx.globalCompositeOperation = 'lighter';
+  draw('rgb(255,0,0)', 1.2); draw('rgb(0,255,0)', 22);
+  ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  maskTex.needsUpdate = true;
+  // CPU twin of the word mask: tracks how much of the message has been uncovered
+  GW = 96; GH = Math.max(24, Math.round(96 / aspect));
+  const img = ctx.getImageData(0, 0, MW, MH).data;
+  maskGrid = new Float32Array(GW * GH); maskSum = 0;
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const x = Math.floor((i + .5) / GW * MW), y = Math.floor((1 - (j + .5) / GH) * MH);
+    maskSum += (maskGrid[j * GW + i] = img[(y * MW + x) * 4] / 255);
+  }
+  maskSum = Math.max(maskSum, 1);
+}
+let awakeGrid = null;
+
+// ---------------- pointer ----------------
+const P = { tx: .5, ty: .3, x: .5, y: .3, px: .5, py: .3, lx: .5, ly: .3, speed: 0, presence: 0, target: 0, moved: false, last: 0, firstMove: 0 };
+function point(cx, cy) {
+  P.tx = cx / W; P.ty = 1 - cy / H; P.target = 1; P.last = performance.now();
+  if (!P.moved) { P.moved = true; P.firstMove = performance.now(); hint.classList.remove('on'); P.x = P.lx = P.tx; P.y = P.ly = P.ty; }
+}
+addEventListener('pointermove', e => point(e.clientX, e.clientY), { passive: true });
+addEventListener('touchmove', e => point(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+addEventListener('touchstart', e => point(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+document.addEventListener('pointerleave', () => P.target = 0);
+addEventListener('blur', () => P.target = 0);
+addEventListener('keydown', e => { if (e.key === 'Tab' && !revealed) reveal(); });   // keyboard users get the message at once
+
+// ---------------- reveal & scroll ----------------
+let revealed = reduce, autoT = 0;
+const t0 = performance.now();
+function reveal() { revealed = true; document.body.classList.add('revealed'); hint.classList.remove('on'); }
+if (reduce) reveal();
+function scrollP() { return Math.min(1, Math.max(0, scrollY / (innerHeight * .75))); }
+function applyScroll() {
+  const p = scrollP(), e = p * p * (3 - 2 * p);
+  // the words lift out of the field and settle as the heading of the content that follows
+  head.style.transform = `translateY(${-e * innerHeight * .27}px) scale(${1 - .45 * e})`;
+  U.uSink.value = e; cue.style.opacity = p > .04 ? 0 : ''; cue.style.transition = p > .04 ? 'opacity .3s' : ''; if (p > .04) hint.classList.remove('on');
+  if (reduce) renderStatic();
+}
+addEventListener('scroll', applyScroll, { passive: true });
+
+// ---------------- resize ----------------
+let rz;
+function resize() {
+  W = innerWidth; H = innerHeight; aspect = W / H;
+  renderer.setSize(W, H, false); camera.aspect = aspect; camera.updateProjectionMatrix();
+  U.uAspect.value = simMat.uniforms.uAspect.value = aspect; U.uRes.value.set(W * renderer.getPixelRatio(), H * renderer.getPixelRatio());
+  makeTargets(); scatter(); head.style.transform = ''; drawMask(); applyScroll();
+  awakeGrid = new Float32Array(GW * GH); if (reduce) awakeGrid.fill(1);
+  if (reduce) renderStatic();
+}
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(resize, 150); });
+
+// ---------------- frame ----------------
+const damp = (a, b, l, dt) => b + (a - b) * Math.exp(-l * dt);
+let last = performance.now(), frames = 0, acc = 0, fpsT = last, slow = 0, tuned = false;
+function stampCPU(k) {
+  if (!awakeGrid) return;
+  const r = .07 + .045 * Math.min(P.speed, 1.5), rate = (.006 + .022 * Math.min(P.speed, 1)) * k * P.presence;
+  const ai = Math.floor(P.x * GW), aj = Math.floor(P.y * GH), R = Math.ceil(r * 3 * GH);
+  for (let j = Math.max(0, aj - R); j < Math.min(GH, aj + R); j++) for (let i = Math.max(0, ai - R * 2); i < Math.min(GW, ai + R * 2); i++) {
+    const dx = ((i + .5) / GW - P.x) * aspect, dy = (j + .5) / GH - P.y, s = Math.exp(-(dx * dx + dy * dy) / (r * r));
+    awakeGrid[j * GW + i] = Math.min(1, awakeGrid[j * GW + i] + s * rate);
+  }
+  if (autoT > 0) for (let n = 0; n < awakeGrid.length; n++) awakeGrid[n] = Math.min(1, awakeGrid[n] + autoT * maskGrid[n] * .03 * k);
+}
+function progress() { let s = 0; for (let n = 0; n < awakeGrid.length; n++) s += Math.min(1, awakeGrid[n]) * maskGrid[n]; return s / maskSum; }
+
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const t = (now - t0) / 1000, k = dt * 60;
+  // pointer: smoothed position, a lagging light, measured speed
+  P.px = P.x; P.py = P.y;
+  P.x = damp(P.x, P.tx, 14, dt); P.y = damp(P.y, P.ty, 14, dt);
+  P.lx = damp(P.lx, P.tx, 5, dt); P.ly = damp(P.ly, P.ty, 5, dt);
+  const v = Math.hypot((P.x - P.px) * aspect, P.y - P.py) / Math.max(dt, 1e-3);
+  P.speed = damp(P.speed, v / 1.4, 6, dt);
+  if (P.moved && now - P.last > 4000 && coarse) P.target = 0;
+  P.presence = damp(P.presence, P.target, 3, dt);
+
+  let lightAmt = P.presence, presence = P.presence, cx = P.x, cy = P.y, cpx = P.px, cpy = P.py;
+  if (!P.moved) {
+    // before any movement: a faint breathing light low in the field, waking a small patch. It teaches without words.
+    const cueA = Math.min(1, t / 2.5);
+    cx = cpx = P.lx = .5; cy = cpy = P.ly = .26;
+    lightAmt = cueA * (.5 + .15 * Math.sin(t * 1.4)); presence = cueA * .55;
+    if (coarse) { cx = .5 + .3 * Math.sin(t * .23); cy = .3 + .08 * Math.sin(t * .37); P.lx = cx; P.ly = cy; cpx = cx; cpy = cy; presence = cueA * .7; }
+    if (t > 2.6 && !clean && !revealed && scrollY < 20) hint.classList.add('on');
+  }
+  // passive visitors still get the message: it completes on its own a few seconds after they arrive
+  const autoStart = P.moved ? (P.firstMove - t0) / 1000 + 6 : 9;
+  autoT = reduce ? 0 : Math.min(1, Math.max(0, (t - autoStart) / 5));
+
+  // simulate the field
+  const su = simMat.uniforms;
+  su.uPrev.value = rtA.texture; su.uP.value.set(cx, cy); su.uP0.value.set(cpx, cpy);
+  su.uSpeed.value = P.speed; su.uPresence.value = presence * (1 - U.uSink.value); su.uAuto.value = autoT; su.uK.value = k;
+  renderer.setRenderTarget(rtB); renderer.render(simScene, simCam); renderer.setRenderTarget(null);
+  [rtA, rtB] = [rtB, rtA];
+  const savedX = P.x, savedY = P.y; P.x = cx; P.y = cy; const savedP = P.presence; P.presence = presence;
+  stampCPU(k); P.x = savedX; P.y = savedY; P.presence = savedP;
+  if (!revealed && progress() > .72) reveal();
+
+  U.uTime.value = t; U.uField.value = rtA.texture;
+  U.uCursor.value.set(cx, cy); U.uLight.value.set(P.lx, P.ly);
+  U.uLightAmt.value = lightAmt; U.uPresence.value = presence;
+  renderer.render(scene, camera);
+
+  // adaptive quality: watch the first two seconds, then settle on a tier once
+  frames++; acc += dt;
+  if (!tuned && t > 1 && t < 3) slow += dt > .02 ? 1 : 0;
+  if (!tuned && t >= 3) { tuned = true; if (slow > 25) { count = Math.round(count * .5); bladeGeo.instanceCount = count; renderer.setPixelRatio(1); U.uDpr.value = 1; U.uRes.value.set(W, H); } }
+  if (now - fpsT > 500) { if (!clean) hud.textContent = `${Math.round(frames / acc)} fps · ${(count / 1000) | 0}k blades · message ${Math.round(progress() * 100)}%`; frames = 0; acc = 0; fpsT = now; }
+  requestAnimationFrame(frame);
+}
+function renderStatic() {
+  U.uTime.value = 4; U.uField.value = rtA.texture; U.uLight.value.set(.5, .35); U.uLightAmt.value = .25; U.uPresence.value = 0;
+  renderer.render(scene, camera);
+}
+
+await document.fonts.ready;
+resize();
+if (reduce) { hud.textContent = 'reduced motion: still field'; }
+else { renderer.compile(scene, camera); requestAnimationFrame(t => { last = t; frame(t); }); }
+</script>
+</body>
+</html>

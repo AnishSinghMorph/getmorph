@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morph: mirror × ocean, v2</title>
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#f4efe6; --ink:#0b0a09; --signal:#ff4f12; --mute:rgba(244,239,230,.55); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#050505; }
+  body { color:var(--cream); font:400 17px/1.55 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  #gl { position:fixed; inset:0; width:100vw; height:100vh; display:block; z-index:0; touch-action:pan-y; }
+  .skip { position:fixed; left:16px; top:-60px; z-index:20; background:var(--cream); color:var(--ink); padding:10px 14px; font:500 13px "JetBrains Mono", monospace; }
+  .skip:focus { top:16px; }
+  .bar { position:fixed; inset:0 0 auto 0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:30px 5vw; pointer-events:none; }
+  .logo { font:800 22px "Barlow Condensed"; letter-spacing:.14em; }
+  .eyebrow { font:500 11px "JetBrains Mono", monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--signal); }
+  .stage { height:190vh; position:relative; z-index:1; pointer-events:none; }
+  .hint { position:fixed; left:50%; bottom:6vh; z-index:6; transform:translateX(-50%); font:500 11px "JetBrains Mono", monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--mute); opacity:0; transition:opacity 1.6s; pointer-events:none; }
+  .hint.on { opacity:.75; }
+  main.content { position:relative; z-index:2; padding:16vh 5vw 18vh; background:linear-gradient(rgba(6,7,8,0), rgba(6,7,8,.86) 20vh, #060708 46vh); }
+  h1 { font:800 clamp(56px, 9vw, 150px)/.86 "Barlow Condensed"; text-transform:uppercase; max-width:1280px; margin:0 auto 9vh; }
+  h1 em { display:block; font:italic 400 .62em/1.05 "Instrument Serif", serif; text-transform:none; color:var(--signal); margin-top:.12em; }
+  .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:6vw; max-width:1280px; margin:0 auto; }
+  .lede { font:400 clamp(22px, 2.1vw, 30px)/1.32 "Instrument Sans"; letter-spacing:-.01em; }
+  .lede + p { margin-top:1.2em; color:var(--mute); max-width:46ch; }
+  ul.caps { list-style:none; border-top:1px solid rgba(244,239,230,.14); }
+  ul.caps li { display:flex; gap:18px; padding:14px 0; border-bottom:1px solid rgba(244,239,230,.14); font:500 clamp(17px,1.5vw,21px) "Instrument Sans"; }
+  ul.caps li span { font:500 11px/2.2 "JetBrains Mono"; color:var(--signal); }
+  .tag { max-width:1280px; margin:14vh auto 0; font:800 clamp(40px, 6.4vw, 100px)/.92 "Barlow Condensed"; text-transform:uppercase; }
+  .tag i { font:italic 400 .7em "Instrument Serif"; color:var(--signal); text-transform:none; }
+  .cta { display:inline-block; margin-top:6vh; background:var(--cream); color:var(--ink); padding:18px 26px; font:600 16px "Instrument Sans"; text-decoration:none; }
+  #hud { position:fixed; left:14px; bottom:12px; z-index:30; font:500 10px "JetBrains Mono"; color:rgba(244,239,230,.4); letter-spacing:.08em; }
+  .nogl { background:#050505 url(space.jpg) center/cover fixed; }
+  .nogl .stage { height:30vh; }
+  @media (max-width: 760px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" aria-hidden="true"><span class="logo">MORPH+</span><span class="eyebrow">01 — Films &amp; AI filmmaking</span></div>
+<div class="stage" aria-hidden="true"></div>
+<p class="hint" id="hint">Touch the surface</p>
+
+<main class="content" id="content" tabindex="-1">
+  <h1>The craft of cinema. <em>The possibilities of AI.</em></h1>
+  <div class="grid">
+    <div>
+      <p class="eyebrow" style="margin-bottom:22px">Traditional, generative AI and hybrid filmmaking</p>
+      <p class="lede">We are a professional film production and generative AI filmmaking studio combining cinematic storytelling with advanced production technologies.</p>
+      <p>Our filmmakers, creative directors, designers and AI artists bring together traditional live-action production, computer-generated imagery and generative AI to create compelling visual content for global audiences. From concept and screenplay to the final cinematic frame, we manage the entire filmmaking process.</p>
+      <a class="cta" href="#">Start a film ↗</a>
+    </div>
+    <ul class="caps">
+      <li><span>01</span>AI-generated films and commercials</li>
+      <li><span>02</span>Hybrid AI and live-action films</li>
+      <li><span>03</span>Corporate and brand films</li>
+      <li><span>04</span>Product launch and demonstration films</li>
+      <li><span>05</span>Enterprise case study films</li>
+      <li><span>06</span>Cinematic 3D animation and CGI</li>
+      <li><span>07</span>AI-generated characters and virtual presenters</li>
+      <li><span>08</span>Multilingual content and localisation</li>
+      <li><span>09</span>Digital advertising and social media content</li>
+      <li><span>10</span>Visual effects and post-production</li>
+    </ul>
+  </div>
+  <p class="tag">Powered by AI. <i>Directed by filmmakers.</i></p>
+</main>
+<div id="hud" aria-hidden="true">preparing…</div>
+
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
+
+const hud = document.getElementById('hud'), hint = document.getElementById('hint'), canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
+const clean = new URLSearchParams(location.search).has('clean');
+if (clean) hud.style.display = 'none';
+const fail = (why) => { document.documentElement.classList.add('nogl'); canvas.remove(); hud.textContent = why; throw new Error(why); };
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch (e) { fail('no WebGL: static fallback'); }
+if (!renderer.capabilities.isWebGL2) fail('no WebGL2: static fallback');
+
+// ---------------- configuration ----------------
+const CFG = {
+  horizon: .82,          // where the water meets the sky, in screen height from the bottom
+  planeHalfWidth: 1.6,   // simulated water, in multiples of the screen aspect at the nearest edge
+  planeDepth: 4,         // simulated water reaches 4x the distance of the screen's bottom edge; beyond it lies still
+  simH: coarse ? 256 : 384,
+  damping: .986,         // how quickly ripples die: the surface returns to a mirror in ~2 s
+  revealDecay: .982,     // how long the depth stays visible after the water moves (~1 s)
+};
+let W = innerWidth, H = innerHeight, aspect = W / H;
+let dpr = Math.min(devicePixelRatio, coarse ? 1.5 : 2);
+renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+
+// ---------------- textures: the reflection (a world that isn't there), and what lies beneath ----------------
+const reflCanvas = document.createElement('canvas'), deepCanvas = document.createElement('canvas'), wordCanvas = document.createElement('canvas');
+const tex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
+const reflTex = tex(reflCanvas), deepTex = tex(deepCanvas), wordTex = tex(wordCanvas);
+const img = new Image(); img.src = 'space.jpg';
+
+function paint() {
+  const cw = Math.min(2560, Math.round(W * dpr)), ch = Math.round(cw / aspect), k = cw / W;
+  const hy = (1 - CFG.horizon) * ch;   // horizon, in canvas px from the top
+  // reflection: the sky's glow mirrored, a light column, and a heading that exists only in the water
+  reflCanvas.width = cw; reflCanvas.height = ch;
+  let c = reflCanvas.getContext('2d');
+  let g = c.createLinearGradient(0, hy, 0, ch);
+  g.addColorStop(0, 'rgb(25,28,33)'); g.addColorStop(.22, 'rgb(12,13,16)'); g.addColorStop(.6, 'rgb(6,6,7)'); g.addColorStop(1, 'rgb(4,4,4)');
+  c.fillStyle = g; c.fillRect(0, 0, cw, ch);
+  c.save(); c.translate(cw / 2, hy); c.scale(1, 9);
+  g = c.createRadialGradient(0, 0, 0, 0, 0, cw * .06); g.addColorStop(0, 'rgba(225,220,205,.16)'); g.addColorStop(1, 'rgba(225,220,205,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, cw * .06, 0, 7); c.fill(); c.restore();
+  const fs = Math.min(W * .1, H * .155) * k, ty = ch * .4;
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `800 ${fs}px "Barlow Condensed"`;
+  // the smear below each letter is what makes type read as a reflection on water rather than a label
+  c.save(); c.filter = `blur(${fs * .09}px)`; c.globalAlpha = .22; c.translate(cw / 2, ty + fs * .05); c.scale(1, -1.7); c.fillStyle = '#e8e2d6';   // flipped and stretched toward the viewer
+  c.fillText('THE CRAFT OF CINEMA.', 0, 0); c.restore();
+  c.fillStyle = '#ebe5d9'; c.fillText('THE CRAFT OF CINEMA.', cw / 2, ty);
+  // beneath: the film frame, covering the water
+  deepCanvas.width = cw; deepCanvas.height = ch; c = deepCanvas.getContext('2d');
+  const s = Math.max(cw / img.width, ch / img.height) * 1.04;
+  c.drawImage(img, (cw - img.width * s) / 2, ch - img.height * s, img.width * s, img.height * s);
+  // beneath: the second line, submerged (one channel; coloured in the shader so the grade never turns it teal)
+  wordCanvas.width = cw; wordCanvas.height = ch; c = wordCanvas.getContext('2d');
+  c.fillStyle = '#000'; c.fillRect(0, 0, cw, ch);
+  c.textAlign = 'center'; c.font = `italic 400 ${fs * 1.02}px "Instrument Serif"`; c.fillStyle = '#fff'; c.filter = `blur(${fs * .012}px)`;
+  c.fillText('The possibilities of AI.', cw / 2, ch * .67);
+  reflTex.needsUpdate = deepTex.needsUpdate = wordTex.needsUpdate = true;
+}
+
+// ---------------- the water: a height-field wave simulation, ping-ponged on the GPU ----------------
+// r = height now, g = height one step ago, b = "reveal": recent motion, remembered for about a second
+let simW, simH, rtA, rtB;
+const rtOpts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping };
+const A = () => aspect * CFG.planeHalfWidth;
+function makeTargets() {
+  simH = CFG.simH; simW = Math.round(simH * (2 * A()) / (CFG.planeDepth - 1));   // square texels: ripples stay round on the water plane
+  rtA?.dispose(); rtB?.dispose();
+  rtA = new THREE.WebGLRenderTarget(simW, simH, rtOpts); rtB = new THREE.WebGLRenderTarget(simW, simH, rtOpts);
+  for (const rt of [rtA, rtB]) { renderer.setRenderTarget(rt); renderer.setClearColor(0, 0); renderer.clear(); }
+  renderer.setRenderTarget(null);
+}
+const quad = new THREE.PlaneGeometry(2, 2), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
+const simMat = new THREE.ShaderMaterial({
+  uniforms: { uPrev: { value: null }, uTexel: { value: new THREE.Vector2() }, uA: { value: new THREE.Vector2(-9, -9) }, uB: { value: new THREE.Vector2(-9, -9) },
+              uAmp: { value: 0 }, uRad: { value: .022 }, uSimAspect: { value: 1 }, uDamp: { value: CFG.damping }, uDecayB: { value: CFG.revealDecay } },
+  vertexShader: VS, depthTest: false, depthWrite: false,
+  fragmentShader: `
+    uniform sampler2D uPrev; uniform vec2 uTexel, uA, uB; uniform float uAmp, uRad, uSimAspect, uDamp, uDecayB; varying vec2 vUv;
+    float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p-a, ba = b-a; float h = clamp(dot(pa,ba)/max(dot(ba,ba),1e-8), 0., 1.); return length(pa - ba*h); }
+    void main(){
+      vec4 c = texture2D(uPrev, vUv);
+      float l = texture2D(uPrev, vUv - vec2(uTexel.x, 0.)).r, r = texture2D(uPrev, vUv + vec2(uTexel.x, 0.)).r;
+      float d = texture2D(uPrev, vUv - vec2(0., uTexel.y)).r, u = texture2D(uPrev, vUv + vec2(0., uTexel.y)).r;
+      float h = ((l + r + d + u) * .5 - c.g) * uDamp;          // discrete wave equation: waves travel, interfere, and die away
+      vec2 q = vec2(uSimAspect, 1.); float dd = seg(vUv*q, uA*q, uB*q);
+      h -= uAmp * exp(-dd*dd / (uRad*uRad));                  // the pointer presses the surface along its path
+      vec2 e = min(vUv, 1. - vUv); h *= mix(.86, 1., smoothstep(0., .05, min(e.x, e.y)));   // soft absorbing shore: no echoes off the edges
+      float slope = length(vec2(r - l, u - d));
+      float rev = max(c.b * uDecayB, clamp(slope * 26., 0., 1.));
+      gl_FragColor = vec4(h, c.r, rev, 1.);
+    }`,
+});
+const simScene = new THREE.Scene(); simScene.add(new THREE.Mesh(quad, simMat));
+
+// ---------------- the surface: mirror when still, window when moving ----------------
+const U = {
+  uSim: { value: null }, uRefl: { value: reflTex }, uDeep: { value: deepTex }, uWord: { value: wordTex },
+  uTexel: { value: new THREE.Vector2() }, uAspect: { value: aspect }, uA: { value: A() }, uDepth: { value: CFG.planeDepth },
+  uH0: { value: CFG.horizon }, uTime: { value: 0 }, uLight: { value: new THREE.Vector2(.5, .3) }, uLightAmt: { value: 0 }, uDive: { value: 0 }, uCalm: { value: reduce ? 1 : 0 },
+};
+const surfMat = new THREE.ShaderMaterial({
+  uniforms: U, vertexShader: VS, depthTest: false, depthWrite: false,
+  fragmentShader: `
+    uniform sampler2D uSim, uRefl, uDeep, uWord; uniform vec2 uTexel, uLight;
+    uniform float uAspect, uA, uDepth, uH0, uTime, uLightAmt, uDive, uCalm; varying vec2 vUv;
+    void main(){
+      vec2 s = vUv;
+      vec3 hor = vec3(.098, .11, .13);
+      if (s.y > uH0) {                                         // the sky: empty. Nothing above the water casts that reflection.
+        float k = (s.y - uH0) / max(1. - uH0, 1e-3);
+        vec3 col = mix(hor, vec3(.012), pow(k, .45));
+        col += vec3(.9, .87, .8) * .05 * exp(-pow((s.x - .5) * uAspect * 7., 2.)) * exp(-k * 9.);
+        gl_FragColor = vec4(col, 1.); return;
+      }
+      // screen -> water plane: perspective, so ripples flatten into ellipses toward the horizon
+      float dist = uH0 / (uH0 - s.y);
+      vec2 P = vec2((s.x - .5) * uAspect * dist, dist);
+      vec2 su = vec2(P.x / (2. * uA) + .5, (P.y - 1.) / (uDepth - 1.));
+      float inside = step(0., su.x) * step(su.x, 1.) * step(su.y, 1.);
+      vec4 c = texture2D(uSim, su);
+      float hl = texture2D(uSim, su - vec2(uTexel.x, 0.)).r, hr = texture2D(uSim, su + vec2(uTexel.x, 0.)).r;
+      float hd = texture2D(uSim, su - vec2(0., uTexel.y)).r, hu = texture2D(uSim, su + vec2(0., uTexel.y)).r;
+      vec2 grad = vec2(hr - hl, hu - hd) * inside;
+      float lap = (hl + hr + hd + hu - 4. * c.r) * inside;
+      float rev = c.b * inside;
+      // a surface that is never quite frozen: a long, slow swell, felt more than seen
+      float t = uTime * (1. - uCalm);
+      grad += vec2(sin(P.y * 5.1 - t * .55 + P.x * .8), cos(P.y * 7.3 - t * .4 - P.x * 1.3)) * .0016 / dist;
+      float att = 1. / dist;                                    // the same ripple moves the image less in the distance
+      float slope = length(grad);
+      vec2 off = grad * 1.15 * att;
+      // MIRROR: the reflection, bent by the surface
+      vec3 refl = texture2D(uRefl, s + off * vec2(1., .6)).rgb;
+      float far = smoothstep(.5, 1., s.y / uH0);
+      // DEPTH: where the surface tilts, the mirror lets go and the water becomes a window (steep angles transmit)
+      float T = clamp(slope * 9. + rev * .9, 0., 1.) * (1. - far * .75);
+      T = clamp(T + uDive, 0., 1.);
+      vec2 du = (s - .5) / (1. + .1 * uDive) + .5 - off * 2.4;   // refraction bends the depths harder than the reflection
+      vec3 deep = texture2D(uDeep, du).rgb;
+      float lum = dot(deep, vec3(.3, .55, .15));
+      vec3 graded = mix(vec3(lum) * vec3(.42, .62, .7), deep, .28) * .62;      // the city, seen through dark water
+      deep = mix(graded, deep, uDive);
+      float word = texture2D(uWord, du).r;
+      vec2 lv = s - uLight; lv.x *= uAspect;
+      float lit = exp(-dot(lv, lv) / .055) * uLightAmt;
+      float caust = clamp(-lap * 70., 0., 1.);                  // light focused by the ripples above: caustics from the real waves
+      deep *= mix(.5 + .9 * lit + caust * .9, .9, uDive);
+      deep += vec3(1., .31, .07) * word * (.55 + .8 * lit + .5 * T) * (1. - uDive);   // the line leaves the water as it becomes the real heading          // the second line, glowing signal-orange in the deep
+      deep = mix(deep, hor * .7, far * (1. - uDive));
+      float F = mix(.82, .98, far) * (1. - uDive);
+      vec3 col = refl * F * (1. - T) * (1. - uDive) + deep * T;
+      // glints: ripples near the light catch it
+      col += vec3(.92, .94, 1.) * lit * smoothstep(.002, .03, slope) * .55 * (1. - uDive);
+      col += vec3(.75, .8, .9) * clamp(grad.y * 6., 0., 1.) * .05 * (1. - far);
+      gl_FragColor = vec4(col, 1.);
+    }`,
+});
+const scene = new THREE.Scene(); scene.add(new THREE.Mesh(quad, surfMat));
+
+// ---------------- pointer ----------------
+const P = { tx: .5, ty: .25, x: .5, y: .25, px: .5, py: .25, lx: .5, ly: .25, speed: 0, pres: 0, target: 0, moved: false, last: 0 };
+const drops = [];
+function toSim(sx, sy) {   // screen uv -> simulation uv on the water plane (null above the horizon)
+  const h0 = U.uH0.value; if (sy >= h0 - .004) return null;
+  const d = h0 / (h0 - sy); return [((sx - .5) * aspect * d) / (2 * A()) + .5, (d - 1) / (CFG.planeDepth - 1)];
+}
+function point(cx, cy) {
+  P.tx = cx / W; P.ty = 1 - cy / H; P.target = 1; P.last = performance.now();
+  if (!P.moved) { P.moved = true; P.x = P.px = P.lx = P.tx; P.y = P.py = P.ly = P.ty; hint.classList.remove('on'); }
+}
+addEventListener('pointermove', e => point(e.clientX, e.clientY), { passive: true });
+addEventListener('pointerdown', e => { point(e.clientX, e.clientY); drops.push([e.clientX / W, 1 - e.clientY / H, .16]); }, { passive: true });   // a tap is a drop
+addEventListener('touchmove', e => point(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+document.addEventListener('pointerleave', () => P.target = 0);
+addEventListener('blur', () => P.target = 0);
+
+// ---------------- scroll: the dive ----------------
+function applyScroll() {
+  const p = Math.min(1, Math.max(0, scrollY / (innerHeight * .9))), e = p * p * (3 - 2 * p);
+  U.uDive.value = e;
+  U.uH0.value = CFG.horizon + (1.12 - CFG.horizon) * e;   // the view tips down through the surface; the sky leaves the frame
+  if (p > .02) hint.classList.remove('on');
+  if (reduce) render();
+}
+addEventListener('scroll', applyScroll, { passive: true });
+
+// ---------------- resize ----------------
+let rz;
+function resize() {
+  W = innerWidth; H = innerHeight; aspect = W / H;
+  renderer.setSize(W, H, false);
+  U.uAspect.value = aspect; U.uA.value = A();
+  makeTargets(); paint();
+  U.uTexel.value.set(1 / simW, 1 / simH); simMat.uniforms.uTexel.value.set(1 / simW, 1 / simH); simMat.uniforms.uSimAspect.value = simW / simH;
+  applyScroll(); if (reduce) render();
+}
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(resize, 150); });
+
+// ---------------- frame ----------------
+const damp = (a, b, l, dt) => b + (a - b) * Math.exp(-l * dt);
+function step(a, b, amp) {
+  const su = simMat.uniforms; su.uPrev.value = rtA.texture;
+  if (a && b && amp > 0) { su.uA.value.set(...a); su.uB.value.set(...b); su.uAmp.value = amp; } else su.uAmp.value = 0;
+  renderer.setRenderTarget(rtB); renderer.render(simScene, cam); [rtA, rtB] = [rtB, rtA];
+}
+function render() { U.uSim.value = rtA.texture; renderer.setRenderTarget(null); renderer.render(scene, cam); }
+
+const t0 = performance.now(); let last = t0, simAcc = 0, frames = 0, acc = 0, fpsT = t0, cueT = 1.4, tuned = false, slow = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; const t = (now - t0) / 1000;
+  P.px = P.x; P.py = P.y;
+  P.x = damp(P.x, P.tx, 18, dt); P.y = damp(P.y, P.ty, 18, dt);
+  P.lx = damp(P.lx, P.tx, 6, dt); P.ly = damp(P.ly, P.ty, 6, dt);
+  const v = Math.hypot((P.x - P.px) * aspect, P.y - P.py) / Math.max(dt, 1e-3);
+  P.speed = damp(P.speed, v, 8, dt);
+  if (coarse && now - P.last > 1200) P.target = 0;
+  P.pres = damp(P.pres, P.target, 4, dt);
+
+  // before anyone moves: one drop falls, then another, every few seconds. The mirror teaches that it is water.
+  if (!P.moved && t > cueT) { drops.push([.5 + (cueT > 2 ? (Math.random() - .5) * .5 : 0), .2 + Math.random() * .12, .12]); cueT += 4.2; if (cueT > 5 && !clean) hint.classList.add('on'); }
+
+  const sink = 1 - U.uDive.value;
+  // slow movement barely marks the mirror; fast movement drags a wake
+  const amp = (.0012 + .022 * Math.min(P.speed / 1.2, 1.4)) * P.pres * sink;
+  const a = toSim(P.px, P.py), b = toSim(P.x, P.y);
+  // fixed 120 steps per second, so waves travel at the same speed on 60 Hz and 120 Hz screens
+  simAcc = Math.min(simAcc + dt, 4 / 120);
+  let first = true;
+  while (simAcc >= 1 / 120) {
+    simAcc -= 1 / 120;
+    if (first) { const drop = drops.shift(); if (drop) { const d = toSim(drop[0], drop[1]); step(d, d, drop[2] * sink); } else step(a, b, amp); first = false; }
+    else step(null, null, 0);
+  }
+
+  U.uTime.value = t; U.uLight.value.set(P.lx, P.ly); U.uLightAmt.value = P.pres * sink;
+  render();
+
+  frames++; acc += dt;
+  if (!tuned && t > 1 && t < 3) slow += dt > .02 ? 1 : 0;
+  if (!tuned && t >= 3) { tuned = true; if (slow > 25) { renderer.setPixelRatio(1); renderer.setSize(W, H, false); } }
+  if (now - fpsT > 500) { if (!clean) hud.textContent = `${Math.round(frames / acc)} fps · water ${simW}×${simH}`; frames = 0; acc = 0; fpsT = now; }
+  requestAnimationFrame(frame);
+}
+
+await Promise.all([img.decode(), document.fonts.load('800 40px "Barlow Condensed"'), document.fonts.load('italic 400 40px "Instrument Serif"')]);
+resize();
+if (reduce) { hud.textContent = 'reduced motion: still mirror'; render(); }
+else requestAnimationFrame(t => { last = t; frame(t); });
+</script>
+</body>
+</html>
