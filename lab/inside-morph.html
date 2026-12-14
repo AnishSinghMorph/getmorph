@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Morph</title>
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f4efe6;--muted:#bdb6aa;--signal:#ff4f12}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0e10;color:var(--cream);font-family:"Instrument Sans",system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none}
+#c.drag{cursor:grabbing}
+#fade{position:fixed;inset:0;background:#08090b;opacity:1;pointer-events:none;transition:opacity .5s ease;z-index:5}
+.bar{position:fixed;left:0;right:0;height:0;background:#000;transition:height .9s cubic-bezier(.6,0,.2,1);z-index:6}
+#barT{top:0}#barB{bottom:0}body.film .bar{height:11vh}
+#brand{position:fixed;top:20px;left:24px;z-index:8;font:800 22px "Barlow Condensed";letter-spacing:.2em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+#brand small{display:block;font:500 10px "JetBrains Mono";letter-spacing:.16em;color:var(--muted);margin-top:2px}
+#tools{position:fixed;top:18px;right:20px;z-index:8;display:flex;gap:8px}
+button,.btn{font:500 11px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--cream);background:rgba(12,12,13,.55);border:1px solid rgba(244,239,230,.28);padding:9px 12px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none}
+button:hover,.btn:hover{border-color:var(--cream)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+#dir{position:fixed;top:60px;right:20px;z-index:8;display:none;flex-direction:column;min-width:240px;background:rgba(12,12,13,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(244,239,230,.4)}
+#dir.on{display:flex}
+#dir b{font:500 10px "JetBrains Mono";letter-spacing:.16em;color:var(--signal);padding:12px 14px 6px}
+#dir button{border:0;background:none;text-align:left;padding:9px 14px;text-transform:none;letter-spacing:0;font:500 14px "Instrument Sans";backdrop-filter:none}
+#dir button span{font:11px "JetBrains Mono";color:var(--muted);margin-right:10px}
+#dir button:hover{background:rgba(244,239,230,.08)}
+#placard{position:fixed;left:24px;bottom:24px;z-index:8;width:min(370px,calc(100vw - 48px));background:rgba(12,12,13,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(244,239,230,.45);padding:14px 16px 16px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;pointer-events:none}
+#placard.on{opacity:1;transform:none;pointer-events:auto}
+#placard .k{font:500 10px "JetBrains Mono";letter-spacing:.16em;color:var(--signal);text-transform:uppercase}
+#placard h2{font:600 22px/1.12 "Instrument Sans";letter-spacing:-.015em;margin:6px 0 8px}
+#placard p{margin:0 0 10px;color:#d8d1c4;font-size:14px;line-height:1.5}
+#placard .t{font:11px/1.7 "JetBrains Mono";color:var(--muted);margin-bottom:12px}
+#placard .acts{display:flex;flex-wrap:wrap;gap:8px}
+#placard .acts a,#placard .acts button{font:500 11px "JetBrains Mono"}
+#placard .acts .primary{background:var(--cream);color:#111;border-color:var(--cream)}
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:7;font:11px "JetBrains Mono";letter-spacing:.08em;color:var(--cream);background:rgba(12,12,13,.5);padding:7px 12px;border-radius:999px;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+#title{position:fixed;inset:0;z-index:7;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.4s}
+#title.on{opacity:1}
+#title small{font:500 11px "JetBrains Mono";letter-spacing:.3em;color:var(--cream)}
+#title h1{margin:10px 0 0;font:800 clamp(54px,9vw,140px)/.86 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+#final{position:fixed;inset:0;z-index:7;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s}
+#final.on{opacity:1}
+#final small{font:500 11px "JetBrains Mono";letter-spacing:.28em;color:var(--muted)}
+#final h2{margin:12px 0 0;font:800 clamp(48px,8vw,128px)/.88 "Barlow Condensed";text-transform:uppercase;letter-spacing:.02em}
+#final h2 em{font:italic 400 1.02em/1 "Instrument Serif",serif;text-transform:none;color:var(--signal)}
+#final .ask{margin-top:34px;opacity:0;transition:opacity 1.2s .2s;pointer-events:none}
+#final.ask .ask{opacity:1;pointer-events:auto}
+#final .ask p{font:500 clamp(20px,2.2vw,30px) "Instrument Sans";letter-spacing:-.02em;margin:0 0 18px}
+#final .ask .row{display:flex;gap:10px;justify-content:center}
+#final .ask .primary{background:var(--cream);color:#111;border-color:var(--cream)}
+#lift{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:8;display:none;flex-direction:column;gap:6px;background:rgba(20,20,22,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px;border:1px solid rgba(244,239,230,.2)}
+#lift.on{display:flex}
+#lift b{font:500 10px "JetBrains Mono";letter-spacing:.16em;color:var(--signal);margin-bottom:4px}
+#lift button{text-align:left;min-width:220px;display:flex;gap:12px;align-items:center}
+#lift button i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid rgba(244,239,230,.5);border-radius:50%;font-size:10px}
+#lift button:disabled{opacity:.4;cursor:default}
+#text{position:fixed;inset:0;z-index:20;background:#f4efe6;color:#141414;overflow:auto;padding:min(8vw,72px) min(7vw,96px);display:none}
+#text.on{display:block}
+#text h1{font:800 clamp(48px,7vw,104px)/.9 "Barlow Condensed";text-transform:uppercase;margin:0 0 18px}
+#text h2{font:600 28px "Instrument Sans";letter-spacing:-.02em;margin:48px 0 6px}
+#text h3{font:600 18px "Instrument Sans";margin:22px 0 4px}
+#text p{max-width:62ch;line-height:1.55;margin:0 0 6px;color:#3a3a3a}
+#text a{color:#141414}
+#text .k{font:500 11px "JetBrains Mono";letter-spacing:.16em;color:#c53d0b;text-transform:uppercase}
+#text .close{position:fixed;top:18px;right:20px;color:#141414;background:#f4efe6;border-color:#141414;backdrop-filter:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.28))}
+@media (max-width:700px){#placard{left:12px;right:12px;bottom:12px;width:auto}#hint{bottom:auto;top:64px}#lift{right:12px;top:auto;bottom:12px;transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Inside Morph: an explorable 3D campus. Use the campus directory or read as text for the same content."></canvas>
+<div id="vig"></div>
+<div class="bar" id="barT"></div><div class="bar" id="barB"></div>
+<div id="fade"></div>
+<div id="brand" aria-hidden="true">MORPH+<small>INSIDE MORPH · EMERGING TECHNOLOGY</small></div>
+<div id="tools">
+  <button id="dirBtn" aria-expanded="false" aria-controls="dir">Campus directory</button>
+  <button id="textBtn">Read as text</button>
+</div>
+<nav id="dir" aria-label="Campus directory"><b>CAMPUS DIRECTORY</b></nav>
+<section id="placard" aria-live="polite"></section>
+<div id="lift" role="group" aria-label="Lift"><b>THE CORE · LIFT</b></div>
+<div id="hint">Drag to look · click the ground to walk · click a building to visit · WASD to move</div>
+<div id="title"><small>MORPH · DIGITAL EXPERIENCE CAMPUS</small><h1>Inside Morph</h1></div>
+<div id="final" aria-live="polite"><small>EVERY DISTRICT · ONE SYSTEM</small><h2>Creating what’s <em>NXT+</em></h2>
+  <div class="ask"><p>What should we build next?</p><div class="row"><a class="btn primary" id="talk" href="https://anishsinghmorph.github.io/getmorph/contact/">Let’s talk ↗</a><button id="again">Walk the campus again</button></div></div></div>
+<article id="text" aria-label="Inside Morph as text"><button class="close" id="textClose">Close ✕</button><div id="textBody"></div></article>
+
+<script type="module">
+import * as THREE from 'three';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// =====================================================================================================================
+// INSIDE MORPH: the emerging-technology library as a campus.
+//  Exterior: a believable campus (gate → boulevard → plaza → three districts around the Core), lit late afternoon,
+//  moving to night as you visit. Each district is one of Morph's verticals; its interior holds that vertical's
+//  technologies (the twelve from /emerging-technologies/, copied verbatim). Each interior follows one pattern:
+//  REAL → ANOMALY → DIGITAL REVEAL → FULL → RETURN.  The Core's lift links the floors and ends on the roof.
+//  Everything is procedural geometry; no models are downloaded.
+// =====================================================================================================================
+const SITE = 'https://anishsinghmorph.github.io/getmorph';
+const TECH = {
+  'Generative AI': ['Develop several visual treatments from one storyboard. Check continuity by cutting consecutive shots together before choosing a treatment.', '/insights/from-storyboard-to-film/', 'Read the production guide'],
+  'AI Filmmaking': ['Decide which shots require photographed people or products and which can be generated. Track those choices through the edit and delivery.', '/insights/ai-or-live-action/', 'Compare production approaches'],
+  'Spatial Computing': ['Anchor a product preview to a person or place. A shopper can see a shade in the LipHue smart mirror as they try different options.', '/case-studies/liphue-smart-mirror-ecommerce/', 'See the LipHue smart mirror'],
+  'Digital Twins': ['A digital twin links a model to information about its physical counterpart. Specify the data source, refresh interval and visitor decision before modelling the scene.', '/insights/emerging-technologies-in-centres/', 'Plan a demonstration'],
+  'Gesture Recognition': ['Map a deliberate movement to one action. Test the reach of seated and standing visitors and provide a second way to make the same selection.', '/interactive-applications/', 'Explore interaction design'],
+  'Conversational AI': ['Let visitors ask about a defined subject using an approved content library. Test interruptions, uncertain answers and handover to a presenter.', '/insights/ai-powered-experience-centre/', 'Brief an AI-powered centre'],
+  'Advanced LED Displays': ['Viewing distance, brightness and the shape of the display determine how content reads. Bengaluru Airport’s Terminal 2 film shows media spread across a ceiling installation.', '/case-studies/bangalore-airport-dynamic/', 'See the Terminal 2 installation'],
+  'Projection Mapping': ['Align moving images with a physical surface. Test the alignment, ambient light and visitor shadows from the positions people will actually occupy.', '/case-studies/tata-elxsi-experiences/', 'Watch the Tata Elxsi mapping film'],
+  'Computer Vision': ['A camera can locate a face or an object to position an overlay. Check the lighting, camera angle and behaviour when two people enter the frame.', '/case-studies/liphue-smart-mirror-ecommerce/', 'Explore virtual try-on'],
+  'Simulation & Gamification': ['Connect a physical input to visible feedback so a visitor can understand the relationship by trying it. The Herbalife cycling activation puts the rider inside the interaction.', '/case-studies/herbalife-interactive-cycling-experience/', 'See the cycling experience'],
+  'AI Digital Humans': ['For a virtual presenter, define its subject, approved script, voice permissions and fallback when a question is outside its remit.', '/insights/ai-powered-experience-centre/', 'Design a visitor conversation'],
+  'Real-time 3D & XR': ['A visitor can explore a scene from a changing viewpoint. Choose between a shared display and a headset based on the visit, staffing and accessibility.', '/case-studies/astrazeneca-virtual-reality/', 'View the AstraZeneca VR project'],
+};
+const PLACES = {
+  gate:   { name: 'Main gate', kicker: 'Arrival', text: 'Morph. Creating what’s NXT+. The boulevard leads to the plaza and the three districts.', view: { x: 0, z: 214, h: 6, yaw: 0, pitch: .02 } },
+  plaza:  { name: 'Morph Plaza', kicker: 'Campus hub', text: 'The districts open off the plaza: the Film Studio to the west, the AI & Application Lab to the north, the Experience Centre to the east. At the centre, the Core holds the technology library.', view: { x: 0, z: 64, h: 9, yaw: 0, pitch: -.05 } },
+  studio: { name: 'Film Studio', kicker: 'Films & AI Filmmaking', text: 'Powered by AI. Directed by filmmakers. Traditional, generative AI and hybrid filmmaking.', techs: ['Generative AI', 'AI Filmmaking'], view: { x: -64, z: 16, h: 4.5, yaw: Math.PI / 2 - .3, pitch: .1 }, door: { x: -106, z: 0 }, interior: 'studio', enter: 'Enter the studio' },
+  centre: { name: 'Experience Centre', kicker: 'Immersive Experience Centres & Events', text: 'We engineer experiences. Experience centres, exhibitions and events, from design to turnkey execution.', techs: ['Advanced LED Displays', 'Projection Mapping', 'Gesture Recognition', 'Simulation & Gamification'], view: { x: 70, z: -16, h: 4.5, yaw: -Math.PI / 2 - .3, pitch: .04 }, door: { x: 110, z: 0 }, interior: 'showroom', enter: 'Enter the showroom' },
+  lab:    { name: 'AI & Application Lab', kicker: 'Digital & AI Application Technology', text: 'Beyond the screen. Intelligence meets interaction. Immersive environments, simulations, extended reality and intelligent applications.', techs: ['Conversational AI', 'AI Digital Humans', 'Computer Vision', 'Digital Twins', 'Spatial Computing', 'Real-time 3D & XR'], view: { x: 14, z: -58, h: 4.5, yaw: .2, pitch: .16 }, door: { x: 0, z: -110 }, interior: 'lab', enter: 'Enter the lab' },
+  core:   { name: 'The Core', kicker: 'Technology library', text: 'All twelve technologies, connected. The lift serves every district and the roof.', view: { x: 0, z: 40, h: 4, yaw: 0, pitch: .2 }, door: { x: 0, z: 14 }, interior: 'lift', enter: 'Take the lift' },
+};
+
+const $ = (s) => document.querySelector(s);
+const canvas = $('#c'), fadeEl = $('#fade'), placard = $('#placard'), hint = $('#hint');
+const mobile = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const rr = (a, b) => a + rnd() * (b - a);
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+const fade = async (on, ms = 500) => { fadeEl.style.transitionDuration = (reduce ? 200 : ms) + 'ms'; fadeEl.style.opacity = on ? 1 : 0; await wait(reduce ? 200 : ms); };
+
+// ---------- text version (also the no-WebGL fallback) ----------
+(function textVersion() {
+  const groups = ['studio', 'centre', 'lab'].map(k => PLACES[k]);
+  $('#textBody').innerHTML = `<p class="k">Morph · Emerging technology</p><h1>Inside Morph</h1>
+    <p>We explore and integrate emerging technologies to solve creative and enterprise communication challenges. This campus groups the twelve technologies by the part of Morph that uses them.</p>` +
+    groups.map(g => `<h2>${g.name}</h2><p class="k">${g.kicker}</p><p>${g.text}</p>` + g.techs.map(t => `<h3>${t}</h3><p>${TECH[t][0]}</p><p><a href="${SITE + TECH[t][1]}">${TECH[t][2]} ↗</a></p>`).join('')).join('') +
+    `<h2>What should we build next?</h2><p><a href="${SITE}/contact/">Let’s talk ↗</a></p>`;
+  const tb = $('#textBtn'), tx = $('#text');
+  tb.onclick = () => { tx.classList.add('on'); $('#textClose').focus(); };
+  $('#textClose').onclick = () => { tx.classList.remove('on'); tb.focus(); };
+})();
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance' }); }
+catch (e) { renderer = null; }
+if (!renderer) { $('#text').classList.add('on'); $('#textClose').style.display = 'none'; fadeEl.style.opacity = 0; throw new Error('WebGL unavailable: showing the text version'); }
+
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
+renderer.setSize(innerWidth, innerHeight, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = !mobile; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, .1, 2400);
+camera.rotation.order = 'YXZ'; camera.layers.enable(1);
+await Promise.all(['800 100px "Barlow Condensed"', '600 100px "Barlow Condensed"', '500 30px "JetBrains Mono"'].map(f => document.fonts.load(f)));   // signs are drawn into textures: fonts first
+const pmrem = new THREE.PMREMGenerator(renderer);
+const roomEnv = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+
+// ---------- textures ----------
+function canvasTex(w, h, draw, { repeat = false, srgb = true } = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+// one texture tile = 32 m × 32 m: 8 bays of 4 m by 8 floors of 4 m (box() writes UVs in metres / 32)
+const winTex = canvasTex(256, 256, (g) => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256);
+  for (let fy = 0; fy < 8; fy++) for (let bx = 0; bx < 8; bx++) {
+    if (rnd() > .58) continue;
+    const warm = rnd() < .82, k = .45 + rnd() * .55, c = warm ? '255,210,150' : '205,225,255';
+    const gr = g.createLinearGradient(0, fy * 32 + 4, 0, fy * 32 + 30); gr.addColorStop(0, `rgba(${c},${k})`); gr.addColorStop(1, `rgba(${c},${k * .3})`);
+    g.fillStyle = gr; g.fillRect(bx * 32 + 2, fy * 32 + 4, 28, 26);
+  }
+}, { repeat: true });
+const mulTex = canvasTex(256, 256, (g) => {
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#45484b';
+  for (let i = 0; i < 8; i++) { g.fillRect(i * 32, 0, 2, 256); g.fillRect(i * 32 + 16, 0, 1, 256); g.fillRect(0, i * 32, 256, 4); }
+}, { repeat: true });
+const noiseTex = (base, amp, n = 256, rep = 1) => canvasTex(n, n, (g) => {
+  const d = g.createImageData(n, n), [r, gg, b] = base;
+  for (let i = 0; i < n * n; i++) { const v = (rnd() - .5) * amp; d.data[i * 4] = r + v; d.data[i * 4 + 1] = gg + v; d.data[i * 4 + 2] = b + v; d.data[i * 4 + 3] = 255; }
+  g.putImageData(d, 0, 0);
+}, { repeat: true });
+const pavTex = canvasTex(512, 512, (g) => {
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const v = 196 + rnd() * 18; g.fillStyle = `rgb(${v},${v - 6},${v - 14})`; g.fillRect(x * 64, y * 64, 64, 64); }
+  g.fillStyle = 'rgba(80,72,60,.5)'; for (let i = 0; i < 8; i++) { g.fillRect(i * 64, 0, 2, 512); g.fillRect(0, i * 64, 512, 2); }
+}, { repeat: true });
+const grassTex = noiseTex([132, 138, 104], 30, 256);
+const glowTex = canvasTex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,214,160,.9)'); gr.addColorStop(1, 'rgba(255,214,160,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+function textTex(lines, { w = 1024, h = 256, color = '#f4efe6', bg = null, align = 'left', pad = 36 } = {}) {
+  return canvasTex(w, h, (g) => {
+    if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); }
+    g.textBaseline = 'alphabetic'; g.textAlign = align;
+    let y = 0;
+    for (const [txt, font, col, gap] of lines) { g.font = font; y += gap; g.fillStyle = col || color; g.fillText(txt, align === 'center' ? w / 2 : align === 'right' ? w - pad : pad, y); }
+  });
+}
+const imgs = {};
+const loadImg = (name) => new Promise(res => new THREE.TextureLoader().load('' + name, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; imgs[name] = t; res(t); }, undefined, () => res(null)));
+
+// ---------- geometry helpers ----------
+function box(w, h, d) { // UVs in metres / 32, so window and mullion grids stay true to scale on every face
+  const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0] / 32, uv.getY(k) * dims[f][1] / 32); }
+  return g;
+}
+function mesh(geo, mat, x, y, z, parent, shadow = true) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = shadow; parent.add(m); return m; }
+const block = (w, h, d, mat, x, y0, z, parent, shadow) => mesh(box(w, h, d), mat === M.glass ? [M.glass, M.glass, M.roof, M.roof, M.glass, M.glass] : mat, x, y0 + h / 2, z, parent, shadow);
+function sign(lines, w, h, opts) { const t = textTex(lines, opts); return new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: .6, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0, depthWrite: false }); }
+function label(text, sub, scale = 1) {
+  const t = textTex([[text.toUpperCase(), '600 92px "Barlow Condensed"', '#f4efe6', 110], [sub || '', '500 34px "JetBrains Mono"', '#ff8a55', 60]], { w: 1024, h: 200, bg: 'rgba(10,12,16,.62)' });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0 })); s.scale.set(5.2 * scale, 1.02 * scale, 1); return s;
+}
+
+// =====================================================================================================================
+// EXTERIOR
+// =====================================================================================================================
+const world = new THREE.Scene();
+const skyU = { uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Color() }, uNight: { value: 0 }, uDay: { value: 1 } };
+const skyMat = new THREE.ShaderMaterial({
+  uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
+  vertexShader: `varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position = p.xyww; }`,
+  fragmentShader: `uniform vec3 uZen, uHor, uSunCol, uSun; uniform float uNight, uDay; varying vec3 vD;
+    float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    void main(){ vec3 d = normalize(vD); float y = max(d.y, 0.);
+      vec3 c = mix(uHor, uZen, pow(y, .32));
+      if (d.y < 0.) c = uHor * .82;
+      float s = max(dot(d, normalize(uSun)), 0.);
+      c += uSunCol * (pow(s, 900.) * 6. * uDay + pow(s, 14.) * .22);
+      c = mix(c, uHor * 1.04, exp(-abs(d.y) * 22.) * .2);
+      vec2 g = floor(vec2(atan(d.z, d.x) * 260., asin(clamp(d.y, -1., 1.)) * 260.));
+      c += vec3(step(.9982, h21(g)) * uNight * smoothstep(.08, .4, d.y)) * .85;
+      gl_FragColor = vec4(c, 1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+});
+const skyGeo = new THREE.SphereGeometry(1800, 48, 24);
+const sky = new THREE.Mesh(skyGeo, skyMat); sky.renderOrder = -1; sky.frustumCulled = false; world.add(sky);
+const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(skyGeo, skyMat));
+world.fog = new THREE.Fog(0xd8d0c2, 320, 1900);
+
+const sun = new THREE.DirectionalLight(0xffffff, 3);
+sun.castShadow = !mobile; sun.shadow.mapSize.set(4096, 4096); sun.shadow.autoUpdate = false;
+Object.assign(sun.shadow.camera, { left: -240, right: 240, top: 240, bottom: -240, near: 10, far: 900 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .6;
+world.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight(0xcfe0f2, 0x8a7f6e, 1.1); world.add(hemi);
+
+// materials
+const M = {
+  concrete: new THREE.MeshStandardMaterial({ color: 0xcdc7bb, roughness: .92, map: noiseTex([215, 210, 200], 16, 128) }),
+  stone: new THREE.MeshStandardMaterial({ color: 0xbdb3a3, roughness: .85 }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x2a2c2f, roughness: .42, metalness: .75 }),
+  alu: new THREE.MeshStandardMaterial({ color: 0xa4a7aa, roughness: .32, metalness: .9 }),
+  wood: new THREE.MeshStandardMaterial({ color: 0x9a6a42, roughness: .7 }),
+  white: new THREE.MeshStandardMaterial({ color: 0xeeebe5, roughness: .7 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0x24303b, metalness: .92, roughness: .07, map: mulTex, emissive: 0xffd8a8, emissiveMap: winTex, emissiveIntensity: 0 }),
+  glassClear: new THREE.MeshStandardMaterial({ color: 0x9fb3c0, metalness: .25, roughness: .04, transparent: true, opacity: .32, depthWrite: false }),
+  paving: new THREE.MeshStandardMaterial({ map: pavTex, roughness: .82 }),
+  roof: new THREE.MeshStandardMaterial({ color: 0x55585b, roughness: .9 }),
+  grass: new THREE.MeshStandardMaterial({ map: grassTex, color: 0xc4c4a2, roughness: 1 }),
+  asphalt: new THREE.MeshStandardMaterial({ color: 0x3c3d3f, roughness: .95 }),
+  seam: new THREE.MeshStandardMaterial({ color: 0x223040, emissive: 0xbfe0ff, emissiveIntensity: 0, roughness: .3 }),
+  lamp: new THREE.MeshStandardMaterial({ color: 0x777777, emissive: 0xffd6a0, emissiveIntensity: 0 }),
+};
+grassTex.repeat.set(70, 70); M.concrete.map.repeat.set(3, 3);
+const glassMats = [M.glass];
+const signMats = [];
+
+const clickable = [];      // exterior meshes that answer clicks
+const footprints = [];     // walk collision (x, z, half widths)
+const tag = (obj, place) => { obj.traverse(o => { if (o.isMesh) { o.userData.place = place; clickable.push(o); } }); };
+const foot = (x, z, hw, hd) => footprints.push({ x, z, hw, hd });
+
+// ground, roads, paving
+const ground = mesh(new THREE.PlaneGeometry(3200, 3200), M.grass, 0, 0, 0, world, false); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.userData.ground = true; clickable.push(ground);
+const flat = (w, d, mat, x, z, y = .03, rot = 0) => { const m = mesh(new THREE.PlaneGeometry(w, d), mat, x, y, z, world, false); m.rotation.set(-Math.PI / 2, 0, rot); m.receiveShadow = true; m.userData.ground = true; clickable.push(m); return m; };
+const pav = (w, d, x, z, rot) => { const m = flat(w, d, M.paving, x, z, .04, rot); const t = pavTex.clone(); t.needsUpdate = true; t.repeat.set(w / 16, d / 16); m.material = M.paving.clone(); m.material.map = t; return m; };
+flat(14, 900, M.asphalt, 0, 640, .03);                                    // approach road from the south
+const ring = mesh(new THREE.RingGeometry(170, 183, 160), M.asphalt, 0, .03, 0, world, false); ring.rotation.x = -Math.PI / 2; ring.receiveShadow = true; ring.userData.ground = true; clickable.push(ring);
+const plazaDisc = mesh(new THREE.CircleGeometry(50, 96), M.paving.clone(), 0, .045, 0, world, false); plazaDisc.rotation.x = -Math.PI / 2; plazaDisc.receiveShadow = true; plazaDisc.userData.ground = true; clickable.push(plazaDisc);
+{ const t = pavTex.clone(); t.needsUpdate = true; t.repeat.set(6, 6); plazaDisc.material.map = t; }
+pav(12, 122, 0, 108);         // boulevard
+pav(9, 62, 0, -80);           // to the lab
+pav(62, 9, -80, 0);           // to the studio
+pav(62, 9, 80, 0);            // to the centre
+pav(60, 4, 0, 176, 0);        // crossing at the ring road
+// parking either side of the boulevard
+for (const sx of [-1, 1]) { const p = flat(44, 30, M.asphalt, sx * 40, 140, .035); }
+
+// ---- gate ----
+const gate = new THREE.Group(); world.add(gate);
+for (const sx of [-1, 1]) block(5, 13, 3.2, M.stone, sx * 11.5, 0, 200, gate);
+block(30, .9, 7, M.dark, 0, 13, 200, gate);
+for (const sx of [-1, 1]) { block(58, 2.4, 1.2, M.stone, sx * 43, 0, 201, gate); foot(sx * 43, 201, 29, 1); foot(sx * 11.5, 200, 2.6, 1.7); }
+block(8, 3.6, 5, M.glassClear, 22, 0, 192, gate);        // gatehouse
+block(8.6, .4, 5.6, M.dark, 22, 3.6, 192, gate);
+{ const m = sign([['MORPH+', '800 300px "Barlow Condensed"', '#f2ede4', 280]], 1024, 340, { w: 1024, h: 340 }); signMats.push(m);
+  const p = mesh(new THREE.PlaneGeometry(4.4, 1.46), m, -11.5, 8.6, 201.62, gate, false); p.rotation.z = Math.PI / 2;
+  const m2 = sign([['CREATING WHAT’S NXT+', '500 64px "JetBrains Mono"', '#e8e2d6', 90]], 1, 1, { w: 1400, h: 130 }); signMats.push(m2);
+  mesh(new THREE.PlaneGeometry(13, 1.2), m2, 43, 1.25, 201.62, gate, false); }
+tag(gate, 'gate');
+
+// ---- the Core: reflecting pool, ring lobby, glass lift shaft, roof deck ----
+const core = new THREE.Group(); world.add(core);
+let pool;
+if (!mobile) { pool = new Reflector(new THREE.CircleGeometry(20, 96), { clipBias: .003, textureWidth: innerWidth * .45, textureHeight: innerHeight * .45, color: 0x7d8a92 }); }
+else pool = new THREE.Mesh(new THREE.CircleGeometry(20, 64), new THREE.MeshStandardMaterial({ color: 0x2d3a44, metalness: .9, roughness: .08 }));
+pool.rotation.x = -Math.PI / 2; pool.position.y = .2; core.add(pool);
+mesh(new THREE.LatheGeometry([new THREE.Vector2(20, 0), new THREE.Vector2(21.3, 0), new THREE.Vector2(21.3, .55), new THREE.Vector2(20, .55)], 96), M.stone, 0, 0, 0, core);
+block(4.2, .35, 9, M.stone, 0, 0, 16, core);                                                     // causeway over the water
+mesh(new THREE.CylinderGeometry(12, 12, 5.6, 64, 1, true), M.glassClear, 0, 2.8, 0, core, false);
+mesh(new THREE.CircleGeometry(12, 64), M.stone, 0, .36, 0, core).rotation.x = -Math.PI / 2;
+mesh(new THREE.LatheGeometry([new THREE.Vector2(7, 6), new THREE.Vector2(16.5, 6), new THREE.Vector2(16.5, 7.1), new THREE.Vector2(7, 7.1)], 96), M.concrete, 0, 0, 0, core);  // floating ring roof with an oculus
+for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; mesh(new THREE.CylinderGeometry(.18, .18, 6, 10), M.dark, Math.cos(a) * 15.6, 3, Math.sin(a) * 15.6, core); }
+const SH = 46;
+mesh(new THREE.CylinderGeometry(3, 3, SH, 40, 1, true), M.glassClear, 0, SH / 2, 0, core, false);
+for (let y = 4; y < SH; y += 4) mesh(new THREE.TorusGeometry(3.02, .07, 6, 40), M.dark, 0, y, 0, core).rotation.x = Math.PI / 2;
+for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + Math.PI / 4; mesh(new THREE.BoxGeometry(.22, SH, .22), M.seam, Math.cos(a) * 3.05, SH / 2, Math.sin(a) * 3.05, core); }
+const liftCar = mesh(new THREE.CylinderGeometry(1.6, 1.6, 2.8, 24), new THREE.MeshStandardMaterial({ color: 0xcfd2d4, metalness: .8, roughness: .3, emissive: 0xfff0dc, emissiveIntensity: .2 }), 0, 2, 0, core);
+mesh(new THREE.CylinderGeometry(9, 9, .8, 64), M.concrete, 0, SH + .4, 0, core);
+mesh(new THREE.CylinderGeometry(9, 9, 1.1, 64, 1, true), M.glassClear, 0, SH + 1.35, 0, core, false);
+tag(core, 'core'); foot(0, 0, 21.5, 21.5);
+
+// ---- AI & Application Lab (north): two glass bars, a void between them, a bridge across the top ----
+const lab = new THREE.Group(); world.add(lab);
+const LZ = -126;
+block(78, 1, 30, M.stone, 0, 0, LZ, lab);
+for (const sx of [-1, 1]) {
+  block(30, 30, 24, M.glass, sx * 21, 1, LZ, lab);
+  block(31, .8, 25, M.dark, sx * 21, 31, LZ, lab);
+  for (let i = 0; i < 6; i++) block(.25, 29, .25, M.seam, sx * 21 - 15 + 2.5 + i * 5, 1.5, LZ + 12.15, lab, false);   // vertical light seams
+}
+block(12, 8, 20, M.dark, 0, 19, LZ, lab);                     // bridge
+block(12, 5.5, 2, M.glassClear, 0, 1, LZ + 6, lab, false);    // entrance glazing inside the void
+const labSign = sign([['AI & APPLICATION LAB', '800 120px "Barlow Condensed"', '#f2ede4', 140]], 1, 1, { w: 1400, h: 180 }); signMats.push(labSign);
+mesh(new THREE.PlaneGeometry(11, 1.4), labSign, 0, 23, LZ + 10.05, lab, false);
+// the first impossible thing: the glass behaves like a screen for a moment
+const anomU = { uA: { value: 0 }, uT: { value: 0 } };
+const anomMat = new THREE.ShaderMaterial({
+  uniforms: anomU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform float uA, uT; varying vec2 vUv;
+    float h(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
+    void main(){ vec2 g = vUv * vec2(30., 29.); vec2 c = fract(g / 1.25);
+      float grid = (step(.93, c.x) + step(.93, c.y)) * .25;
+      float col = floor(g.x / 1.25); float rain = fract(vUv.y * 1.6 - uT * (.25 + h(col) * .35) + h(col + 7.));
+      float band = smoothstep(.0, .25, sin(vUv.y * 3. - uT * .9 + vUv.x * 2.) * .5 + .5 - (1. - uA));
+      float a = uA * band * (grid + pow(rain, 22.) * 1.3);
+      gl_FragColor = vec4(vec3(.55, .82, 1.) * a, a); }`,
+});
+for (const sx of [-1, 1]) mesh(new THREE.PlaneGeometry(30, 29), anomMat, sx * 21, 15.5, LZ + 12.08, lab, false);
+tag(lab, 'lab'); foot(0, LZ, 37, 13);
+
+// ---- Film Studio (west): a dark sound stage with a camera aperture in its face ----
+const studio = new THREE.Group(); world.add(studio);
+block(44, 18, 34, M.dark, -132, 0, 0, studio);
+block(30, 14, 30, M.concrete, -170, 0, 10, studio);
+block(16, 9, 22, M.concrete, -164, 0, -22, studio);
+mesh(new THREE.TorusGeometry(5.6, .38, 12, 64), M.alu, -109.8, 8.4, 0, studio).rotation.y = Math.PI / 2;
+const aperture = mesh(new THREE.CircleGeometry(5.45, 64), new THREE.MeshStandardMaterial({ color: 0x0c0f13, metalness: .95, roughness: .05, emissive: 0xffc890, emissiveIntensity: 0 }), -109.85, 8.4, 0, studio, false); aperture.rotation.y = Math.PI / 2;
+for (let i = 0; i < 6; i++) { const b = mesh(new THREE.PlaneGeometry(.16, 5.3), M.dark, -109.82, 8.4, 0, studio, false); b.rotation.set(0, Math.PI / 2, i / 6 * Math.PI); }   // iris blades
+block(1, 2.6, 6, M.glassClear, -110, 0, 0, studio, false);
+block(3, .3, 8, M.alu, -108.5, 2.7, 0, studio);
+const stSign = sign([['FILM STUDIO', '800 130px "Barlow Condensed"', '#f2ede4', 140]], 1, 1, { w: 900, h: 180 }); signMats.push(stSign);
+{ const p = mesh(new THREE.PlaneGeometry(7.5, 1.5), stSign, -109.75, 16.2, 0, studio, false); p.rotation.y = Math.PI / 2; }
+tag(studio, 'studio'); foot(-150, 0, 42, 33);
+
+// ---- Experience Centre (east): a glass pavilion under a deep, thin roof ----
+const centre = new THREE.Group(); world.add(centre);
+block(48, 1, 66, M.white, 132, 9.6, 0, centre);
+block(46, .2, 64, M.wood, 132, 9.45, 0, centre, false);
+block(36, 9.4, 52, M.glassClear, 132, .1, 0, centre, false);
+block(36, .3, 52, M.stone, 132, 0, 0, centre);
+for (let x = 0; x < 4; x++) for (let z = 0; z < 6; z++) mesh(new THREE.CylinderGeometry(.2, .2, 9.6, 10), M.dark, 112 + x * 13.4, 4.8, -30 + z * 12, centre);
+const ledImg = new THREE.MeshBasicMaterial({ color: 0x222222 });
+mesh(new THREE.PlaneGeometry(14, 5), ledImg, 145, 4, -25.5, centre, false);                         // the LED wall, seen through the glass
+for (let i = 0; i < 4; i++) { block(1.2, 1, 1.2, M.white, 124 + (i % 2) * 12, .3, -10 + Math.floor(i / 2) * 16, centre); }
+const ceSign = sign([['EXPERIENCE CENTRE', '800 120px "Barlow Condensed"', '#2a2622', 140]], 1, 1, { w: 1300, h: 180 }); signMats.push(ceSign);
+{ const p = mesh(new THREE.PlaneGeometry(10, 1.4), ceSign, 107.9, 10.1, 0, centre, false); p.rotation.y = -Math.PI / 2; }
+tag(centre, 'centre'); foot(132, 0, 25, 34);
+
+// ---- district monoliths at the plaza edge (signage as architecture) ----
+for (const [id, x, z, ry] of [['studio', -53, 7, Math.PI / 2], ['centre', 53, -7, -Math.PI / 2], ['lab', 7, -53, 0]]) {
+  const P = PLACES[id], g = new THREE.Group(); world.add(g); g.position.set(x, 0, z); g.rotation.y = ry;
+  block(1.6, 3.6, .4, M.stone, 0, 0, 0, g);
+  const m = sign([[P.name.toUpperCase(), '800 84px "Barlow Condensed"', '#2a2622', 110], [P.kicker.toUpperCase(), '500 30px "JetBrains Mono"', '#9b3a12', 170]], 1, 1, { w: 900, h: 240 }); signMats.push(m);
+  mesh(new THREE.PlaneGeometry(1.45, .39), m, 0, 2.9, .21, g, false);
+  tag(g, id);
+}
+
+// ---- secondary buildings (recognisable, quieter) and background offices (simple) ----
+for (const [x, z, w, d, h, ry] of [[-92, -96, 42, 26, 14, .3], [92, -96, 42, 26, 16, -.3], [-96, 92, 40, 24, 12, -.25], [96, 92, 40, 24, 12, .25], [-60, -170, 30, 20, 20, 0], [64, -172, 34, 22, 18, 0]]) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; world.add(g);
+  block(w - 2, h, d - 2, M.glass, 0, 0, 0, g);
+  for (let y = 4; y <= h; y += 4) block(w, .6, d, M.concrete, 0, y - .6, 0, g);
+  block(w, .6, d, M.concrete, 0, 0, 0, g);
+  foot(x, z, Math.max(w, d) / 2 + 1, Math.max(w, d) / 2 + 1);
+}
+const BG = mobile ? 22 : 48;
+for (let i = 0, n = 0; n < BG && i < 600; i++) {
+  const a = rr(0, Math.PI * 2), r = rr(215, 520), x = Math.cos(a) * r, z = Math.sin(a) * r;
+  if (z > 120 && Math.abs(x) < 40) continue;
+  const w = rr(22, 46), d = rr(18, 34), h = rr(10, 34) * (r > 380 ? 1.3 : 1);
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = -a + Math.PI / 2 + rr(-.2, .2); world.add(g);
+  block(w, h, d, M.glass, 0, 0, 0, g, r < 320);
+  block(w + .6, .7, d + .6, M.concrete, 0, h, 0, g, false);
+  if (rnd() < .6) for (let y = 4; y < h; y += 8) block(w + .4, .5, d + .4, M.concrete, 0, y, 0, g, false);
+  g.traverse(o => o.layers.set(1)); n++;
+}
+
+// ---- landscape: trees, lamps, people, cars ----
+const onPath = (x, z) => Math.abs(x) < 9 && z > 40 && z < 200 || Math.abs(x) < 8 && z < -40 && z > -112 || Math.abs(z) < 8 && Math.abs(x) > 40 && Math.abs(x) < 112;
+const clearZones = Object.values(PLACES).filter(P => P.door).map(P => [P.view.x, P.view.z, P.door.x, P.door.z]);
+const nearSeg = (x, z, [ax, az, bx, bz], w) => { const dx = bx - ax, dz = bz - az, t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1); return Math.hypot(x - ax - dx * t, z - az - dz * t) < w; };
+function free(x, z, m = 5) {
+  const r = Math.hypot(x, z);
+  for (const c of clearZones) if (nearSeg(x, z, c, 16)) return false;
+  if (r < 56 || (r > 165 && r < 189) || (Math.abs(x) < 12 && z > 180) || onPath(x, z)) return false;
+  if (Math.abs(x) < 64 && z > 122 && z < 158 && Math.abs(x) > 16) return false;          // parking
+  for (const f of footprints) if (Math.abs(x - f.x) < f.hw + m && Math.abs(z - f.z) < f.hd + m) return false;
+  return true;
+}
+const treePts = [];
+for (let z = 52; z < 168; z += 11) for (const sx of [-1, 1]) treePts.push([sx * 10.5, z, 1]);   // boulevard avenue
+for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2 + .05; const x = Math.cos(a) * 60, z = Math.sin(a) * 60; if (!onPath(x, z) && Math.abs(Math.atan2(z, x) - Math.PI / 2) > .2 && !clearZones.some(c => nearSeg(x, z, c, 12))) treePts.push([x, z, .9]); }
+for (let i = 0, n = 0; n < (mobile ? 150 : 380) && i < 9000; i++) { const x = rr(-330, 330), z = rr(-330, 330); if (free(x, z, 6)) { treePts.push([x, z, rr(.7, 1.35)]); n++; } }
+{
+  const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.22, .34, 4.4, 6), new THREE.MeshStandardMaterial({ color: 0x5a4a3c, roughness: 1 }), treePts.length);
+  const cg = new THREE.IcosahedronGeometry(3.2, 3), cmat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 });
+  { const P = cg.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const n = Math.sin(v.x * 1.7) * Math.sin(v.y * 2.1 + 1) * Math.sin(v.z * 1.9 + 2); v.multiplyScalar(1 + n * .16 + (Math.sin(v.x * 5.3 + v.z * 4.1) * .04)); v.y *= .9; P.setXYZ(i, v.x, v.y, v.z); } cg.computeVertexNormals(); }
+  const crown = new THREE.InstancedMesh(cg, cmat, treePts.length), crown2 = new THREE.InstancedMesh(cg, cmat, treePts.length);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), col = new THREE.Color();
+  treePts.forEach(([x, z, k], i) => {
+    m4.compose(p.set(x, 2.2 * k, z), q.identity(), s.set(k, k, k)); trunk.setMatrixAt(i, m4);
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * 6); m4.compose(p.set(x, (4.6 + 1.5) * k, z), q, s.set(k * rr(.9, 1.15), k * rr(.95, 1.4), k * rr(.9, 1.15))); crown.setMatrixAt(i, m4);
+    crown.setColorAt(i, col.setHSL(rr(.2, .3), rr(.28, .45), rr(.15, .23)));
+    m4.compose(p.set(x + rr(-1.4, 1.4) * k, (4.6 + rr(2.2, 3.4)) * k, z + rr(-1.4, 1.4) * k), q, s.set(k * rr(.6, .8), k * rr(.7, .95), k * rr(.6, .8))); crown2.setMatrixAt(i, m4);
+    crown2.setColorAt(i, col.offsetHSL(0, 0, .03));
+  });
+  for (const m of [trunk, crown, crown2]) { m.castShadow = !mobile; m.receiveShadow = true; m.layers.set(1); world.add(m); }
+}
+const lampPts = [];
+for (let z = 56; z < 170; z += 14) for (const sx of [-1, 1]) lampPts.push([sx * 6.8, z]);
+for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; lampPts.push([Math.cos(a) * 49, Math.sin(a) * 49]); }
+for (let t = 56; t < 108; t += 13) for (const sx of [-1, 1]) lampPts.push([sx * 6.2, -t], [-t, sx * 6.2], [t, sx * 6.2]);
+{
+  const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(.07, .09, 4.6, 6), M.dark, lampPts.length);
+  const head = new THREE.InstancedMesh(new THREE.BoxGeometry(.32, .5, .32), M.lamp, lampPts.length);
+  const pool2 = new THREE.InstancedMesh(new THREE.CircleGeometry(4.2, 24), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }), lampPts.length);
+  const m4 = new THREE.Matrix4(), rx = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+  lampPts.forEach(([x, z], i) => { pole.setMatrixAt(i, m4.makeTranslation(x, 2.3, z)); head.setMatrixAt(i, m4.makeTranslation(x, 4.75, z)); pool2.setMatrixAt(i, m4.makeTranslation(x, .07, z).multiply(rx)); });
+  pool2.layers.set(1); world.add(pole, head, pool2); M.lampPool = pool2.material;
+}
+const people = [];
+{
+  const n = mobile ? 26 : 60, geo = new THREE.CapsuleGeometry(.2, 1.25, 3, 8);
+  const inst = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .9 }), n); inst.layers.set(1); world.add(inst);
+  for (let i = 0; i < n; i++) inst.setColorAt(i, new THREE.Color().setHSL(rr(0, 1), rr(0, .3), rr(.04, .26)));
+  const routes = [() => { const a = rr(0, 6.28), r = rr(28, 46); return [[Math.cos(a) * r, Math.sin(a) * r], [Math.cos(a + rr(.6, 1.4)) * r, Math.sin(a + rr(.6, 1.4)) * r]]; },
+    () => { const x = rr(-4, 4); return [[x, rr(50, 80)], [x + rr(-1, 1), rr(120, 168)]]; },
+    () => { const s = rnd() < .5 ? -1 : 1, z = rr(-3, 3); return [[s * rr(52, 60), z], [s * rr(95, 106), z]]; },
+    () => { const x = rr(-3, 3); return [[x, -rr(52, 60)], [x, -rr(95, 106)]]; }];
+  for (let i = 0; i < n; i++) { const [a, b] = routes[i % 4](); people.push({ a, b, t: rnd(), v: rr(.9, 1.4) / Math.hypot(b[0] - a[0], b[1] - a[1]) }); }
+  M.people = inst;
+}
+const cars = [];
+{
+  const n = mobile ? 8 : 16, inst = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 1.35, 1.95), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .35, metalness: .6 }), n);
+  const lights = new THREE.InstancedMesh(new THREE.BoxGeometry(.1, .2, 1.6), new THREE.MeshBasicMaterial({ color: 0xfff1d8, transparent: true, opacity: 0 }), n);
+  const col = new THREE.Color();
+  for (let i = 0; i < n; i++) { const out = i % 2; cars.push({ a: i / n * Math.PI * 2 + rr(0, .3), r: out ? 179.5 : 173.5, dir: out ? -1 : 1, v: rr(7, 10) }); inst.setColorAt(i, col.setHSL(0, 0, [.12, .85, .5, .3, .92][i % 5])); }
+  inst.layers.set(1); lights.layers.set(1); world.add(inst, lights); M.cars = inst; M.carLights = lights;
+  // parked cars
+  const park = []; for (const sx of [-1, 1]) for (let r = 0; r < 2; r++) for (let k = 0; k < 9; k++) if (rnd() < .65) park.push([sx * (24 + k * 4), 132 + r * 14]);
+  const pk = new THREE.InstancedMesh(new THREE.BoxGeometry(1.95, 1.35, 4.4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .35, metalness: .6 }), park.length);
+  const m4 = new THREE.Matrix4(); park.forEach(([x, z], i) => { pk.setMatrixAt(i, m4.makeTranslation(x, .7, z)); pk.setColorAt(i, col.setHSL(0, 0, [.1, .8, .45, .25, .9][i % 5])); });
+  pk.castShadow = !mobile; pk.layers.set(1); world.add(pk);
+}
+
+// ---- the night network: light running from every district into the Core ----
+const netU = { uOn: { value: 0 }, uT: { value: 0 } };
+const netMat = new THREE.ShaderMaterial({
+  uniforms: netU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute float aDelay; varying vec2 vUv; varying float vD; void main(){ vUv = uv; vD = aDelay; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform float uOn, uT; varying vec2 vUv; varying float vD;
+    void main(){ float on = clamp(uOn * 1.6 - vD, 0., 1.); float p = fract(vUv.x * 6. - uT * .35); float pulse = smoothstep(.86, 1., p);
+      float a = on * (.55 + pulse * 1.8); gl_FragColor = vec4(mix(vec3(1., .62, .36), vec3(1.), pulse) * a, a); }`,
+});
+function netLine(pts, delay, r = .42) {
+  const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => new THREE.Vector3(x, y, z))), Math.max(16, pts.length * 12), r, 5, false);
+  geo.setAttribute('aDelay', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count).fill(delay), 1));
+  const m = new THREE.Mesh(geo, netMat); m.frustumCulled = false; world.add(m);
+}
+netLine([[0, .25, -21], [0, .25, -60], [0, .25, -112]], .1);
+netLine([[-21, .25, 0], [-60, .25, 0], [-110, .25, 0]], .2);
+netLine([[21, .25, 0], [60, .25, 0], [112, .25, 0]], .3);
+netLine([[0, .25, 21], [0, .25, 100], [0, .25, 200]], .4);
+netLine([...Array(65)].map((_, i) => { const a = i / 64 * Math.PI * 2; return [Math.cos(a) * 50, .25, Math.sin(a) * 50]; }), .5, .14);
+for (const x of [-21, 21]) netLine([[x, 1.2, LZ + 12.3], [x, 31, LZ + 12.3]], .6, .12);
+netLine([[0, .2, 0], [0, SH + .9, 0]], .15, .3);
+
+// ---- time of day ----
+const TOD = [ // late afternoon, golden hour, blue hour, night
+  { zen: 0x4f86cc, hor: 0xe8dcc8, sun: 0xfff0d8, si: 3.2, el: .38, az: 2.3, hs: 0xc7daf0, hg: 0x8a7f6e, hi: .95, fog: 0xd3d6d6, exp: 1.0 },
+  { zen: 0x4f73a3, hor: 0xf0b07c, sun: 0xffb36a, si: 2.5, el: .12, az: 2.55, hs: 0xf0cba4, hg: 0x6e5a48, hi: .85, fog: 0xd8aa84, exp: 1.05 },
+  { zen: 0x1d3157, hor: 0x6f80a8, sun: 0x8fa6dc, si: .6, el: .32, az: -2.2, hs: 0x7f95c4, hg: 0x34343e, hi: .95, fog: 0x56648a, exp: 1.25 },
+  { zen: 0x08101f, hor: 0x2a3858, sun: 0xa7bbea, si: .85, el: .62, az: -2.0, hs: 0x6a7cab, hg: 0x2a2b33, hi: 1.0, fog: 0x1f2947, exp: 1.45 },
+];
+const C = (h) => new THREE.Color(h);
+let tod = .2, todTarget = .2, envRT = null, envAt = -1;
+function applyTOD(t) {
+  const i = Math.min(2, Math.floor(t)), f = sstep(0, 1, t - i), A = TOD[i], B = TOD[i + 1];
+  const col = (k) => C(A[k]).lerp(C(B[k]), f), num = (k) => lerp(A[k], B[k], f);
+  skyU.uZen.value.copy(col('zen')); skyU.uHor.value.copy(col('hor')); skyU.uSunCol.value.copy(col('sun'));
+  const el = num('el'), az = lerp(A.az, B.az, f);
+  const dir = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el));
+  skyU.uSun.value.copy(dir); skyU.uDay.value = 1 - sstep(1.4, 2, t);
+  sun.color.copy(col('sun')); sun.intensity = num('si');
+  if (sun.position.distanceToSquared(dir.clone().multiplyScalar(500)) > 4) { sun.position.copy(dir).multiplyScalar(500); sun.shadow.needsUpdate = true; }
+  hemi.color.copy(col('hs')); hemi.groundColor.copy(col('hg')); hemi.intensity = num('hi');
+  world.fog.color.copy(col('fog')); renderer.toneMappingExposure = num('exp');
+  const night = sstep(1.35, 2.6, t), deep = sstep(2.2, 3, t);
+  skyU.uNight.value = deep;
+  for (const m of glassMats) m.emissiveIntensity = .06 + night * 1.25;
+  M.seam.emissiveIntensity = night * 2.2; M.lamp.emissiveIntensity = night * 3; M.lampPool.opacity = night * .55;
+  for (const m of signMats) m.emissiveIntensity = night * .55;
+  M.carLights.material.opacity = night; aperture.material.emissiveIntensity = night * .5;
+  liftCar.material.emissiveIntensity = .2 + night * 1.2;
+  ledImg.color.setScalar(.35 + night * .65);
+  netU.uOn.value = Math.max(deep * .55, revealNet);
+  if (Math.abs(t - envAt) > .06) { envAt = t; const old = envRT; envRT = pmrem.fromScene(envScene, 0, .1, 4000); world.environment = envRT.texture; old?.dispose(); }
+}
+let revealNet = 0;
+
+// =====================================================================================================================
+// EXTERIOR CAMERA: drag to look, click to travel, WASD to walk
+// =====================================================================================================================
+const cam = { x: 0, z: 560, h: 70, yaw: 0, pitch: -.14 };
+let flight = null;              // { from, to, t, dur, lift, done }
+function flyTo(to, dur, opts = {}) {
+  return new Promise(done => {
+    const from = { ...cam };
+    let dy = ((to.yaw - from.yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+    const dist = Math.hypot(to.x - from.x, to.z - from.z);
+    if (reduce) dur = Math.min(dur, .01);
+    flight = { from, to: { ...to, yaw: from.yaw + dy }, t: 0, dur: Math.max(dur, .01), lift: opts.lift ?? Math.min(22, dist * .1), done };
+  });
+}
+function stepFlight(dt) {
+  if (!flight) return;
+  flight.t = Math.min(1, flight.t + dt / flight.dur); const k = ease(flight.t), { from, to } = flight;
+  cam.x = lerp(from.x, to.x, k); cam.z = lerp(from.z, to.z, k); cam.yaw = lerp(from.yaw, to.yaw, k); cam.pitch = lerp(from.pitch, to.pitch ?? -.05, k);
+  cam.h = lerp(from.h, to.h ?? 6, k) + Math.sin(Math.PI * k) * flight.lift;
+  if (flight.t >= 1) { const d = flight.done; flight = null; d(); }
+}
+const blocked = (x, z) => { if (Math.hypot(x, z) > 520) return true; for (const f of footprints) if (Math.abs(x - f.x) < f.hw + 1.5 && Math.abs(z - f.z) < f.hd + 1.5) return true; return false; };
+const keys = new Set();
+addEventListener('keydown', (e) => {
+  if (e.target.closest && e.target.closest('#text')) return;
+  keys.add(e.key.toLowerCase());
+  if (e.key === 'Escape') { if ($('#dir').classList.contains('on')) toggleDir(false); else if (active !== EXT) active.leave?.(); else hidePlacard(); }
+  if (intro.running && !['shift', 'tab'].includes(e.key.toLowerCase())) intro.skip();
+});
+addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+addEventListener('blur', () => keys.clear());
+
+// =====================================================================================================================
+// PLACARD (museum label) + DIRECTORY
+// =====================================================================================================================
+let placardFor = null;
+function showPlacard({ kicker, title, text, techs, actions = [] }, key = title) {
+  placardFor = key;
+  placard.innerHTML = `<div class="k">${kicker}</div><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}${techs ? `<div class="t">${techs.join(' · ')}</div>` : ''}<div class="acts"></div>`;
+  const row = placard.querySelector('.acts');
+  for (const a of actions) {
+    const el = document.createElement(a.href ? 'a' : 'button'); el.textContent = a.label; if (a.primary) el.className = 'primary';
+    if (a.href) { el.href = a.href; el.className += ' btn'; } else el.onclick = a.fn;
+    row.append(el);
+  }
+  placard.classList.add('on');
+}
+function hidePlacard() { placard.classList.remove('on'); placardFor = null; }
+const techPlacard = (name, back) => showPlacard({ kicker: 'Technology', title: name, text: TECH[name][0], actions: [{ label: TECH[name][2] + ' ↗', href: SITE + TECH[name][1], primary: true }, ...back] });
+function toggleDir(on = !$('#dir').classList.contains('on')) { $('#dir').classList.toggle('on', on); $('#dirBtn').setAttribute('aria-expanded', on); if (on) $('#dir button')?.focus(); }
+$('#dirBtn').onclick = () => toggleDir();
+for (const [id, n] of [['gate', '00'], ['plaza', '01'], ['studio', '02'], ['centre', '03'], ['lab', '04'], ['core', '05'], ['roof', 'R']]) {
+  const b = document.createElement('button'); b.innerHTML = `<span>${n}</span>${id === 'roof' ? 'Roof deck' : PLACES[id].name}`;
+  b.onclick = async () => { toggleDir(false); if (active !== EXT) await active.leave(true); if (id === 'roof') return goRoof(); visit(id); };
+  $('#dir').append(b);
+}
+
+async function visit(id) {
+  const P = PLACES[id]; hidePlacard(); lookHint(false);
+  await flyTo(P.view, clamp(Math.hypot(P.view.x - cam.x, P.view.z - cam.z) / 38, 1.6, 4.5));
+  const acts = []; if (P.interior) acts.push({ label: P.enter + ' →', fn: () => enter(id), primary: true });
+  showPlacard({ kicker: P.kicker, title: P.name, text: P.text, techs: P.techs, actions: acts }, id);
+}
+
+// =====================================================================================================================
+// INTERIORS: shared look-around control
+// =====================================================================================================================
+const visited = new Set();
+function interiorBase(bg) {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(bg); scene.environment = roomEnv;
+  return { scene, cam: { x: 0, y: 1.7, z: 0, yaw: 0, pitch: 0 }, clickables: [], fov: 55, bounds: null, auto: null };
+}
+async function enter(id) {
+  const P = PLACES[id]; hidePlacard();
+  if (P.door) await flyTo({ x: lerp(cam.x, P.door.x, .55), z: lerp(cam.z, P.door.z, .55), h: 3, yaw: cam.yaw, pitch: 0 }, 1.1, { lift: 0 });
+  await fade(true, 450);
+  const I = interiors[P.interior] ||= builders[P.interior]();
+  active = I; I.enter(); first(I);
+  await fade(false, 600);
+  if (!visited.has(id) && id !== 'core') { visited.add(id); todTarget = Math.min(2.45, .2 + visited.size * .75); }
+}
+function first(I) { camera.fov = I.fov; camera.updateProjectionMatrix(); }
+async function backToCampus(id) {
+  await fade(true, 450);
+  active = EXT; camera.fov = 50; camera.updateProjectionMatrix(); document.body.classList.remove('film');
+  $('#lift').classList.remove('on');
+  const P = PLACES[id]; Object.assign(cam, P.view); flight = null;
+  await fade(false, 600);
+  showPlacard({ kicker: P.kicker, title: P.name, text: 'Back on the campus. The light is changing: ' + ['the afternoon is turning gold.', 'blue hour is coming.', 'night is falling and the campus is lighting up.'][clamp(visited.size - 1, 0, 2)] + ' The plaza connects every district.', actions: [{ label: 'Plaza →', fn: () => visit('plaza') }, { label: 'Campus directory', fn: () => toggleDir(true) }] }, id);
+}
+
+// ---------- AI & APPLICATION LAB: the building's grid becomes a network ----------
+const builders = {};
+const interiors = {};
+builders.lab = () => {
+  const I = interiorBase(0xd8d5cf); const S = I.scene; I.fov = 58;
+  S.fog = new THREE.Fog(0xd8d5cf, 30, 90);
+  S.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.4));
+  const arch = [];
+  const mk = (geo, color, x, y, z, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: o.r ?? .8, metalness: o.m ?? 0, transparent: true, emissive: o.e ?? 0, emissiveIntensity: o.ei ?? 0 })); m.position.set(x, y, z); S.add(m); arch.push([m, o.keep ?? .08]); return m; };
+  const floor = mk(new THREE.PlaneGeometry(26, 70), 0x8d8a85, 0, 0, -28, { r: .28, keep: .3 }); floor.rotation.x = -Math.PI / 2;
+  const ceil = mk(new THREE.PlaneGeometry(26, 70), 0xf1efea, 0, 9, -28); ceil.rotation.x = Math.PI / 2;
+  for (const sx of [-1, 1]) { const w = mk(new THREE.PlaneGeometry(70, 9), 0x2c3842, sx * 12, 4.5, -28, { r: .06, m: .9 }); w.rotation.y = -sx * Math.PI / 2; }
+  mk(new THREE.PlaneGeometry(26, 9), 0x2c3842, 0, 4.5, -62, { r: .06, m: .9 });
+  for (let z = -4; z > -60; z -= 8) for (const sx of [-1, 1]) mk(new THREE.BoxGeometry(.6, 9, .6), 0xcfcac1, sx * 7, 4.5, z);
+  for (let z = -2; z > -62; z -= 3) for (const sx of [-1, 1]) mk(new THREE.BoxGeometry(.08, 9, .12), 0x222428, sx * 11.9, 4.5, z, { m: .8, r: .4 });
+  // ceiling light panels: these ripple first (the anomaly)
+  const panels = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, .06, 5), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }), 2 * 9);
+  const pz = []; { const m4 = new THREE.Matrix4(); let i = 0; for (let z = -6; z > -60; z -= 6.5) for (const sx of [-1, 1]) { panels.setMatrixAt(i, m4.makeTranslation(sx * 3.5, 8.95, z)); pz.push(z); panels.setColorAt(i++, new THREE.Color(1, 1, 1)); } }
+  S.add(panels);
+  // the network: the room's own grid (columns, beams, mullion lines) plus long links between them
+  const xs = [-11, -7, 0, 7, 11], ys = [.3, 4.5, 8.7], zs = [-4, -12, -20, -28, -36, -44, -52, -60];
+  const nodes = []; for (const z of zs) for (const y of ys) for (const x of xs) nodes.push(new THREE.Vector3(x, y, z));
+  const id = (xi, yi, zi) => zi * 15 + yi * 5 + xi;
+  const pos = [], uu = [], ph = [];
+  const edge = (a, b) => { const p = Math.random(); pos.push(a.x, a.y, a.z, b.x, b.y, b.z); uu.push(0, 1); ph.push(p, p); };
+  for (let zi = 0; zi < 8; zi++) for (let yi = 0; yi < 3; yi++) for (let xi = 0; xi < 5; xi++) {
+    const n = nodes[id(xi, yi, zi)];
+    if (xi < 4) edge(n, nodes[id(xi + 1, yi, zi)]); if (yi < 2) edge(n, nodes[id(xi, yi + 1, zi)]); if (zi < 7) edge(n, nodes[id(xi, yi, zi + 1)]);
+  }
+  for (let i = 0; i < 70; i++) edge(nodes[Math.floor(Math.random() * nodes.length)], nodes[Math.floor(Math.random() * nodes.length)]);
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); lg.setAttribute('aU', new THREE.Float32BufferAttribute(uu, 1)); lg.setAttribute('aPh', new THREE.Float32BufferAttribute(ph, 1));
+  const U = { uOn: { value: 0 }, uT: { value: 0 } };
+  const lines = new THREE.LineSegments(lg, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float aU, aPh; varying float vU, vPh; void main(){ vU = aU; vPh = aPh; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `uniform float uOn, uT; varying float vU, vPh; void main(){ float p = fract(vU - uT * (.3 + vPh * .6) + vPh * 9.); float pulse = smoothstep(.82, 1., p);
+      float a = uOn * (.28 + pulse * 1.3); gl_FragColor = vec4(mix(vec3(.42, .68, 1.), vec3(1., .78, .55), pulse) * a, a); }` }));
+  lines.frustumCulled = false; S.add(lines);
+  const ng = new THREE.BufferGeometry().setFromPoints(nodes);
+  const pts = new THREE.Points(ng, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_PointSize = 260. / -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uOn; void main(){ float d = length(gl_PointCoord - .5); float a = uOn * smoothstep(.5, .0, d); gl_FragColor = vec4(vec3(.7, .85, 1.) * a, a); }` }));
+  S.add(pts);
+  const names = PLACES.lab.techs, spots = [[-7, 4.5, -20], [7, 4.5, -26], [0, 7.8, -32], [-7, 2.6, -38], [7, 2.6, -44], [0, 4.5, -52]];
+  const sprites = names.map((n, i) => { const s = label(n, 'AI & APPLICATION LAB · 0' + (i + 1), .9); s.position.set(...spots[i]); s.position.y += 1.1; s.userData.tech = n; S.add(s); I.clickables.push(s); return s; });
+  const bgA = new THREE.Color(0xd8d5cf), bgB = new THREE.Color(0x05070d);
+  let st = 0, reveal = 0, revealTarget = 0;
+  const back = [{ label: 'Return to the glass', fn: () => { revealTarget = 0; hidePlacard(); } }, { label: '← Back to campus', fn: () => I.leave() }];
+  I.enter = () => { Object.assign(I.cam, { x: 0, y: 1.8, z: 2, yaw: 0, pitch: .06 }); st = 0; reveal = 0; revealTarget = 0; I.revealed = false; I.bounds = [-10, 10, -56, 4];
+    showPlacard({ kicker: 'AI & Application Lab', title: 'A glass hall.', text: 'Walk in. Watch the ceiling.', actions: [{ label: '← Back to campus', fn: () => I.leave() }] }); };
+  I.update = (dt, t) => {
+    st += dt;
+    // anomaly: a wave runs through the ceiling lights before anything else changes
+    const wave = (st - 1.2) * 18; const col = new THREE.Color();
+    for (let i = 0; i < pz.length; i++) { const d = Math.abs(-pz[i] - wave); const k = st > 1.2 && st < 6 ? 1 - .85 * Math.exp(-d * d / 20) : 1; panels.setColorAt(i, col.setScalar(k * (1 - reveal * .9))); }
+    panels.instanceColor.needsUpdate = true;
+    if (st > 3.6 && !I.revealed) { I.revealed = true; revealTarget = 1; showPlacard({ kicker: 'AI & Application Lab', title: 'The building is the network.', text: 'Columns, beams and mullions were the grid all along. Click a technology to read about it.', techs: names, actions: back }); }
+    reveal += clamp(revealTarget - reveal, -dt / 2.6, dt / 3.2);
+    const r = sstep(0, 1, reveal);
+    for (const [m, keep] of arch) m.material.opacity = 1 - (1 - keep) * r;
+    U.uOn.value = r; U.uT.value = t; for (const s of sprites) s.material.opacity = sstep(.5, 1, reveal);
+    S.background.copy(bgA).lerp(bgB, r); S.fog.color.copy(S.background);
+    if (st > 3.6 && st < 14 && revealTarget === 1 && !I.drag) I.cam.z = Math.max(-8, I.cam.z - dt * 1.6);   // drift deeper while it reveals
+  };
+  I.onHit = (o) => { if (o.userData.tech && reveal > .5) techPlacard(o.userData.tech, back); };
+  I.leave = () => backToCampus('lab');
+  return I;
+};
+
+// ---------- EXPERIENCE CENTRE: a showroom whose LED wall becomes the whole room ----------
+builders.showroom = () => {
+  const I = interiorBase(0xe9e6e0); const S = I.scene; I.fov = 55;
+  S.add(new THREE.HemisphereLight(0xffffff, 0xb5ada0, 1.25));
+  const room = new THREE.Group(); S.add(room);
+  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); room.add(m); return m; };
+  const wall = new THREE.MeshStandardMaterial({ color: 0xeae7e1, roughness: .9 });
+  add(new THREE.PlaneGeometry(40, 56), new THREE.MeshStandardMaterial({ color: 0xd9d4cb, roughness: .18, metalness: .05 }), 0, 0, -24).rotation.x = -Math.PI / 2;
+  add(new THREE.PlaneGeometry(40, 56), wall, 0, 7, -24).rotation.x = Math.PI / 2;
+  for (const sx of [-1, 1]) add(new THREE.PlaneGeometry(56, 7), wall, sx * 20, 3.5, -24).rotation.y = -sx * Math.PI / 2;
+  add(new THREE.PlaneGeometry(40, 7), wall, 0, 3.5, -52); add(new THREE.PlaneGeometry(40, 7), wall, 0, 3.5, 4).rotation.y = Math.PI;
+  for (let x = -15; x <= 15; x += 6) add(new THREE.BoxGeometry(.3, .04, 50), new THREE.MeshBasicMaterial({ color: 0xffffff }), x, 6.98, -24);
+  for (let z = 0; z > -50; z -= 2.5) add(new THREE.BoxGeometry(40, .25, .12), new THREE.MeshStandardMaterial({ color: 0xa57a52, roughness: .7 }), 0, 6.8, z);   // wood ceiling slats
+  // the LED wall
+  const wallTex = imgs['spatial.jpg'];
+  const led = add(new THREE.PlaneGeometry(18, 6.2), new THREE.MeshBasicMaterial({ map: wallTex }), 0, 3.4, -51.9); led.userData.led = true; I.clickables.push(led);
+  add(new THREE.BoxGeometry(18.6, 6.8, .2), new THREE.MeshStandardMaterial({ color: 0x1b1c1e, metalness: .6, roughness: .4 }), 0, 3.4, -52.05);
+  // plinths with working screens, one per technology
+  const names = PLACES.centre.techs, pics = ['lab.jpg', 'light.jpg', 'work-1.jpg', 'train.jpg'];
+  names.forEach((n, i) => {
+    const x = (i % 2 ? 1 : -1) * 7, z = -14 - Math.floor(i / 2) * 14;
+    add(new THREE.BoxGeometry(2.2, 1.05, 1.2), new THREE.MeshStandardMaterial({ color: 0xf4f2ee, roughness: .5 }), x, .525, z);
+    const scr = add(new THREE.PlaneGeometry(1.9, 1.07), new THREE.MeshBasicMaterial({ map: imgs[pics[i]] }), x, 1.32, z + .2); scr.rotation.x = -.85; scr.userData.tech = n; I.clickables.push(scr);
+    const s = label(n, 'EXPERIENCE CENTRE · 0' + (i + 1), .62); s.material.opacity = 1; s.position.set(x, 2.35, z); room.add(s); s.userData.tech = n; I.clickables.push(s);
+  });
+  // the LED world: a cylinder of tiles around the visitor
+  const U = { map0: { value: imgs['spatial.jpg'] }, map1: { value: imgs['lab.jpg'] }, uR: { value: 0 }, uT: { value: 0 } };
+  const ledWorld = new THREE.Group(); ledWorld.visible = false; S.add(ledWorld);
+  const tileFrag = (polar) => `uniform sampler2D map0, map1; uniform float uR, uT; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main(){ vec2 n = ${polar ? 'vec2(40., 40.)' : 'vec2(72., 20.)'}; vec2 id = floor(vUv * n), f = fract(vUv * n);
+      float r = h(id); float d = ${polar ? 'length(vUv - .5) * 2.' : 'abs(vUv.x - .5) * 2.'};
+      float on = smoothstep(0., .06, uR * 1.5 - d * .9 - r * .35);
+      float gap = step(.05, f.x) * step(.05, f.y) * step(f.x, .95) * step(f.y, .95);
+      vec2 uv = ${polar ? 'vUv' : 'vec2(fract(vUv.x * 3.), vUv.y)'};
+      float which = step(.5, fract(id.x / 18. + uT * .04));
+      vec3 c = mix(texture2D(map0, uv).rgb, texture2D(map1, uv).rgb, which);
+      c *= .8 + .35 * sin(uT * 1.6 + id.x * .35 + id.y * .6);
+      gl_FragColor = vec4(c * gap * on + vec3(.012, .016, .024) * (1. - on * gap), 1.);
+      #include <colorspace_fragment>
+    }`;
+  const vs = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(15, 15, 18, 96, 1, true), new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, vertexShader: vs, fragmentShader: tileFrag(false) })); cyl.position.y = 5; ledWorld.add(cyl);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(15, 96), new THREE.ShaderMaterial({ uniforms: U, vertexShader: vs, fragmentShader: tileFrag(true) })); disc.rotation.x = -Math.PI / 2; disc.position.y = -3.6; ledWorld.add(disc);
+  const ledLabel = label('Advanced LED Displays', 'YOU ARE INSIDE THE PRODUCT', 1.2); ledLabel.position.set(0, 4.4, -9); ledLabel.userData.tech = 'Advanced LED Displays'; ledWorld.add(ledLabel); I.clickables.push(ledLabel);
+  let mode = 'room', seq = 0;
+  const back = [{ label: '← Back to campus', fn: () => I.leave() }];
+  I.enter = () => { mode = 'room'; room.visible = true; ledWorld.visible = false; S.background.set(0xe9e6e0); I.fov = 55; first(I); Object.assign(I.cam, { x: 0, y: 1.75, z: 1, yaw: 0, pitch: .04 }); I.bounds = [-17, 17, -44, 2];
+    showPlacard({ kicker: 'Experience Centre', title: 'The showroom.', text: 'Four installations, one per technology. The LED wall at the end is live: walk up to it, or click it.', techs: names, actions: back }); };
+  async function intoWall() {
+    if (mode !== 'room') return; mode = 'moving'; hidePlacard();
+    const c0 = { ...I.cam }, t0 = performance.now(), D = reduce ? 1 : 1600;
+    await new Promise(res => { (function f() { const k = ease(Math.min(1, (performance.now() - t0) / D)); I.cam.x = lerp(c0.x, 0, k); I.cam.z = lerp(c0.z, -42.5, k); I.cam.y = lerp(c0.y, 3.4, k); I.cam.yaw = lerp(c0.yaw, 0, k); I.cam.pitch = lerp(c0.pitch, 0, k); camera.fov = lerp(55, 38, k); camera.updateProjectionMatrix(); k < 1 ? requestAnimationFrame(f) : res(); })(); });
+    // the wall fills the view; the room drops away and the wall's tiles wrap around the visitor
+    room.visible = false; ledWorld.visible = true; S.background.set(0x030406); mode = 'led'; seq = 0; U.uR.value = 0;
+    Object.assign(I.cam, { x: 0, y: 1.7, z: 0, yaw: 0, pitch: .05 }); I.bounds = [-3, 3, -3, 3]; camera.fov = 38; camera.updateProjectionMatrix();
+    showPlacard({ kicker: 'Advanced LED Displays', title: 'Inside the wall.', text: 'The screen became the room. Look around. Viewing distance, brightness and the shape of the display determine how content reads.', actions: [{ label: 'Back to the showroom', fn: outOfWall, primary: true }, { label: 'Read more', fn: () => techPlacard('Advanced LED Displays', [{ label: 'Back to the showroom', fn: outOfWall }]) }] });
+  }
+  async function outOfWall() {
+    if (mode !== 'led') return; mode = 'leaving'; hidePlacard();
+    await fade(true, 350); room.visible = true; ledWorld.visible = false; S.background.set(0xe9e6e0); mode = 'room';
+    Object.assign(I.cam, { x: 0, y: 1.75, z: -30, yaw: 0, pitch: .02 }); I.bounds = [-17, 17, -44, 2]; camera.fov = 55; camera.updateProjectionMatrix();
+    await fade(false, 500);
+    showPlacard({ kicker: 'Experience Centre', title: 'Back in the showroom.', text: 'Physical space, digital product, physical space. Click an installation to read about its technology.', techs: names, actions: back });
+  }
+  I.update = (dt, t) => {
+    U.uT.value = t;
+    if (mode === 'room' && I.cam.z < -43.5) intoWall();
+    if (mode === 'led') { seq += dt; U.uR.value = Math.min(1, seq / 2.4); camera.fov = lerp(38, 64, ease(Math.min(1, seq / 2))); camera.updateProjectionMatrix(); if (!I.drag && seq > 2) I.cam.yaw += dt * .06; }
+  };
+  I.onHit = (o) => { if (o.userData.led) intoWall(); else if (o.userData.tech) techPlacard(o.userData.tech, mode === 'led' ? [{ label: 'Back to the showroom', fn: outOfWall }] : back); };
+  I.leave = () => backToCampus('centre');
+  return I;
+};
+
+// ---------- FILM STUDIO: a camera points at you; its lens is the way into the film ----------
+builders.studio = () => {
+  const I = interiorBase(0x0b0b0c); const S = I.scene; I.fov = 52;
+  S.add(new THREE.HemisphereLight(0x9aa0aa, 0x111111, .5));
+  const stage = new THREE.Group(); S.add(stage);
+  const add = (geo, mat, x, y, z, p = stage) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); p.add(m); return m; };
+  const black = new THREE.MeshStandardMaterial({ color: 0x141416, roughness: .9 }), white = new THREE.MeshStandardMaterial({ color: 0xf1efea, roughness: .95 });
+  add(new THREE.PlaneGeometry(50, 50), new THREE.MeshStandardMaterial({ color: 0x1b1b1d, roughness: .5 }), 0, 0, 0).rotation.x = -Math.PI / 2;
+  // white cyclorama with a curved cove
+  add(new THREE.PlaneGeometry(22, 9), white, 0, 6.5, -14);
+  add(new THREE.PlaneGeometry(22, 8), white, 0, .01, -8).rotation.x = -Math.PI / 2;
+  { const cove = add(new THREE.CylinderGeometry(2, 2, 22, 20, 1, true, Math.PI, Math.PI / 2), white, 0, 2, -12); cove.rotation.z = Math.PI / 2; cove.material.side = THREE.DoubleSide; }
+  for (const [x, z] of [[-9, -2], [9, -2], [-5, 9]]) {   // softboxes on stands, aimed at the cyc
+    add(new THREE.CylinderGeometry(.04, .04, 3.4, 6), black, x, 1.7, z);
+    const sb = add(new THREE.BoxGeometry(2.2, 1.4, .5), new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xfff4e6, emissiveIntensity: 1.6 }), x, 3.6, z); sb.lookAt(0, 2, -10);
+    const L = new THREE.SpotLight(0xfff1de, 140, 50, .8, .6, 1); L.position.set(x, 3.6, z); L.target.position.set(0, 1.5, -10); S.add(L, L.target);
+  }
+  // the camera on its tripod, pointing at the visitor on the cyc
+  const rig = new THREE.Group(); rig.position.set(0, 0, 4); stage.add(rig);
+  for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; const leg = add(new THREE.CylinderGeometry(.03, .03, 1.7, 6), black, Math.cos(a) * .42, .78, Math.sin(a) * .42, rig); leg.rotation.set(Math.sin(a) * .28, 0, -Math.cos(a) * .28); }
+  const metal = new THREE.MeshStandardMaterial({ color: 0x1d1e20, metalness: .7, roughness: .35 });
+  add(new THREE.BoxGeometry(.42, .48, .9), metal, 0, 1.78, 0, rig);
+  add(new THREE.CylinderGeometry(.17, .19, .55, 32), metal, 0, 1.75, -.7, rig).rotation.x = Math.PI / 2;
+  const glassL = add(new THREE.CircleGeometry(.155, 48), new THREE.MeshStandardMaterial({ color: 0x050608, metalness: 1, roughness: .02 }), 0, 1.75, -.981, rig); glassL.rotation.y = Math.PI;
+  add(new THREE.TorusGeometry(.17, .012, 8, 48), new THREE.MeshStandardMaterial({ color: 0xb7b7b7, metalness: 1, roughness: .2 }), 0, 1.75, -.98, rig);
+  const tally = add(new THREE.SphereGeometry(.025, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff2a12 }), .15, 2.06, -.3, rig);
+  rig.traverse(o => { if (o.isMesh) { o.userData.lens = true; I.clickables.push(o); } });
+  // two monitors at video village, one per technology
+  PLACES.studio.techs.forEach((n, i) => {
+    const x = i ? 5.5 : -5.5;
+    add(new THREE.CylinderGeometry(.03, .03, 1.5, 6), black, x, .75, 6);
+    const scr = add(new THREE.PlaneGeometry(1.6, .9), new THREE.MeshBasicMaterial({ map: imgs[i ? 'work-20.jpg' : 'light.jpg'] }), x, 1.85, 6); scr.rotation.y = Math.PI + (i ? -.4 : .4); scr.userData.tech = n; I.clickables.push(scr);
+    const s = label(n, 'FILM STUDIO · 0' + (i + 1), .55); s.material.opacity = 1; s.position.set(x, 2.75, 6); stage.add(s); s.userData.tech = n; I.clickables.push(s);
+  });
+  // the film: stills in the dark, travelled through
+  const film = new THREE.Group(); film.visible = false; S.add(film);
+  const frames = ['work-20.jpg', 'train.jpg', 'light.jpg', 'space.jpg', 'work-1.jpg', 'spatial.jpg'];
+  frames.forEach((f, i) => { const p = add(new THREE.PlaneGeometry(9.6, 5.4), new THREE.MeshBasicMaterial({ map: imgs[f], transparent: true }), (i % 2 ? 1 : -1) * 4.6, 1.9 + (i % 3 - 1) * .4, -16 - i * 15, film); p.rotation.y = (i % 2 ? -1 : 1) * .5; });
+  [['POWERED BY AI.', -8], ['DIRECTED BY FILMMAKERS.', -38], ['TRADITIONAL · GENERATIVE AI · HYBRID', -68]].forEach(([t, z]) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: textTex([[t, '800 110px "Barlow Condensed"', '#f4efe6', 140]], { w: 1600, h: 180, align: 'center' }), transparent: true, depthWrite: false })); s.scale.set(8.9, 1, 1); s.position.set(0, 2, z); film.add(s); });
+  let mode = 'stage', seq = 0;
+  const back = [{ label: '← Back to campus', fn: () => I.leave() }];
+  I.enter = () => { mode = 'stage'; stage.visible = true; film.visible = false; S.fog = null; S.background.set(0x0b0b0c); Object.assign(I.cam, { x: 0, y: 1.7, z: -2.5, yaw: Math.PI, pitch: -.04 }); I.bounds = [-10, 10, -9, 7];
+    showPlacard({ kicker: 'Film Studio', title: 'On the cyc.', text: 'The camera is rolling and it is pointed at you. Click the lens.', techs: PLACES.studio.techs, actions: back }); };
+  async function intoLens() {
+    if (mode !== 'stage') return; mode = 'moving'; hidePlacard();
+    const c0 = { ...I.cam }, t0 = performance.now(), D = reduce ? 1 : 2200;
+    await new Promise(res => { (function f() { const k = ease(Math.min(1, (performance.now() - t0) / D)); I.cam.x = lerp(c0.x, 0, k); I.cam.z = lerp(c0.z, 2.7, k); I.cam.y = lerp(c0.y, 1.75, k); I.cam.yaw = lerp(c0.yaw, Math.PI, k); I.cam.pitch = lerp(c0.pitch, 0, k); camera.fov = lerp(52, 14, k * k); camera.updateProjectionMatrix(); k < 1 ? requestAnimationFrame(f) : res(); })(); });
+    document.body.classList.add('film'); await fade(true, 300);
+    stage.visible = false; film.visible = true; S.background.set(0x020203); S.fog = new THREE.Fog(0x020203, 6, 34);
+    Object.assign(I.cam, { x: 0, y: 1.9, z: 4, yaw: 0, pitch: 0 }); I.bounds = [-3, 3, -100, 6]; camera.fov = 45; camera.updateProjectionMatrix(); mode = 'film'; seq = 0;
+    await fade(false, 700);
+  }
+  async function outOfFilm() {
+    mode = 'leaving'; await fade(true, 500); document.body.classList.remove('film');
+    stage.visible = true; film.visible = false; S.fog = null; S.background.set(0x0b0b0c); mode = 'stage';
+    Object.assign(I.cam, { x: 0, y: 1.7, z: -7, yaw: Math.PI, pitch: -.02 }); I.bounds = [-10, 10, -9, 7]; camera.fov = 52; camera.updateProjectionMatrix();
+    await fade(false, 600);
+    showPlacard({ kicker: 'Film Studio', title: 'Cut.', text: 'Back on the stage. The monitors at video village show the two technologies behind the films.', techs: PLACES.studio.techs, actions: back });
+  }
+  I.update = (dt, t) => {
+    tally.material.color.setScalar(1).setRGB(1, .16 + .1 * Math.sin(t * 4), .07);
+    if (mode === 'film') { seq += dt; I.cam.z -= dt * (reduce ? 20 : 5.6); if (I.cam.z < -96) outOfFilm(); }
+  };
+  I.onHit = (o) => { if (mode === 'film') return; if (o.userData.lens) intoLens(); else if (o.userData.tech) techPlacard(o.userData.tech, back); };
+  I.leave = () => { document.body.classList.remove('film'); backToCampus('studio'); };
+  return I;
+};
+
+// ---------- THE CORE: a lift that runs between capabilities, not floors ----------
+builders.lift = () => {
+  const I = interiorBase(0x1a1c20); const S = I.scene; I.fov = 62;
+  S.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.1));
+  const cab = new THREE.Group(); S.add(cab);
+  const brushed = new THREE.MeshStandardMaterial({ color: 0xb9bcbf, metalness: .9, roughness: .28, transparent: true });
+  const add = (geo, mat, x, y, z, p = cab) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); p.add(m); return m; };
+  const walls = [add(new THREE.PlaneGeometry(2.4, 2.8), brushed, 0, 1.4, -1.1)];
+  for (const sx of [-1, 1]) walls.push(add(new THREE.PlaneGeometry(2.2, 2.8), brushed, sx * 1.2, 1.4, 0)), walls[walls.length - 1].rotation.y = -sx * Math.PI / 2;
+  add(new THREE.PlaneGeometry(2.4, 2.2), new THREE.MeshStandardMaterial({ color: 0x2a2b2e, roughness: .4 }), 0, 0, 0).rotation.x = -Math.PI / 2;
+  add(new THREE.PlaneGeometry(2.4, 2.2), new THREE.MeshBasicMaterial({ color: 0xfff6ea }), 0, 2.8, 0).rotation.x = Math.PI / 2;
+  const doors = [-1, 1].map(sx => add(new THREE.BoxGeometry(.62, 2.3, .05), brushed, sx * .31, 1.15, 1.1));
+  add(new THREE.BoxGeometry(2.4, .5, .06), brushed, 0, 2.55, 1.1); for (const sx of [-1, 1]) add(new THREE.BoxGeometry(.58, 2.3, .06), brushed, sx * .91, 1.15, 1.1);
+  // floor indicator above the doors
+  const indC = document.createElement('canvas'); indC.width = 512; indC.height = 96; const indT = new THREE.CanvasTexture(indC); indT.colorSpace = THREE.SRGBColorSpace;
+  const drawInd = (n, txt) => { const g = indC.getContext('2d'); g.fillStyle = '#050505'; g.fillRect(0, 0, 512, 96); g.fillStyle = '#ff6a2a'; g.font = '500 44px "JetBrains Mono"'; g.fillText(n, 24, 64); g.fillStyle = '#f4efe6'; g.font = '500 30px "JetBrains Mono"'; g.fillText(txt, 120, 62); indT.needsUpdate = true; };
+  add(new THREE.PlaneGeometry(1.1, .2), new THREE.MeshBasicMaterial({ map: indT }), 0, 2.55, 1.06).rotation.y = Math.PI;
+  // the digital shaft around the cabin: streaming light, passing floor slabs
+  const U = { uOn: { value: 0 }, uT: { value: 0 }, uV: { value: 0 } };
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 60, 64, 1, true), new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `uniform float uOn, uT, uV; varying vec2 vUv; float h(float n){ return fract(sin(n * 91.7) * 4375.5); }
+      void main(){ float col = floor(vUv.x * 160.); float x = fract(vUv.x * 160.); float line = smoothstep(.45, .5, x) * smoothstep(.55, .5, x);
+        float s = fract(vUv.y * (2. + h(col) * 4.) + uV * (.6 + h(col + 3.)) + h(col)); float streak = smoothstep(.6, 1., s) * line;
+        float ring = smoothstep(.97, 1., fract(vUv.y * 12. + uV * 3.));
+        float a = uOn * (streak * 1.1 + ring * .5); gl_FragColor = vec4(mix(vec3(.45, .7, 1.), vec3(1., .6, .35), step(.8, h(col))) * a, a); }` }));
+  shaft.position.y = 1.4; S.add(shaft);
+  // the lobby, seen while the doors are open
+  const lobby = new THREE.Group(); S.add(lobby);
+  add(new THREE.CircleGeometry(12, 48), new THREE.MeshStandardMaterial({ color: 0xbdb3a3, roughness: .6 }), 0, -.01, 6, lobby).rotation.x = -Math.PI / 2;
+  add(new THREE.CylinderGeometry(12, 12, 5.6, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0x9fb3c0, transparent: true, opacity: .25, side: THREE.DoubleSide }), 0, 2.8, 6, lobby);
+  const FLOORS = [['01', 'FILMS & AI', 'studio'], ['02', 'EXPERIENCE CENTRES', 'showroom'], ['03', 'DIGITAL & AI', 'lab'], ['R', 'ROOF · EVERYTHING CONNECTS', 'roof']];
+  const panel = $('#lift'); panel.querySelectorAll('button').forEach(b => b.remove());
+  let moving = false, open = 1, openTarget = 1, travel = 0;
+  for (const [n, name, dest] of FLOORS) {
+    const b = document.createElement('button'); b.innerHTML = `<i>${n}</i>${name}`; b.onclick = () => ride(n, name, dest); panel.append(b);
+  }
+  const ex = document.createElement('button'); ex.innerHTML = '<i>G</i>PLAZA · LEAVE THE LIFT'; ex.onclick = () => I.leave(); panel.append(ex);
+  async function ride(n, name, dest) {
+    if (moving) return; moving = true; panel.querySelectorAll('button').forEach(b => b.disabled = true); hidePlacard();
+    openTarget = 0; await wait(reduce ? 100 : 1100);
+    travel = 1; lobby.visible = false;
+    const steps = FLOORS.slice(0, FLOORS.findIndex(f => f[0] === n) + 1);
+    for (const [sn, sname] of steps) { drawInd(sn, sname); await wait(reduce ? 120 : 900); }
+    await wait(reduce ? 100 : 700); travel = 0;
+    await wait(reduce ? 50 : 700);
+    openTarget = 1; await wait(reduce ? 100 : 700);
+    moving = false; panel.querySelectorAll('button').forEach(b => b.disabled = false);
+    if (dest === 'roof') { await fade(true, 500); panel.classList.remove('on'); active = EXT; camera.fov = 50; camera.updateProjectionMatrix(); goRoof(true); return; }
+    await fade(true, 450); panel.classList.remove('on');
+    const D = interiors[dest] ||= builders[dest](); active = D; D.enter(); first(D);
+    const id = { studio: 'studio', showroom: 'centre', lab: 'lab' }[dest];
+    if (!visited.has(id)) { visited.add(id); todTarget = Math.min(2.45, .2 + visited.size * .75); }
+    await fade(false, 600);
+  }
+  I.enter = () => { Object.assign(I.cam, { x: 0, y: 1.65, z: -.6, yaw: Math.PI, pitch: .02 }); I.bounds = [-.6, .6, -.8, .4]; open = openTarget = 1; travel = 0; lobby.visible = true; drawInd('G', 'PLAZA · THE CORE'); panel.classList.add('on');
+    showPlacard({ kicker: 'The Core', title: 'The lift.', text: 'It doesn’t stop at floors. It stops at capabilities. Choose one on the panel; the roof is where it all connects.', actions: [{ label: '← Back to the plaza', fn: () => I.leave() }] }); };
+  I.update = (dt, t) => {
+    open += clamp(openTarget - open, -dt / 1, dt / .9);
+    doors[0].position.x = -.31 - open * .6; doors[1].position.x = .31 + open * .6;
+    U.uOn.value += clamp(travel - U.uOn.value, -dt / .6, dt / .8); U.uT.value = t; U.uV.value += dt * U.uOn.value * 2.4;
+    for (const w of walls) w.material.opacity = 1 - .82 * U.uOn.value;
+    cab.position.y = Math.sin(t * 30) * .004 * U.uOn.value;
+  };
+  I.onHit = () => {};
+  I.leave = async () => { if (moving) return; panel.classList.remove('on'); await fade(true, 400); active = EXT; camera.fov = 50; camera.updateProjectionMatrix(); Object.assign(cam, PLACES.plaza.view); flight = null; await fade(false, 500); visit('plaza'); };
+  return I;
+};
+
+// ---------- the roof: night arrives, the network lights up, the camera rises ----------
+let finale = false;
+async function goRoof(fromLift) {
+  if (!fromLift) { await fade(true, 450); }
+  hidePlacard(); finale = true; flight = null; lookHint(false);
+  Object.assign(cam, { x: 0, z: -7.6, h: SH + 1.9, yaw: 0, pitch: -.32 });
+  todTarget = 3; await fade(false, 700);
+  const t0 = performance.now(); const DUR = reduce ? 10 : 6500;
+  await new Promise(res => { (function f() { const k = Math.min(1, (performance.now() - t0) / DUR); revealNet = sstep(.25, 1, k); k < 1 ? requestAnimationFrame(f) : res(); })(); });
+  await flyTo({ x: 0, z: 250, h: 170, yaw: 0, pitch: -.52 }, reduce ? .01 : 10, { lift: 0 });
+  $('#final').classList.add('on'); await wait(reduce ? 200 : 2200); $('#final').classList.add('ask');
+  finale = false;
+}
+$('#again').onclick = async () => { $('#final').classList.remove('on', 'ask'); revealNet = 0; todTarget = .2; visited.clear(); await fade(true, 500); Object.assign(cam, PLACES.gate.view); await fade(false, 600); visit('plaza'); };
+
+// =====================================================================================================================
+// INPUT
+// =====================================================================================================================
+const EXT = { scene: world };
+let active = EXT;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let down = null, lookCam = null;
+canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, moved: 0 }; canvas.setPointerCapture(e.pointerId); if (intro.running) intro.skip(); });
+canvas.addEventListener('pointermove', (e) => {
+  if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down.moved += Math.abs(dx) + Math.abs(dy); down.x = e.clientX; down.y = e.clientY;
+  if (down.moved < 5) return; canvas.classList.add('drag'); lookHint(false);
+  const c = active === EXT ? cam : active.cam; if (active === EXT && (flight || finale)) return;
+  c.yaw += dx * .0042; c.pitch = clamp(c.pitch + dy * .0034, -1.1, .7); active.drag = true;
+});
+canvas.addEventListener('pointerup', (e) => {
+  canvas.classList.remove('drag'); if (active.drag) active.drag = false;
+  if (!down || down.moved > 6) { down = null; return; } down = null;
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  if (active === EXT) {
+    if (flight || finale) return;
+    const hit = ray.intersectObjects(clickable, false)[0]; if (!hit) return;
+    const pl = hit.object.userData.place;
+    if (pl) { if (placardFor === pl && PLACES[pl].interior && Math.hypot(cam.x - PLACES[pl].view.x, cam.z - PLACES[pl].view.z) < 3) enter(pl); else visit(pl); return; }
+    const p = hit.point; if (blocked(p.x, p.z)) return; hidePlacard(); lookHint(false);
+    const dx = p.x - cam.x, dz = p.z - cam.z, d = Math.hypot(dx, dz);
+    const stop = Math.max(0, d - 4) / d;
+    flyTo({ x: cam.x + dx * stop, z: cam.z + dz * stop, h: Math.max(5, Math.min(cam.h, 8)), yaw: Math.atan2(-dx, -dz), pitch: -.04 }, clamp(d / 22, .8, 6), { lift: 0 });
+  } else {
+    const hit = ray.intersectObjects(active.clickables, false)[0]; if (hit) active.onHit(hit.object);
+  }
+});
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); const c = active === EXT ? cam : active.cam; if (active === EXT && (flight || finale)) return; moveBy(c, -e.deltaY * .03, 0); lookHint(false); }, { passive: false });
+function moveBy(c, f, s) {
+  const fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw), sx = -fz, sz = fx;
+  const nx = c.x + fx * f + sx * s, nz = c.z + fz * f + sz * s;
+  if (active === EXT) { if (!blocked(nx, c.z)) c.x = nx; if (!blocked(c.x, nz)) c.z = nz; }
+  else if (active.bounds) { const [x0, x1, z0, z1] = active.bounds; c.x = clamp(nx, x0, x1); c.z = clamp(nz, z0, z1); }
+}
+let hinted = true; function lookHint(on) { if (!on && hinted) { hinted = false; hint.style.opacity = 0; } }
+
+// =====================================================================================================================
+// ARRIVAL
+// =====================================================================================================================
+const intro = { running: false, skip() {} };
+async function arrival() {
+  if (reduce) { Object.assign(cam, PLACES.plaza.view); await fade(false, 300); visit('plaza'); return; }
+  const keysF = [{ x: 0, z: 620, h: 62, yaw: 0, pitch: -.13 }, { x: 0, z: 330, h: 22, yaw: 0, pitch: -.05 }, { x: 0, z: 232, h: 7, yaw: 0, pitch: .02 }, { x: 0, z: 150, h: 7.5, yaw: 0, pitch: 0 }, { x: 0, z: 70, h: 9, yaw: 0, pitch: -.04 }];
+  const curve = new THREE.CatmullRomCurve3(keysF.map(k => new THREE.Vector3(k.x, k.h, k.z)));
+  Object.assign(cam, keysF[0]);
+  intro.running = true; let skipped = false; intro.skip = () => { skipped = true; };
+  await fade(false, 1400); $('#title').classList.add('on');
+  const t0 = performance.now(), DUR = 17000;
+  await new Promise(res => { (function f() {
+    const k = Math.min(1, (performance.now() - t0) / DUR), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    const p = curve.getPoint(e); cam.x = p.x; cam.h = p.y; cam.z = p.z;
+    const seg = e * (keysF.length - 1), i = Math.min(keysF.length - 2, Math.floor(seg)); cam.pitch = lerp(keysF[i].pitch, keysF[i + 1].pitch, sstep(0, 1, seg - i));
+    if (k > .22) $('#title').classList.remove('on');
+    if (k > .4 && k < .5 && placardFor !== 'gate') showPlacard({ kicker: 'Arrival', title: 'Morph', text: 'Creating what’s NXT+.' }, 'gate');
+    if (k > .62 && placardFor === 'gate') hidePlacard();
+    if (k < 1 && !skipped) requestAnimationFrame(f); else res();
+  })(); });
+  $('#title').classList.remove('on'); intro.running = false;
+  visit('plaza');
+}
+
+// =====================================================================================================================
+// LOOP
+// =====================================================================================================================
+const clock = new THREE.Clock(); let T = 0;
+const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), v3 = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+function frame() {
+  const rawDt = clock.getDelta(), dt = Math.min(rawDt, 1 / 20); T += dt; window.__fps.frames++; window.__fps.worst = Math.max(window.__fps.worst, rawDt * 1000);
+  // walking (both worlds)
+  const c = active === EXT ? cam : active.cam; const run = keys.has('shift') ? 2.2 : 1;
+  if (!(active === EXT && (flight || finale || intro.running))) {
+    const f = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
+    const s = (keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0); const turn = (keys.has('arrowleft') ? 1 : 0) - (keys.has('arrowright') ? 1 : 0);
+    if (f || s) { moveBy(c, f * dt * (active === EXT ? 16 : 3.2) * run, s * dt * (active === EXT ? 12 : 2.4) * run); lookHint(false); if (active === EXT && placardFor && !finale) hidePlacard(); }
+    if (turn) c.yaw += turn * dt * 1.4;
+  }
+  if (Math.abs(todTarget - tod) > .001) { tod += clamp(todTarget - tod, -dt * .7, dt * (finale ? .55 : .3)); }
+  if (active === EXT) {
+    stepFlight(dt);
+    applyTOD(tod);
+    netU.uT.value = T; anomU.uT.value = T;
+    const dLab = Math.hypot(cam.x, cam.z - LZ);
+    anomU.uA.value = lerp(anomU.uA.value, dLab < 150 && cam.z > LZ ? (.35 + .65 * Math.max(0, Math.sin(T * .55))) * sstep(150, 60, dLab) : 0, dt * 2);
+    liftCar.position.y = 2 + (SH - 4) * (.5 - .5 * Math.cos(T * .16));
+    people.forEach((p, i) => { p.t += p.v * dt; const k = 1 - Math.abs((p.t % 2) - 1); const x = lerp(p.a[0], p.b[0], k), z = lerp(p.a[1], p.b[1], k); M.people.setMatrixAt(i, m4.makeTranslation(x, .84 + Math.abs(Math.sin(T * 6 + i)) * .03, z)); });
+    M.people.instanceMatrix.needsUpdate = true;
+    cars.forEach((cr, i) => { cr.a += cr.dir * cr.v / cr.r * dt; const x = Math.cos(cr.a) * cr.r, z = Math.sin(cr.a) * cr.r; q4.setFromAxisAngle(v3.set(0, 1, 0), -cr.a + (cr.dir > 0 ? -Math.PI / 2 : Math.PI / 2) + Math.PI / 2);
+      M.cars.setMatrixAt(i, m4.compose(v3.set(x, .8, z), q4, one)); const hx = Math.cos(cr.a + cr.dir * 2.3 / cr.r) * cr.r, hz = Math.sin(cr.a + cr.dir * 2.3 / cr.r) * cr.r; M.carLights.setMatrixAt(i, m4.compose(v3.set(hx, .75, hz), q4, one)); });
+    M.cars.instanceMatrix.needsUpdate = true; M.carLights.instanceMatrix.needsUpdate = true;
+    camera.position.set(cam.x, cam.h, cam.z); camera.rotation.set(cam.pitch, cam.yaw, 0);
+  } else {
+    active.update(dt, T);
+    camera.position.set(c.x, c.y, c.z); camera.rotation.set(c.pitch, c.yaw, 0);
+  }
+  renderer.render(active.scene, camera);
+  requestAnimationFrame(frame);
+}
+function size() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', size);
+
+// ---------- boot: fonts and photographs first (they are drawn into textures) ----------
+await Promise.all(['spatial.jpg', 'lab.jpg', 'light.jpg', 'work-1.jpg', 'work-20.jpg', 'train.jpg', 'space.jpg'].map(loadImg));
+ledImg.map = imgs['spatial.jpg']; ledImg.needsUpdate = true;
+for (const m of signMats) m.map.needsUpdate = true;
+applyTOD(tod); size();
+renderer.compile(world, camera);
+window.__fps = { frames: 0, worst: 0, t0: 0 };
+window.__inside = { cam, PLACES, visit, enter, goRoof, setTod: (t) => { tod = todTarget = t; }, get active() { return active; }, interiors, skip: () => intro.skip(), renderer };
+requestAnimationFrame(frame);
+arrival();
+</script>
+</body></html>

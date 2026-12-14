@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morph: the city that builds itself, v12</title>
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#f4efe6; --ink:#0b0a09; --signal:#ff4f12; --mute:rgba(244,239,230,.62); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#050505; }
+  body { color:var(--cream); font:400 17px/1.55 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  #gl { position:fixed; inset:0; width:100vw; height:100vh; display:block; z-index:0; }
+  .skip { position:fixed; left:16px; top:-60px; z-index:20; background:var(--cream); color:var(--ink); padding:10px 14px; font:500 13px "JetBrains Mono", monospace; }
+  .skip:focus { top:16px; }
+  .bar { position:fixed; inset:0 0 auto 0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:30px 5vw; pointer-events:none; }
+  .logo { font:800 22px "Barlow Condensed"; letter-spacing:.14em; }
+  .k { font:500 11px "JetBrains Mono", monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--signal); }
+  .ch { position:relative; z-index:2; height:100vh; }
+  .copy { height:100vh; display:flex; flex-direction:column; justify-content:flex-end; padding:0 5vw 11vh; pointer-events:none; }
+  .copy > * { max-width:620px; pointer-events:auto; }
+  .copy.r { align-items:flex-end; text-align:right; } .copy.c { align-items:center; text-align:center; justify-content:center; padding-bottom:0; }
+  .copy.c > * { max-width:900px; }
+  h1, h2 { font:800 clamp(44px, 6.4vw, 104px)/.9 "Barlow Condensed"; text-transform:uppercase; text-shadow:0 2px 30px rgba(0,0,0,.6); }
+  h1 em, h2 em { font:italic 400 .78em/1 "Instrument Serif", serif; text-transform:none; color:var(--signal); }
+  .copy p { margin-top:18px; color:var(--mute); text-shadow:0 1px 18px rgba(0,0,0,.9); }
+  .copy p.big { font:400 clamp(19px,1.6vw,24px)/1.4 "Instrument Sans"; color:var(--cream); }
+  .copy .k { margin-bottom:16px; }
+  ul.inline { list-style:none; display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:20px; font:500 12px "JetBrains Mono"; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+  .copy.r ul.inline { justify-content:flex-end; }
+  .stats { display:flex; gap:44px; margin-top:24px; }
+  .stats b { display:block; font:800 clamp(48px,6vw,92px)/.9 "Barlow Condensed"; }
+  .stats span { font:500 11px "JetBrains Mono"; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); }
+  .verticals { list-style:none; display:flex; gap:10px 34px; margin-top:26px; flex-wrap:wrap; justify-content:center; }
+  .verticals a { display:inline-block; padding:6px 0; color:var(--cream); text-decoration:none; font:500 15px "Instrument Sans"; border-bottom:1px solid rgba(244,239,230,.35); text-shadow:0 1px 14px rgba(0,0,0,.9); }
+  .verticals a:hover { border-color:var(--signal); }
+  .cta { display:inline-block; margin-top:30px; color:var(--cream); padding:6px 0; font:600 20px "Instrument Sans"; text-decoration:none; border-bottom:2px solid var(--signal); text-shadow:0 1px 16px rgba(0,0,0,.9); }
+  .cta:hover { color:var(--signal); }
+  a:focus-visible { outline:2px solid var(--signal); outline-offset:6px; }
+  body::after { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse 120% 90% at 50% 45%, transparent 62%, rgba(0,0,0,.32) 100%); }
+  .hint { position:fixed; left:50%; bottom:5vh; transform:translateX(-50%); z-index:6; font:500 11px "JetBrains Mono"; letter-spacing:.2em; text-transform:uppercase; color:var(--mute); transition:opacity .6s; pointer-events:none; }
+  .lbl { position:fixed; left:0; top:0; z-index:3; font:500 10.5px "JetBrains Mono"; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,239,230,.8); white-space:nowrap; pointer-events:none; opacity:0; will-change:transform,opacity; }
+  .lbl::before { content:""; display:inline-block; width:18px; height:1px; background:var(--signal); vertical-align:middle; margin-right:8px; }
+  .lbl.tw { font-size:12px; color:var(--cream); }
+  #hud { position:fixed; left:14px; bottom:12px; z-index:30; font:500 10px "JetBrains Mono"; color:rgba(244,239,230,.4); letter-spacing:.08em; }
+  .nogl { background:radial-gradient(120% 50% at 50% 100%, #1b1611, #050505 70%); }
+  .nogl .lbl { display:none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#next">Skip to the end</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" aria-hidden="true"><span class="logo">MORPH+</span><span class="k">About</span></div>
+<p class="hint" id="hint" aria-hidden="true">Scroll to build</p>
+
+<section class="ch"><div class="copy">
+  <p class="k">About Morph · Bengaluru</p>
+  <h1>It started with <em>one light.</em></h1>
+  <p class="big">Established in 2009.</p>
+</div></section>
+
+<section class="ch"><div class="copy">
+  <h2>One team. <em>Concept to installation.</em></h2>
+  <p class="big">From imagination to implementation, every layer is built by the same people.</p>
+  <ul class="inline"><li>Creative development</li><li>Software</li><li>Display engineering</li><li>Fabrication</li><li>Installation</li></ul>
+</div></section>
+
+<section class="ch"><div class="copy">
+  <p class="k">Who we are</p>
+  <p class="big">Morph Digital Solutions is a Bengaluru-based creative technology company specialising in professional AI filmmaking, cinematic content production, turnkey corporate experience centres, immersive technologies and intelligent interactive applications.</p>
+  <ul class="inline"><li>Filmmakers</li><li>Designers</li><li>Storytellers</li><li>Software developers</li><li>Technologists</li><li>Experience engineers</li></ul>
+</div></section>
+
+<section class="ch"><div class="copy r">
+  <h2>Story, software, <em>hardware, space.</em></h2>
+  <p class="big">Morph combines creative storytelling, software development, hardware integration and experience engineering, wired together into one system.</p>
+</div></section>
+
+<section class="ch"><div class="copy">
+  <div class="stats"><div><b>1,000+</b><span>Projects</span></div><div><b>100+</b><span>Brands</span></div></div>
+  <p class="big">For global brands and enterprises, across industries.</p>
+  <ul class="inline"><li>Technology</li><li>Banking and financial services</li><li>Healthcare</li><li>Pharmaceuticals</li><li>Manufacturing</li><li>Aerospace</li><li>Automotive</li><li>Retail</li><li>Hospitality</li></ul>
+</div></section>
+
+<section class="ch"><div class="copy c">
+  <h2>Creating what's <em>next+</em></h2>
+  <ul class="verticals">
+    <li><a href="#">Professional AI Filmmaking</a></li>
+    <li><a href="#">Turnkey Experience Centres</a></li>
+    <li><a href="#">Emerging &amp; Immersive Technologies</a></li>
+  </ul>
+</div></section>
+
+<section class="ch" id="next" tabindex="-1"><div class="copy c">
+  <h2>What should we <em>build next?</em></h2>
+  <a class="cta" href="#">Start a project ↗</a>
+</div></section>
+
+<div id="hud" aria-hidden="true">preparing…</div>
+
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
+
+const hud = document.getElementById('hud'), hint = document.getElementById('hint'), canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
+if (new URLSearchParams(location.search).has('clean')) hud.style.display = 'none';
+const fail = (why) => { document.documentElement.classList.add('nogl'); canvas.remove(); hud.textContent = why; throw new Error(why); };
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { fail('no WebGL: text-only fallback'); }
+if (!renderer.capabilities.isWebGL2) fail('no WebGL2: text-only fallback');
+
+let W = innerWidth, H = innerHeight;
+renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 1.75)); renderer.setSize(W, H, false);
+renderer.autoClear = false;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, W / H, .1, 1500);
+
+// =====================================================================================
+// THE STORY: one scroll timeline, seven chapters. Construction at dusk → activation in blue hour → life at night.
+// =====================================================================================
+const BLOCK = 8;
+const RADIUS = coarse ? 120 : 200;     // the city the story builds block by block
+const OUTER = coarse ? 230 : 430;      // the city beyond it, revealed when the camera rises
+const ramp = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+const ease = (x) => x * x * (3 - 2 * x);
+const CH = 6;
+const story = (p) => { const c = p * CH; return {
+  firstRoad: ease(ramp(c, .12, .62)) * 50,
+  origin: 1 - ramp(c, 1.0, 1.3),
+  firstLit: ease(ramp(c, 1.25, 1.5)),
+  roadR: ease(ramp(c, 1.45, 3.9)) * (RADIUS + 10) + ease(ramp(c, 3.4, 3.95)) * (OUTER - RADIUS),
+  lightR: ease(ramp(c, 1.9, 3.9)) * (RADIUS + 20) + ease(ramp(c, 3.5, 4.0)) * (OUTER - RADIUS + 20),
+  pulse: ease(ramp(c, 2.5, 2.95)),
+  towers: ease(ramp(c, 4.72, 5.0)),
+  dim: ease(ramp(c, 5.35, 5.85)),
+  beam: ease(ramp(c, 5.45, 5.95)),
+  tod: ease(ramp(c, .8, 2.6)) + ease(ramp(c, 2.9, 4.3)),   // 0 late dusk · 1 blue hour · 2 night
+}; };
+const SHOTS = [
+  [0.0, [0, 1.7, 52], [0, 1.4, 0]],
+  [0.5, [0, 2.0, 38], [1, 1.6, 0]],
+  [1.0, [-11, 6, 19], [1, 3.8, 3]],
+  [1.5, [-14, 13, 28], [2, 4.5, 0]],
+  [2.0, [36, 26, 48], [-2, 4, 0]],
+  [2.6, [0, 3.2, 40], [0, 3.6, 0]],
+  [3.0, [0, 3.6, -20], [0, 5, -70]],
+  [3.4, [0, 20, -6], [0, 9, -100]],
+  [3.75, [0, 62, 60], [0, 6, -120]],
+  [4.0, [0, 132, 236], [0, 0, -120]],
+  [4.6, [80, 60, 70], [4, 36, -26]],
+  [5.0, [62, 30, 72], [4, 44, -26]],
+  [5.55, [-4, 10, 36], [-4, 4, 4]],
+  [6.0, [-4, 4.2, 23], [-4, 5.2, 4]],
+].map(([c, a, b]) => [c / CH, a, b]);
+const posCurve = new THREE.CatmullRomCurve3(SHOTS.map(s => new THREE.Vector3(...s[1])), false, 'centripetal');
+const tgtCurve = new THREE.CatmullRomCurve3(SHOTS.map(s => new THREE.Vector3(...s[2])), false, 'centripetal');
+function shotU(p) {
+  for (let i = 0; i < SHOTS.length - 1; i++) if (p <= SHOTS[i + 1][0]) {
+    const f = (p - SHOTS[i][0]) / (SHOTS[i + 1][0] - SHOTS[i][0]); return (i + ease(f)) / (SHOTS.length - 1);
+  }
+  return 1;
+}
+
+// =====================================================================================
+// THE CITY: architectural families built from two instanced primitives (a box and a drum).
+// Every part: position, size, rotation, facade style, build time. Facades, light and construction live in the shader.
+// =====================================================================================
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const pick = (a) => a[Math.floor(rnd() * a.length)];
+const BOX = [], CYL = [];
+let B = 0;                       // the current building's seed: all its parts share one occupancy and palette
+const put = (arr, x, y, z, w, h, d, t, kind, rot, style) => arr.push([x, y, z, t, w, h, d, kind, B, Math.hypot(x, z), rot, style]);
+const bx = (...a) => put(BOX, ...a), cy = (...a) => put(CYL, ...a);
+const at = (x, z, r, lx, lz) => [x + lx * Math.cos(r) + lz * Math.sin(r), z - lx * Math.sin(r) + lz * Math.cos(r)];
+// kinds: 0 building · 1 the first building · 2 landmark · 3 structure (fins, columns, canopies, roof plant) · 5 bridge (grows sideways)
+// facade styles: 0 punched grid · 1 vertical light strips · 2 ribbon glazing · 3 deep recesses · 4 monolith slits · 5 open floors
+//                6–8 landmark motifs · +10 = dark glass that reflects the sky
+
+const roof = (x, y, z, w, d, T, r) => { for (let k = 0, n = 1 + Math.floor(rnd() * 3); k < n; k++) { const [px, pz] = at(x, z, r, (rnd() - .5) * w * .6, (rnd() - .5) * d * .6); bx(px, y, pz, .5 + rnd() * .8, .3 + rnd() * .5, .5 + rnd() * .8, T + .006, 3, r, 0); } };
+const FAM = {
+  tower(x, z, S, T, hf, lod, r) {                     // A: tall, slender, vertical light
+    B = rnd(); const w = S * (.44 + rnd() * .16), d = w * (.8 + rnd() * .35), h = 16 + hf * (22 + rnd() * 40), glass = rnd() < .6;
+    bx(x, 0, z, w, h, d, T, 0, r, glass ? 11 : 1);
+    bx(x, h, z, w * .72, 1 + h * .05, d * .6, T + .004, 0, r, 4);
+    if (lod > 1) {
+      for (let k = -2; k <= 2; k++) { const [fx, fz] = at(x, z, r, k * w / 5, d / 2 + .16); bx(fx, 0, fz, .07, h * .96, .32, T + .002, 3, r, 0); }
+      if (rnd() < .5) bx(x, h + 1 + h * .05, z, .09, h * .16, .09, T + .008, 3, 0, 0);
+    }
+  },
+  brutal(x, z, S, T, hf, lod, r) {                    // B: heavy mass lifted on a recessed base, cantilevered
+    B = rnd(); const w = S * .9, d = S * (.66 + rnd() * .24), h1 = 1.4 + rnd() * 1.6, h2 = 3.5 + hf * 10 + rnd() * 5, ov = S * (.08 + rnd() * .1);
+    bx(x, 0, z, w * .66, h1, d * .7, T, 0, r, 3);
+    const [ux, uz] = at(x, z, r, ov, 0);
+    bx(ux, h1, uz, w, h2, d, T + .004, 0, r, 3);
+    if (lod > 1) roof(ux, h1 + h2, uz, w, d, T, r);
+  },
+  stepped(x, z, S, T, hf, lod, r) {                   // C: terraces stepping back to one side
+    B = rnd(); const n = 3 + Math.floor(rnd() * 3), Ht = 6 + hf * 24 + rnd() * 8; let w = S * .92, d = S * .92, y = 0;
+    for (let i = 0; i < n; i++) {
+      const h = Ht / n * (1.3 - i * .12), [px, pz] = at(x, z, r, (S * .92 - w) / 2, (S * .92 - d) / 4);
+      bx(px, y, pz, w, h, d, T + i * .005, 0, r, i % 2 ? 5 : 0); y += h; w *= .76; d *= .86;
+    }
+    if (lod > 1) { const [rx, rz] = at(x, z, r, (S * .92 - w / .76) / 2, 0); roof(rx, y, rz, w, d, T + .02, r); }
+  },
+  curved(x, z, S, T, hf, lod) {                       // D: a glass drum with continuous ribbons
+    B = rnd(); const dia = S * (.8 + rnd() * .12), h = 10 + hf * 30 + rnd() * 14;
+    cy(x, 0, z, dia, h, dia, T, 0, 0, 12);
+    cy(x, h, z, dia * 1.06, .3, dia * 1.06, T + .006, 3, 0, 0);
+    if (lod > 1) cy(x, h + .3, z, dia * .5, 1.2, dia * .5, T + .008, 3, 0, 0);
+  },
+  civic(x, z, T, lod, r) {                            // E: a long low hall on columns under a deep canopy
+    B = rnd(); const L = 7, D = 3.4, ph = 1.15, bh = 1.8 + rnd() * 1.2;
+    bx(x, ph, z, L, bh, D, T + .004, 0, r, 5);
+    bx(x, ph + bh, z, L + .9, .2, D + 1.5, T + .008, 3, r, 0);
+    if (lod > 0) for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { const [px, pz] = at(x, z, r, -L / 2 + .4 + k * (L - .8) / 6, s * (D / 2 + .45)); bx(px, 0, pz, .16, ph + bh, .16, T, 3, r, 0); }
+    else bx(x, 0, z, L * .9, ph, D * .7, T, 0, r, 4);
+  },
+  pair(x, z, T, hf, lod, r) {                         // F: twin towers joined by bridges that arrive last
+    B = rnd(); const h1 = 12 + hf * 28 + rnd() * 10, h2 = h1 * (.66 + rnd() * .26), w = 2.7;
+    const [ax, az] = at(x, z, r, -2.2, 0), [cx, cz] = at(x, z, r, 2.2, 0);
+    bx(ax, 0, az, w, h1, w, T, 0, r, 11); bx(cx, 0, cz, w, h2, w, T + .004, 0, r, 11);
+    const by = h2 * (.5 + rnd() * .3); bx(x, by, z, 1.7, 1.1, 1.5, T + .03, 5, r, 2);
+    if (lod > 0 && rnd() < .6) bx(x, by * .45, z, 1.7, .8, 1.3, T + .036, 5, r, 2);
+  },
+  generic(cx, cz, T, hf) {                            // the city fabric between the designed pieces
+    const lots = rnd() < .35 ? [[0, 0, 5.8]] : [[-1.6, -1.6, 2.6], [1.6, -1.6, 2.6], [-1.6, 1.6, 2.6], [1.6, 1.6, 2.6]];
+    for (const [ox, oz, s] of lots) {
+      if (lots.length > 1 && rnd() < .2) continue;
+      B = rnd(); const r = rnd();
+      const h = 1.2 + r * r * 4 + hf * Math.pow(rnd(), 1.4) * 30;
+      const w = s * (.72 + rnd() * .28), d = s * (.72 + rnd() * .28), st = pick([0, 0, 3, 4, 5, 5, 1]) + (rnd() < .2 ? 10 : 0);
+      bx(cx + ox, 0, cz + oz, w, h, d, T, 0, 0, st);
+      if (h > 10 && rnd() < .55) bx(cx + ox + (rnd() - .5) * w * .2, h, cz + oz, w * .62, h * (.2 + rnd() * .3), d * .62, T + .006, 0, 0, st);
+    }
+  },
+};
+
+// the first building: five layers, one per discipline, turning slightly as they stack
+const FIRST = [4, 4];
+const LAYERS = [['Creative development', 4.8, 1.5, 0, 0, 0], ['Software', 4.2, 1.4, .4, -.3, .09], ['Display engineering', 4.5, 1.6, -.35, .3, -.05], ['Fabrication', 3.8, 1.4, .3, 0, .12], ['Installation', 3.2, 2.4, -.1, .2, .02]];
+let y0 = 0; B = .37;
+LAYERS.forEach(([, w, h, ox, oz, rot], i) => { bx(FIRST[0] + ox, y0, FIRST[1] + oz, w, h, w * .92, (.55 + i * .14) / CH, 1, rot, 5); y0 += h; });
+
+// three landmarks, one silhouette for each thing Morph builds. Recognisable with every light off.
+const LM = [
+  { name: 'AI FILMMAKING', x: -20, z: -28, H: 74 },          // a tower that turns as it rises
+  { name: 'EXPERIENCE CENTRES', x: 4, z: -36, H: 98 },       // a gate: two shafts, a void, a lit crown
+  { name: 'IMMERSIVE', x: 28, z: -20, H: 62 },               // stacked drums, banded in light
+];
+{
+  const t = 4.4 / CH; B = .61;
+  const L0 = LM[0], n = 16;
+  for (let i = 0; i < n; i++) { const w = 6.2 - i * .12; bx(L0.x, i * L0.H / n, L0.z, w, L0.H / n, w, t + i * .0035, 2, Math.max(0, i - 4) * .085, 6); }
+  bx(L0.x, L0.H, L0.z, .14, 9, .14, t + .07, 3, 0, 0);
+  const L1 = LM[1], t1 = t + .12 / CH; B = .53;
+  bx(L1.x, 0, L1.z, 12, 3.2, 9, t1, 0, 0, 5);
+  bx(L1.x - 3.2, 3.2, L1.z, 3.4, L1.H - 3.2, 6, t1 + .004, 2, 0, 7);
+  bx(L1.x + 3.2, 3.2, L1.z, 3.4, L1.H * .9 - 3.2, 6, t1 + .009, 2, 0, 7);
+  bx(L1.x, L1.H * .9 - 13, L1.z, 3.0, 13, 6, t1 + .045, 2, 0, 7);
+  bx(L1.x, 42, L1.z, 3.0, 1.1, 4, t1 + .05, 5, 0, 2);
+  const L2 = LM[2], t2 = t + .24 / CH; B = .29;
+  for (let k = 0; k < 10; k++) { const dia = (k % 2 ? 6.2 : 6.9) * (1 - k * .03); cy(L2.x, k * 6.2, L2.z, dia, 6.2, dia, t2 + k * .004, 2, 0, 8); }
+  bx(L2.x, L2.H, L2.z, .14, 7, .14, t2 + .05, 3, 0, 0);
+}
+const reserved = new Set([`${FIRST}`, '-4,4', '-4,12', '-4,20', '-4,28', '-4,36', '-4,-36', '12,-36', '4,-28', '-20,-28', '4,-36', '28,-20']);
+
+// districts: a central district around the landmarks, a second skyline far off, parks, a river
+const hfAt = (x, z) => Math.max(Math.exp(-Math.hypot(x - 4, z + 30) / 46), .8 * Math.exp(-Math.hypot(x + 80, z + 190) / 40), .5 * Math.exp(-Math.hypot(x - 150, z + 60) / 30));
+const lmD = (x, z) => Math.min(...LM.map(L => Math.hypot(x - L.x, z - L.z)));
+const riverZ = (x) => -95 + 14 * Math.sin(x / 37);
+const park = (x, z) => Math.sin(x * .045 + 2) * Math.sin(z * .038 - 1) + .6 * Math.sin((x + z) * .021) > 1.12;
+const R2 = Math.ceil(OUTER / BLOCK);
+for (let i = -R2; i < R2; i++) for (let j = -R2; j < R2; j++) {
+  const cx = (i + .5) * BLOCK, cz = (j + .5) * BLOCK, dist = Math.hypot(cx, cz);
+  if (dist > OUTER || reserved.has(`${cx},${cz}`) || Math.abs(cz - riverZ(cx)) < 10 || (dist > 14 && park(cx, cz))) continue;
+  if (lmD(cx, cz) < 12.5) continue;
+  const hf = hfAt(cx, cz) * (.3 + .7 * ramp(lmD(cx, cz), 16, 44));
+  if (dist > RADIUS) {               // beyond the story's city: simple masses, read as silhouette and haze
+    if (rnd() < .45 - hf * .4) continue;
+    const T = (3.4 + (dist - RADIUS) / (OUTER - RADIUS) * .5 + rnd() * .04) / CH;
+    if (hf > .3 && rnd() < .5) { FAM.tower(cx, cz, 5.8, T, hf, 0, 0); continue; }
+    B = rnd(); bx(cx + (rnd() - .5) * 1.4, 0, cz + (rnd() - .5) * 1.4, 4 + rnd() * 2.6, 1.2 + rnd() * rnd() * 5 + hf * rnd() * 26, 4 + rnd() * 2.6, T, 0, 0, pick([0, 3, 4, 5, 1]));
+    continue;
+  }
+  if (rnd() < .06 && dist > 14) continue;
+  const T = (dist < 32 ? 1.5 + dist / 32 * .8 + rnd() * .1 : 2.4 + (dist - 32) / (RADIUS - 32) * 1.5 + rnd() * .08) / CH;
+  const lod = dist < 60 ? 2 : dist < 120 ? 1 : 0, r = rnd() < .5 ? 0 : Math.PI / 2, q = rnd();
+  if (lod === 0 && hf < .25) { FAM.generic(cx, cz, T, hf); continue; }
+  if (hf > .22 && q < .3) FAM.tower(cx, cz, 5.8, T, hf, lod, r);
+  else if (q < .4) FAM.curved(cx, cz, 5.8, T, hf, lod);
+  else if (q < .5) FAM.pair(cx, cz, T, hf, lod, r);
+  else if (q < .63) FAM.stepped(cx, cz, 5.8, T, hf, lod, r);
+  else if (q < .74) FAM.brutal(cx, cz, 5.8, T, hf, lod, r);
+  else if (q < .8) FAM.civic(cx, cz, T, lod, r);
+  else FAM.generic(cx, cz, T, hf);
+}
+
+// ---------------- GPU buffers: one draw for every box, one for every drum ----------------
+function instanced(base, list) {
+  const geo = new THREE.InstancedBufferGeometry(); geo.index = base.index;
+  for (const k of ['position', 'normal', 'uv']) geo.setAttribute(k, base.getAttribute(k));
+  const n = list.length, A1 = new Float32Array(n * 4), A2 = new Float32Array(n * 4), A3 = new Float32Array(n * 4);
+  list.forEach(([x, y, z, t, w, h, d, k, s, dist, rot, st], i) => { A1.set([x, y, z, t], i * 4); A2.set([w, h, d, k], i * 4); A3.set([s, dist, rot, st], i * 4); });
+  geo.setAttribute('aPos', new THREE.InstancedBufferAttribute(A1, 4));
+  geo.setAttribute('aSize', new THREE.InstancedBufferAttribute(A2, 4));
+  geo.setAttribute('aMeta', new THREE.InstancedBufferAttribute(A3, 4));
+  geo.instanceCount = n; return geo;
+}
+const boxG = new THREE.BoxGeometry(1, 1, 1); boxG.translate(0, .5, 0);
+const cylG = new THREE.CylinderGeometry(.5, .5, 1, 36, 1); cylG.translate(0, .5, 0);
+const N = BOX.length + CYL.length;
+
+// ---------------- light: one sky, shared by the sky, the haze, the glass and the water ----------------
+// late dusk · blue hour · night  →  zenith, horizon, sun glow, moon fill
+const PAL = [
+  [[.10, .125, .2], [.66, .47, .38], [.7, .32, .13], [.0, .0, .0]],
+  [[.045, .075, .16], [.22, .26, .39], [.1, .05, .045], [.06, .075, .12]],
+  [[.02, .03, .058], [.085, .095, .135], [0, 0, 0], [.1, .115, .17]],
+].map(k => k.map(c => new THREE.Vector3(...c)));
+const U = {
+  uT: { value: 0 }, uTime: { value: 0 }, uFirstLit: { value: 0 }, uLightR: { value: 0 }, uPulse: { value: 0 }, uTowers: { value: 0 }, uDim: { value: 0 },
+  uRoadR: { value: 0 }, uFirstRoad: { value: 0 }, uBeam: { value: 0 }, uCalm: { value: reduce ? 1 : 0 },
+  uCursor: { value: new THREE.Vector2(-9, -9) }, uAspect: { value: W / H }, uFogK: { value: .0034 },
+  uZenith: { value: new THREE.Vector3() }, uHorizon: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Vector3() }, uMoon: { value: new THREE.Vector3() },
+  uCityGlow: { value: new THREE.Vector3() }, uSunDir: { value: new THREE.Vector3(.33, 0, -1).normalize() },
+};
+const COMMON = `
+  uniform vec3 uZenith, uHorizon, uSunCol, uSunDir, uMoon, uCityGlow; uniform float uFogK;
+  float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  vec3 skyCol(vec3 d){
+    float e = max(d.y, 0.);
+    vec3 c = mix(uHorizon, uZenith, pow(smoothstep(0., .5, e), .55));
+    float s = max(dot(normalize(vec3(d.x, 0., d.z) + 1e-5), uSunDir), 0.);
+    c += uSunCol * (pow(s, 5.) * exp(-e * 7.) + .25 * pow(s, 1.5) * exp(-e * 2.5));   // the light behind the skyline, not a sun
+    c += uCityGlow * exp(-e * 12.);                                                   // the city lighting its own sky
+    return c;
+  }
+  vec3 aerial(vec3 col, vec3 wp){
+    vec3 v = wp - cameraPosition; float d = length(v);
+    float f = 1. - exp(-pow(d * uFogK, 1.3));
+    return mix(col, skyCol(normalize(vec3(v.x, max(v.y, 0.) * .25 + d * .015, v.z))), f);
+  }`;
+const VERT = `
+  uniform float uT; attribute vec4 aPos, aSize, aMeta;
+  varying vec3 vW, vN, vS; varying vec2 vUv, vFac, vSp; varying float vGrow, vKind, vSeed, vDist, vStyle, vTop, vFaceW;
+  void main(){
+    float g = smoothstep(aPos.w, aPos.w + .028, uT); g = 1. - pow(1. - g, 3.);
+    vec3 p = position;
+    if (aSize.w > 4.5) p.x = (p.x + .5) * g - .5; else p.y *= g;          // bridges reach across; everything else rises
+    vec3 lp = p * aSize.xyz;
+    float c = cos(aMeta.z), s = sin(aMeta.z); mat2 rm = mat2(c, -s, s, c);
+    lp.xz = rm * lp.xz;
+    vec3 n = normal; n.xz = rm * n.xz;
+    vec3 w = aPos.xyz + lp;
+    if (g <= 0.) w.y = -60.;
+  #ifdef CYL
+    vFaceW = 3.14159 * aSize.x;
+  #else
+    vFaceW = abs(normal.x) > .5 ? aSize.z : aSize.x;
+  #endif
+    vFac = vec2(uv.x * vFaceW, p.y * aSize.y);
+    vTop = g * aSize.y; vS = aSize.xyz; vUv = uv; vW = w; vN = n; vGrow = g;
+    vKind = aSize.w; vSeed = aMeta.x; vDist = aMeta.y; vStyle = aMeta.w;
+    gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.);
+    vSp = gl_Position.xy / gl_Position.w * .5 + .5;
+  }`;
+const FRAG = `
+  uniform float uTime, uFirstLit, uLightR, uPulse, uTowers, uDim, uAspect, uCalm; uniform vec2 uCursor;
+  varying vec3 vW, vN, vS; varying vec2 vUv, vFac, vSp; varying float vGrow, vKind, vSeed, vDist, vStyle, vTop, vFaceW;
+  ${COMMON}
+  float bx2(vec2 f, float x0, float x1, float y0, float y1){ return smoothstep(x0, x0 + .05, f.x) * smoothstep(x1, x1 - .05, f.x) * smoothstep(y0, y0 + .05, f.y) * smoothstep(y1, y1 - .05, f.y); }
+  // facade language: mask, switch-on key, average coverage, colour key
+  vec4 facade(vec2 F, float st, float sd){
+    const float FH = .62; vec2 c, id, f; float m, a;
+    if (st < .5)      { c = vec2(F.x / .46, F.y / FH);        id = floor(c); f = fract(c); m = bx2(f, .22, .78, .3, .82); a = .3; }
+    else if (st < 1.5){ c = vec2(F.x / 1.15, F.y / (FH * 3.)); id = floor(c); f = fract(c); m = bx2(f, .43, .57, .02, .98); a = .13; }
+    else if (st < 2.5){ c = vec2(F.x / 1.2, F.y / FH);        id = floor(c); f = fract(c); m = bx2(f, -.1, 1.1, .36, .84) * (.5 + .5 * f.y); a = .36;
+                        float mu = fract(F.x / .4); m *= smoothstep(0., .08, mu) * smoothstep(1., .92, mu); }
+    else if (st < 3.5){ c = vec2(F.x / 1.5, F.y / (FH * 2.)); id = floor(c); f = fract(c); m = bx2(f, .32, .68, .3, .72); a = .14; }
+    else if (st < 4.5){ c = vec2(F.x / 3.2, F.y / (FH * 6.)); id = floor(c); f = fract(c); m = bx2(f, .08, .92, .46, .54); a = .07; }
+    else              { c = vec2(F.x / 2.2, F.y / FH);        id = floor(c); f = fract(c); m = bx2(f, -.1, 1.1, .24, .9) * (.45 + .55 * f.y); a = .5;
+                        float mu = fract(F.x / .55); m *= smoothstep(0., .07, mu) * smoothstep(1., .93, mu); }
+    return vec4(m, h21(id + sd * 91.7), a, h21(id.yx * 1.3 + sd * 17.));
+  }
+  void main(){
+    vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
+    float glass = step(9.5, vStyle), st = mod(vStyle, 10.);
+    vec3 V = normalize(cameraPosition - vW); float camD = length(cameraPosition - vW);
+    float sideF = 1. - abs(N.y);
+    bool isLand = vKind > 1.5 && vKind < 2.5, isFirst = vKind > .5 && vKind < 1.5, isDetail = vKind > 2.5 && vKind < 3.5;
+
+    // construction: the structure rises first, a frame of columns and slabs; the facade closes in behind it
+    float frame = 0.;
+    if (vGrow < 1. && vKind < 2.5) {
+      float band = clamp(vS.y * .3, 1.2, 9.);
+      if (vFac.y > vTop - band - .001) {
+        float d;
+        if (N.y > .5) {
+        #ifdef CYL
+          d = (.5 - length(vUv - .5)) * vS.x;
+        #else
+          d = min(min(vUv.x, 1. - vUv.x) * vS.x, min(vUv.y, 1. - vUv.y) * vS.z);
+        #endif
+        } else {
+          float cc = fract(vFac.x / 1.6); d = min(cc, 1. - cc) * 1.6;
+        #ifndef CYL
+          d = min(d, min(vUv.x, 1. - vUv.x) * vFaceW);
+        #endif
+          float ff = fract(vFac.y / .62); d = min(d, min(ff, 1. - ff) * .62);
+        }
+        if (d > .055) discard;
+        frame = 1.;
+      }
+    }
+    if (!gl_FrontFacing && frame < .5) discard;
+
+    // materials lit by the sky: warm concrete, dark glass that carries the sky in it
+    vec3 alb = glass > .5 ? vec3(.045, .052, .065) : vec3(.29, .275, .255) * (.72 + .5 * fract(vSeed * 5.3));
+    if (isDetail) alb = vec3(.22, .215, .21);
+    if (isLand) alb = vec3(.33, .32, .3);
+    vec3 Ls = normalize(vec3(uSunDir.x, .16, uSunDir.z));
+    vec3 light = mix(uHorizon, uZenith, .5 + .5 * N.y) * 1.15
+               + uSunCol * 1.7 * max(dot(N, Ls), 0.)
+               + uMoon * 1.7 * max(dot(N, normalize(vec3(.45, .75, .5))), 0.)
+               + uCityGlow * 2.6 * exp(-vW.y / 14.) * (1. - max(N.y, 0.)) + vec3(.03, .034, .045);    // street light climbing the lower floors
+    vec3 col = alb * light;
+    vec3 R = reflect(-V, N); R.y = abs(R.y);
+    float fres = pow(1. - max(dot(N, V), 0.), 4.);
+    if (glass > .5) col += skyCol(R) * (.12 + .65 * fres);
+
+    // which lights are on: the city activates outward; each building has its own occupancy
+    float on = isFirst ? uFirstLit : isLand ? uTowers : smoothstep(uLightR, uLightR - 26., vDist);
+    float occ = isLand ? .4 : isFirst ? .8 : mix(.05, .82, pow(fract(vSeed * 13.7), 1.3));
+    float dimF = mix(1., .14, uDim * smoothstep(9., 22., length(vW.xz - vec2(-4., 4.))));   // at the end, only the street around the empty plot stays awake
+    float wave = 1. + uPulse * (1. - uCalm) * .25 * sin(uTime * 1.3 - vDist * .09);
+    vec3 warm = vec3(1., .7, .42);
+
+    if (sideF > .5 && !isDetail && frame < .5) {
+      vec4 w = facade(vFac, st > 5.5 ? 0. : st, vSeed);
+      float far = smoothstep(140., 380., camD);
+      float m = mix(w.x, w.z, far);
+      float l = mix(smoothstep(w.y - .05, w.y, occ * on), occ * on, far);
+      vec2 dv = vSp - uCursor; dv.x *= uAspect;
+      l = max(l, smoothstep(w.y - .05, w.y, .6 * exp(-dot(dv, dv) / .012)) * step(.5, on + .01) * (1. - far));
+      vec3 wc = w.w < .72 ? warm : (w.w < .95 ? vec3(1., .86, .7) : vec3(.86, .9, 1.));
+      wc = mix(wc, vec3(1., .78, .56), far);
+      if (st > 2.5 && st < 3.5) col *= 1. - .4 * bx2(fract(vec2(vFac.x / 1.5, vFac.y / 1.24)), .24, .76, .22, .8) * (1. - far);   // the recess around a deep window
+      col = mix(col, skyCol(R) * .2 + col * .3, m * (1. - l) * (1. - glass) * .65);                                                 // unlit glass still holds the sky
+      col += wc * m * l * mix(.7, 1.4, far) * (.6 + .5 * fract(w.y * 7.)) * wave * dimF;
+    }
+    if (N.y < -.5 && (st > 4.5 && st < 5.5 || vKind > 4.5)) col += warm * .45 * on * occ * dimF;   // soffits: halls and bridges glow from beneath
+
+    // landmark motifs: primary light, each one describing its architecture
+    if (isLand && frame < .5) {
+      float mo;
+      if (st < 6.5) mo = smoothstep(.9, .97, vUv.y) * sideF;                                           // turning tower: every slab edge
+      else if (st < 7.5) mo = (smoothstep(.03, 0., abs(vUv.x - .5)) + smoothstep(.022, 0., min(vUv.x, 1. - vUv.x))) * sideF + step(N.y, -.5) * .45;   // gate: seams, and the crown lit from below
+      else mo = smoothstep(.07, 0., abs(fract(vFac.y / 6.2) - .5)) * sideF;                             // drums: one continuous band each
+      col += vec3(1., .86, .68) * mo * uTowers * 1.25 * mix(1., .6, uDim);
+      col += alb * vec3(1., .8, .6) * uTowers * .75 * exp(-vW.y / 55.) * sideF;   // floodlit from the plaza
+    }
+    if (frame > .5) col = mix(col, vec3(1., .8, .6), .55) * (.55 + .9 * smoothstep(vTop - 2.5, vTop, vFac.y));
+
+    gl_FragColor = vec4(aerial(col, vW), 1.);
+  }`;
+const mkCity = (defines) => new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT, fragmentShader: FRAG, defines, side: THREE.DoubleSide });
+const boxMesh = new THREE.Mesh(instanced(boxG, BOX), mkCity({}));
+const cylMesh = new THREE.Mesh(instanced(cylG, CYL), mkCity({ CYL: 1 }));
+for (const m of [boxMesh, cylMesh]) { m.frustumCulled = false; scene.add(m); }
+
+// ---------------- ground: streets, lamps, a river, and information moving through it all ----------------
+const groundMat = new THREE.ShaderMaterial({
+  uniforms: U,
+  vertexShader: `varying vec3 vW; void main(){ vW = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.); }`,
+  fragmentShader: `
+    uniform float uTime, uRoadR, uFirstRoad, uPulse, uBeam, uDim, uLightR, uCalm; varying vec3 vW;
+    ${COMMON}
+    void main(){
+      vec2 p = vW.xz; float d = length(p), camD = length(vW - cameraPosition);
+      vec3 V = normalize(cameraPosition - vW), Rf = reflect(-V, vec3(0., 1., 0.));
+      float fres = pow(1. - max(V.y, 0.), 5.), lit = smoothstep(uLightR, uLightR - 20., d);
+      vec3 col = vec3(.1, .097, .093) * (mix(uHorizon, uZenith, .7) * 1.1 + uMoon * 1.3) + uCityGlow * .8 * lit;
+      vec2 g = abs(fract(p / ${BLOCK}. + .5) - .5) * ${BLOCK}.; float gm = min(g.x, g.y);
+      float reached = smoothstep(uRoadR, uRoadR - 6., d);
+      float first = smoothstep(.85, .7, abs(p.x)) * step(0., p.y) * step(p.y, uFirstRoad);
+      float r = max(smoothstep(.85, .7, gm) * reached, first);
+      col = mix(col, col * .5 + vec3(.008), r);
+      col += r * skyCol(Rf) * fres * .3;                                                      // damp asphalt holds the sky
+      col += vec3(1., .62, .3) * r * smoothstep(3., 0., abs(d - uRoadR)) * step(.5, uRoadR) * (1. - step(${OUTER}., uRoadR - 1.)) * .35;
+      col += vec3(1., .62, .3) * first * smoothstep(1.5, 0., abs(p.y - uFirstRoad)) * (1. - step(49., uFirstRoad)) * .8;
+      // street lamps: warm pools along both kerbs, only once a district is lit
+      float ax = (fract(p.x / 4. + .25) - .5) * 4., az = (fract(p.y / 4. + .25) - .5) * 4.;
+      float lamps = exp(-(ax * ax + pow(g.y - 1.1, 2.)) / .3) + exp(-(az * az + pow(g.x - 1.1, 2.)) / .3);
+      lamps = mix(lamps, .12, smoothstep(50., 160., camD));
+      col += vec3(1., .64, .34) * lamps * lit * reached * .2 * mix(1., .3, uDim);
+      // information: short pulses along the streets, each street its own rhythm
+      float onX = step(g.y, .5), onZ = step(g.x, .5);
+      float hx = h21(vec2(floor(p.y / ${BLOCK}. + .5), 3.)), hz = h21(vec2(floor(p.x / ${BLOCK}. + .5), 7.));
+      float t = uTime * (1. - uCalm * .9);
+      float px = fract(p.x / 36. * sign(hx - .5) - t * (.12 + hx * .1) + hx), pz = fract(p.y / 36. * sign(hz - .5) - t * (.12 + hz * .1) + hz);
+      float dash = onX * smoothstep(0., .02, px) * smoothstep(.07, .02, px) + onZ * smoothstep(0., .02, pz) * smoothstep(.07, .02, pz);
+      col += vec3(1., .74, .5) * dash * reached * lit * uPulse * .9 * mix(1., .2, uDim) * (1. - smoothstep(80., 220., camD));
+      // the river: a long mirror for the sky, crossed by every fourth street
+      float wd = abs(p.y - (-95. + 14. * sin(p.x / 37.)));
+      float bridge = step(abs(fract(p.x / 32. + .5) - .5) * 32., .9);
+      float water = smoothstep(7.6, 7.1, wd) * (1. - bridge);
+      vec3 Rw = normalize(Rf + vec3(.015 * sin(p.x * .9 + uTime * .6), 0., .015 * sin(p.y * 1.3 - uTime * .4)));
+      col = mix(col, skyCol(Rw) * (.35 + .55 * fres) + vec3(.004, .006, .01), water);
+      col += vec3(1., .72, .48) * smoothstep(.18, 0., abs(wd - 7.35)) * lit * .3 * (1. - bridge);
+      // the empty plot: light from its neighbours pooling where nothing stands yet
+      vec2 q = p - vec2(-4., 4.);
+      col += vec3(1., .74, .5) * uBeam * .22 * exp(-dot(q, q) / 14.);
+      vec2 aq = abs(q); float corner = smoothstep(.06, 0., abs(max(aq.x, aq.y) - 2.8)) * step(2.05, min(aq.x, aq.y));   // survey marks at the four corners
+      col += vec3(1., .8, .6) * corner * uBeam * .8;
+      gl_FragColor = vec4(aerial(col, vW), 1.);
+    }`,
+});
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), groundMat); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+
+// ---------------- sky ----------------
+const skyMat = new THREE.ShaderMaterial({
+  uniforms: { ...U, uInvProj: { value: new THREE.Matrix4() }, uCamWorld: { value: new THREE.Matrix4() } },
+  depthWrite: false, depthTest: false,
+  vertexShader: `varying vec2 vNdc; void main(){ vNdc = position.xy; gl_Position = vec4(position.xy, 1., 1.); }`,
+  fragmentShader: `uniform mat4 uInvProj, uCamWorld; varying vec2 vNdc; ${COMMON}
+    void main(){ vec4 v = uInvProj * vec4(vNdc, 1., 1.); vec3 dir = normalize((uCamWorld * vec4(v.xyz / v.w, 0.)).xyz); gl_FragColor = vec4(skyCol(dir), 1.); }`,
+});
+const skyScene = new THREE.Scene(), skyCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+skyScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), skyMat));
+
+// ---------------- the first light ----------------
+const originLight = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.ShaderMaterial({
+  uniforms: { uA: { value: 0 }, uTime: U.uTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform float uA, uTime; varying vec2 vUv;
+    void main(){ vec2 d = vUv - .5; float a = exp(-dot(d, d) * 40.) * .7 + exp(-dot(d, d) * 700.) * 1.6; gl_FragColor = vec4(vec3(1., .74, .48) * a * uA * (.9 + .1 * sin(uTime * 2.)), 1.); }`,
+}));
+originLight.position.set(0, .35, 0); scene.add(originLight);
+
+// ---------------- signage: each landmark carries its own name, lit into the facade ----------------
+await document.fonts.load('800 120px "Barlow Condensed"').catch(() => {});
+const signMat = (text) => {
+  const c = document.createElement('canvas'); c.width = 160; c.height = 1280; const x = c.getContext('2d');
+  x.translate(c.width / 2, c.height / 2); x.rotate(-Math.PI / 2);
+  let fs = 132; x.font = `800 ${fs}px "Barlow Condensed"`; x.letterSpacing = '10px';
+  while (x.measureText(text).width > c.height * .92) { fs -= 4; x.font = `800 ${fs}px "Barlow Condensed"`; }
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(text, 0, 4);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8;
+  return new THREE.ShaderMaterial({
+    uniforms: { uMap: { value: tex }, uA: U.uTowers, uDim: U.uDim, ...{ uZenith: U.uZenith, uHorizon: U.uHorizon, uSunCol: U.uSunCol, uSunDir: U.uSunDir, uMoon: U.uMoon, uCityGlow: U.uCityGlow, uFogK: U.uFogK } },
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2,
+    vertexShader: `varying vec2 vUv; varying vec3 vW; void main(){ vUv = uv; vW = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.); }`,
+    fragmentShader: `uniform sampler2D uMap; uniform float uA, uDim; varying vec2 vUv; varying vec3 vW; ${COMMON}
+      void main(){ float a = texture2D(uMap, vUv).r; vec3 c = vec3(1., .9, .76) * a * uA * 1.35 * mix(1., .55, uDim);
+        float f = 1. - exp(-pow(length(vW - cameraPosition) * uFogK, 1.3)); gl_FragColor = vec4(c * (1. - f), 1.); }`,
+  });
+};
+[[LM[0], [LM[0].x, 15, LM[0].z + 3.13], 22], [LM[1], [LM[1].x + 4.93, 24, LM[1].z], 30, Math.PI / 2], [LM[2], [LM[2].x, 15, LM[2].z + 3.47], 20]].forEach(([L, pos, h, ry = 0]) => {
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(h * 160 / 1280, h), signMat(L.name)); s.position.set(...pos); s.rotation.y = ry; scene.add(s);
+});
+
+// ---------------- the empty plot: the outline of a building that does not exist yet ----------------
+const gp = [];
+const frameLines = (cx, cz, w, d, y0, y1, step) => {
+  const xs = [cx - w / 2, cx + w / 2], zs = [cz - d / 2, cz + d / 2];
+  for (const x of xs) for (const z of zs) gp.push(x, y0, z, x, y1, z);
+  for (let y = y0; y <= y1 + .001; y += step) gp.push(xs[0], y, zs[0], xs[1], y, zs[0], xs[1], y, zs[0], xs[1], y, zs[1], xs[1], y, zs[1], xs[0], y, zs[1], xs[0], y, zs[1], xs[0], y, zs[0]);
+};
+frameLines(-4, 4, 5.2, 5.2, 0, 4.96, .62); frameLines(-4.7, 3.4, 3.6, 3.4, 4.96, 12.4, .62);
+const ghostG = new THREE.BufferGeometry(); ghostG.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3));
+scene.add(new THREE.LineSegments(ghostG, new THREE.ShaderMaterial({
+  uniforms: { uA: U.uBeam }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `varying float vY; void main(){ vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform float uA; varying float vY; void main(){ gl_FragColor = vec4(vec3(1., .8, .58) * uA * (.5 - vY * .022), 1.); }`,
+})));
+
+// ---------------- labels: thin spatial type, names attached to the architecture ----------------
+const labels = [];
+const label = (text, pos, a, b, cls = '') => { const el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = text; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); labels.push({ el, pos: new THREE.Vector3(...pos), a, b }); };
+y0 = 0; LAYERS.forEach(([name, w, h], i) => { label(name, [FIRST[0] + w / 2 + .6, y0 + h * .5, FIRST[1]], (.62 + i * .14) / CH, 2.0 / CH); y0 += h; });
+const INDUSTRIES = ['Technology', 'Banking & financial services', 'Healthcare', 'Pharmaceuticals', 'Manufacturing', 'Aerospace', 'Automotive', 'Retail', 'Hospitality'];
+INDUSTRIES.forEach((n, i) => { const a = -Math.PI * .95 + i / 8 * Math.PI * .9; label(n, [Math.cos(a) * 130, 10, Math.sin(a) * 120 - 60], 3.8 / CH, 4.35 / CH); });
+const tmp = new THREE.Vector3();
+function placeLabels(p) {
+  for (const L of labels) {
+    const vis = Math.min(ramp(p, L.a, L.a + .025), 1 - ramp(p, L.b - .025, L.b));
+    tmp.copy(L.pos).project(camera);
+    const ok = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1 && vis > 0;
+    L.el.style.opacity = ok ? vis : 0;
+    if (ok) L.el.style.transform = `translate(${(tmp.x * .5 + .5) * W}px, ${(-tmp.y * .5 + .5) * H - 7}px)`;
+  }
+}
+
+// ---------------- input ----------------
+let target = 0, p = 0;
+const docP = () => Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+addEventListener('scroll', () => { target = docP(); hint.style.opacity = target > .01 ? 0 : ''; if (reduce) draw(performance.now()); }, { passive: true });
+const C = { x: -9, y: -9, tx: -9, ty: -9 };
+addEventListener('pointermove', e => { C.tx = e.clientX / W; C.ty = 1 - e.clientY / H; if (C.x < -5) { C.x = C.tx; C.y = C.ty; } }, { passive: true });
+document.addEventListener('pointerleave', () => { C.tx = C.ty = -9; });
+addEventListener('resize', () => {
+  W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); U.uAspect.value = W / H; target = docP(); if (reduce) draw(performance.now());
+});
+
+// ---------------- frame ----------------
+const damp = (a, b, l, dt) => b + (a - b) * Math.exp(-l * dt);
+const palette = (tod) => { const i = Math.min(1, Math.floor(tod)), f = ease(tod - i); ['uZenith', 'uHorizon', 'uSunCol', 'uMoon'].forEach((k, j) => U[k].value.lerpVectors(PAL[i][j], PAL[i + 1][j], f)); };
+const t0 = performance.now(); let last = t0, frames = 0, acc = 0, fpsT = t0;
+function draw(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  p = reduce ? target : damp(p, target, 3.2, dt);
+  const s = story(p), u = shotU(p);
+  camera.position.copy(posCurve.getPoint(u)); camera.lookAt(tgtCurve.getPoint(u));
+  if (!reduce) { camera.position.x += Math.sin(now * .00011) * .25; camera.position.y += Math.sin(now * .00013) * .12; }
+  camera.updateMatrixWorld();
+  U.uT.value = p; U.uTime.value = (now - t0) / 1000;
+  U.uFirstRoad.value = s.firstRoad; U.uFirstLit.value = s.firstLit; U.uRoadR.value = s.roadR; U.uLightR.value = s.lightR;
+  U.uPulse.value = s.pulse; U.uTowers.value = s.towers; U.uDim.value = s.dim; U.uBeam.value = s.beam;
+  palette(s.tod); U.uFogK.value = .0034 - .0013 * ramp(s.tod, 1, 2);   // night air is clearer: the far city reads as light, not haze
+  const glow = Math.min(1, s.lightR / RADIUS) * (1 - .45 * s.dim);
+  U.uCityGlow.value.set(.085, .056, .034).multiplyScalar(glow * (.4 + .3 * s.tod));
+  originLight.material.uniforms.uA.value = s.origin; originLight.quaternion.copy(camera.quaternion);
+  C.x = C.tx < -5 ? -9 : damp(C.x, C.tx, 8, dt); C.y = C.ty < -5 ? -9 : damp(C.y, C.ty, 8, dt); U.uCursor.value.set(C.x, C.y);
+  skyMat.uniforms.uInvProj.value.copy(camera.projectionMatrixInverse); skyMat.uniforms.uCamWorld.value.copy(camera.matrixWorld);
+  renderer.clear(); renderer.render(skyScene, skyCam); renderer.render(scene, camera);
+  placeLabels(p);
+  frames++; acc += dt;
+  if (now - fpsT > 500) { hud.textContent = `${Math.round(frames / acc)} fps · ${N} parts · ${Math.round(p * 100)}%`; frames = 0; acc = 0; fpsT = now; }
+}
+function loop(now) { draw(now); requestAnimationFrame(loop); }
+target = p = docP();
+if (reduce) { draw(performance.now()); hud.textContent = `reduced motion · ${N} parts`; } else requestAnimationFrame(loop);
+</script>
+</body>
+</html>
