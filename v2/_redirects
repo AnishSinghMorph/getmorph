@@ -1,0 +1,29 @@
+# Netlify redirects. vercel.json and .htaccess are ignored here, so the
+# misspelling redirects for the air show page need restating in this format.
+/aeroshowexperience   /aero-show-experience   301
+/aeroshow             /aero-show-experience   301
+/aero-show            /aero-show-experience   301
+/aero-india           /aero-show-experience   301
+/aero-india-2027      /aero-show-experience   301
+
+/index.html / 301!
+/uae/index.html /uae/ 301!
+/index-1.html /getmorph/v2/ 301!
+/error-404.html /getmorph/v2/404/ 301!
+/uae/thankyou.html /getmorph/v2/uae/thankyou/ 301!
+/about.html /getmorph/v2/about/ 301!
+/about-1.html /getmorph/v2/about/ 301!
+/contact.html /getmorph/v2/contact/ 301!
+/contact-1.html /getmorph/v2/contact/ 301!
+/experience-centers.html /getmorph/v2/experience-centers/ 301!
+/experience-centers-1.html /getmorph/v2/experience-centers/ 301!
+/concept.html /getmorph/v2/concept/ 301!
+/concept-1.html /getmorph/v2/concept/ 301!
+/media.html /getmorph/v2/media/ 301!
+/media-1.html /getmorph/v2/media/ 301!
+/warranty.html /getmorph/v2/warranty/ 301!
+/warranty-1.html /getmorph/v2/warranty/ 301!
+/aero-show-experience.html /getmorph/v2/aero-show-experience/ 301!
+/aero-show-experience-1.html /getmorph/v2/aero-show-experience/ 301!
+/links.html /getmorph/v2/links/ 301!
+/links-1.html /getmorph/v2/links/ 301!
