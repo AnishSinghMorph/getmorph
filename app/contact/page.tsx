@@ -1,39 +1,34 @@
 import Enquiry from "../../components/Enquiry";
+import { contact as s, footer } from "../../lib/copy";
+import { PageHero } from "../../components/Blocks";
 export const metadata = {
   title: "Start a project",
+  description: s.lede,
   alternates: { canonical: "/contact/" },
 };
 export default function Contact() {
   return (
-    <section className="section contact">
-      <div>
-        <span className="kicker">Creating what’s next. Together.</span>
-        <h1>
-          Let’s create
-          <br />
-          what’s next<span>.</span>
-        </h1>
-        <p>Whether you are looking to produce a cinematic AI film, build a world-class experience centre, develop an intelligent application or create an immersive brand experience, Morph brings together the creative and technical expertise to make it happen.</p>
-        <p>Bengaluru, India · working with brands and enterprises worldwide</p>
-        <a className="lineLink" href="mailto:hello@getmorph.com">
-          hello@getmorph.com ↗
-        </a>
-        <a className="lineLink" href="tel:+917568756800">
-          +91 7568 7568 00 ↗
-        </a>
-        <p className="contactLinks">
-          Bengaluru, India · Presence in the UAE
-          <br />
-          <a href="https://www.linkedin.com/company/getmorph/">
-            LinkedIn
-          </a> ·{" "}
-          <a href="https://www.instagram.com/morph.digital.solutions/">
-            Instagram
-          </a>{" "}
-          · <a href="https://www.youtube.com/@illuminum_media">YouTube</a>
-        </p>
-      </div>
-      <Enquiry />
-    </section>
+    <>
+      <PageHero eyebrow={s.eyebrow} title={s.title} lede={s.lede} name="Contact" />
+      <section className="contactGrid">
+        <div className="panel dark">
+          <div style={{ display: "grid", gap: 18 }}>
+            <span className="eyebrow">Get in touch</span>
+            <div className="contactLines">
+              <a className="big" href="mailto:hello@getmorph.com">hello@getmorph.com</a>
+              <a className="big" href="tel:+917568756800">+91 7568 7568 00</a>
+            </div>
+            <p className="lede">{s.where}</p>
+          </div>
+          <div className="contactLines mono">
+            {[footer.socials[0], footer.socials[2], footer.socials[1]].map(([n, u]) => <a key={u} href={u}>{n} ↗</a>)}
+          </div>
+        </div>
+        <div className="panel sand">
+          <span className="eyebrow" style={{ marginBottom: 20 }}>Project enquiry</span>
+          <Enquiry />
+        </div>
+      </section>
+    </>
   );
 }

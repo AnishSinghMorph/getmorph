@@ -1,188 +1,148 @@
 "use client";
 import { sitePath } from "../lib/site";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { nav, footer } from "../lib/copy";
 
-import { useEffect, useRef, useState } from "react";
-import { verticals } from "../lib/content";
+const Spark = () => (
+  <svg className="spark" viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="currentColor" d="M10.6 0h2.8v8.6l6.1-6.1 2 2-6.1 6.1H24v2.8h-8.6l6.1 6.1-2 2-6.1-6.1V24h-2.8v-8.6l-6.1 6.1-2-2 6.1-6.1H0v-2.8h8.6L2.5 4.5l2-2 6.1 6.1z" />
+  </svg>
+);
 
-const nav = [
-  ["Case studies", "/case-studies/"],
-  ["Emerging tech", "/emerging-technologies/"],
-  ["Insights", "/insights/"],
-  ["About", "/about/"],
-];
 export function Header() {
-  const [panel, setPanel] = useState("");
-  const [theme, setTheme] = useState("system");
-  const header = useRef<HTMLElement>(null);
-  const trigger = useRef<HTMLButtonElement | null>(null);
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [hide, setHide] = useState(false);
+  useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    try {
-      setTheme(localStorage.getItem("morph-theme") || "system");
-    } catch {}
+    let last = scrollY;
+    const onScroll = () => {
+      const y = scrollY;
+      if (y > 240 && y > last + 4) setHide(true);
+      else if (y < last - 4) setHide(false);
+      last = y;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
-    if (!panel) return;
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setPanel("");
-        trigger.current?.focus();
-      }
-    };
-    const outside = (e: PointerEvent) => {
-      if (!header.current?.contains(e.target as Node)) setPanel("");
-    };
-    document.addEventListener("keydown", close);
-    document.addEventListener("pointerdown", outside);
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", esc);
+    document.documentElement.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", close);
-      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", esc);
+      document.documentElement.style.overflow = "";
     };
-  }, [panel]);
-  function toggle(id: string, button: HTMLButtonElement) {
-    trigger.current = button;
-    setPanel(panel === id ? "" : id);
-  }
+  }, [open]);
+  const here = (url: string) => (path?.startsWith(sitePath(url)) || path?.startsWith(url) ? "page" : undefined);
   return (
-    <header className="siteHead" ref={header}>
-      <a className="wordmark" href={sitePath("/")} aria-label="Morph home">
-        <img
-          src={sitePath("/wordmark.svg")}
-          width="120"
-          height="28"
-          alt="Morph"
-        />
-      </a>
-      <nav aria-label="Main navigation" className="desktopNav">
-        <button
-          aria-expanded={panel === "services"}
-          onClick={(e) => toggle("services", e.currentTarget)}
-        >
-          What we do <span>⌄</span>
-        </button>
-        {nav.map(([name, url]) => (
-          <a key={url} href={sitePath(url)}>
-            {name}
-          </a>
-        ))}
-      </nav>
-      <div className="headActions">
-        <button
-          className="themeBtn"
-          aria-label="Appearance"
-          aria-expanded={panel === "theme"}
-          onClick={(e) => toggle("theme", e.currentTarget)}
-        >
-          <span aria-hidden="true">◐</span>
-        </button>
-        <a className="pill primary" href={sitePath("/contact/")}>
-          Let’s talk <span>↗</span>
+    <>
+      <header className={"nav" + (hide && !open ? " hide" : "")}>
+        <a className="logo" href={sitePath("/")} aria-label="Morph home">
+          <Spark />
+          <img src={sitePath("/wordmark.svg")} width="83" height="19" alt="Morph" />
         </a>
-        <button
-          className="menuBtn"
-          onClick={(e) => toggle("menu", e.currentTarget)}
-          aria-expanded={panel === "menu"}
-        >
-          Menu
-        </button>
-      </div>
-      {panel === "theme" && (
-        <div className="popover appearance">
-          {["system", "light", "dark"].map((t) => (
-            <button
-              key={t}
-              aria-pressed={theme === t}
-              onClick={() => {
-                document.documentElement.dataset.theme = t;
-                try {
-                  localStorage.setItem("morph-theme", t);
-                } catch {}
-                setTheme(t);
-                setPanel("");
-                trigger.current?.focus();
-              }}
-            >
-              {t} {theme === t ? "✓" : ""}
-            </button>
+        <nav aria-label="Main navigation" className="navLinks">
+          {nav.map(([name, url]) => (
+            <a key={url} href={sitePath(url)} aria-current={here(url)}>
+              {name}
+            </a>
           ))}
+        </nav>
+        <div className="navEnd">
+          <a className="btn light" href={sitePath("/contact/")}>
+            Let’s talk
+            <span className="arr" aria-hidden="true"><i>↗</i><i>↗</i></span>
+          </a>
+          <button className="menuBtn" aria-expanded={open} aria-controls="sheet" onClick={() => setOpen(!open)}>
+            {open ? "Close menu" : "Menu"}
+          </button>
         </div>
-      )}
-      {(panel === "services" || panel === "menu") && (
-        <nav aria-label="More navigation" className="popover navigation">
-          {verticals.map((v) => (
-            <div className="navGroup" key={v.name}>
-              <a href={sitePath(v.href)}>
-                {v.name} <span>↗</span>
-              </a>
-              {v.sub
-                .filter(([, href]) => href !== v.href)
-                .map(([name, href]) => (
-                  <a className="navSub" key={href} href={sitePath(href)}>
-                    {name}
-                  </a>
-                ))}
-            </div>
-          ))}
-          {panel === "menu" &&
-            nav.map(([n, u]) => (
-              <a key={u} href={sitePath(u)}>
-                {n}
+      </header>
+      {open && (
+        <div className="sheet" id="sheet">
+          <span className="label">Explore Morph</span>
+          <nav aria-label="Mobile navigation">
+            {[["Home", "/"] as const, ...nav, ["Contact", "/contact/"] as const].map(([name, url]) => (
+              <a key={url} href={sitePath(url)}>
+                {name}<span>.</span>
               </a>
             ))}
-        </nav>
+          </nav>
+          <a className="btn orange" href={sitePath("/contact/")}>
+            Let’s talk
+            <span className="arr" aria-hidden="true"><i>↗</i><i>↗</i></span>
+          </a>
+        </div>
       )}
-    </header>
+    </>
   );
 }
+
+function Themes() {
+  const [theme, setTheme] = useState("system");
+  useEffect(() => {
+    try { setTheme(localStorage.getItem("morph-theme") || "system"); } catch {}
+  }, []);
+  return (
+    <div className="themes" role="group" aria-label="Appearance">
+      {["system", "light", "dark"].map((t) => (
+        <button
+          key={t}
+          aria-pressed={theme === t}
+          onClick={() => {
+            document.documentElement.dataset.theme = t;
+            try { localStorage.setItem("morph-theme", t); } catch {}
+            setTheme(t);
+          }}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Footer() {
   return (
     <footer>
-      <a className="bigLink" href={sitePath("/contact/")}>
-        Let’s talk <span>↗</span>
-      </a>
-      <div className="footGrid">
-        <div>
-          <b>MORPH</b>
-          <span>Creating What’s NXT+</span>
-          <span>Bengaluru, India</span>
+      <div className="footTop">
+        <div className="about">
+          <h2>{footer.title}</h2>
+          <b>{footer.company}</b>
+          <span>{footer.line}</span>
+          <span>{footer.where}</span>
+          <div className="contactLines">
+            <a href="mailto:hello@getmorph.com">hello@getmorph.com</a>
+            <a href="tel:+917568756800">+91 7568 7568 00</a>
+          </div>
         </div>
-        <div>
-          <b>What we do</b>
-          <a href={sitePath("/ai-film-production/")}>Films & AI</a>
-          <a href={sitePath("/experience-centers/")}>Immersive Experience Centres & Events</a>
-          <a href={sitePath("/interactive-applications/")}>Digital & AI Tech</a>
-        </div>
-        <div>
-          <b>Company</b>
-          <a href={sitePath("/about/")}>About</a>
-          <a href={sitePath("/case-studies/")}>Case studies</a>
-          <a href={sitePath("/emerging-technologies/")}>Emerging tech</a>
-          <a href={sitePath("/insights/")}>Insights</a>
-          <a href={sitePath("/contact/")}>Contact</a>
-        </div>
-        <div>
-          <b>Follow</b>
-          <a href="https://www.linkedin.com/company/getmorph/">LinkedIn</a>
-          <a href="https://www.youtube.com/@illuminum_media">YouTube</a>
-          <a href="https://www.instagram.com/morph.digital.solutions/">Instagram</a>
+        <div className="footCols">
+          {footer.columns.map(([label, links]) => (
+            <div key={label}>
+              <span className="label">{label}</span>
+              {links.map(([name, url]) => (
+                <a key={url} href={sitePath(url)}>{name}</a>
+              ))}
+            </div>
+          ))}
+          <div>
+            <span className="label">Socials</span>
+            {footer.socials.map(([name, url]) => (
+              <a key={url} href={url}>{name}</a>
+            ))}
+          </div>
         </div>
       </div>
-      <div className="footGrid">
-        <b>Morph Digital Solutions</b>
-        <div>
-          <a href={sitePath("/about/")}>Bengaluru studio</a>
-          <a href="mailto:hello@getmorph.com">hello@getmorph.com</a>
-          <a href="tel:+917568756800">+91 7568 7568 00</a>
-        </div>
-        <div>
-          <a href={sitePath("/media/")}>LED catalogue</a>
-          <a href={sitePath("/warranty/")}>Warranty &amp; support</a>
-          <a href={sitePath("/concept/")}>Illuminum</a>
-        </div>
-        <div>
-          <a href={sitePath("/uae/")}>Morph UAE</a>
-          <a href={sitePath("/aero-show-experience/")}>Aero show</a>
-          <a href={sitePath("/privacy/")}>Privacy</a>
-        </div>
+      <div className="footBar mono">
+        <span>© Morph Digital Solutions</span>
+        <a href={sitePath("/privacy/")}>Privacy notice</a>
+        <Themes />
+      </div>
+      <div className="footMark" aria-hidden="true">
+        <img src={sitePath("/wordmark.svg")} alt="" width="1200" height="276" />
       </div>
     </footer>
   );

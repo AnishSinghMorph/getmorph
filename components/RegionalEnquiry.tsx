@@ -54,18 +54,17 @@ export default function RegionalEnquiry() {
         Project brief
         <textarea name="message" rows={4} />
       </label>
-      <button className="pill primary" disabled={status === "sending"}>
+      <button className="btn orange" disabled={status === "sending"}>
         {status === "sending"
           ? "Sending…"
-          : emailEnquiries
-            ? "Open email draft ↗"
-            : "Send enquiry ↗"}
+          : "Send your brief"}
+        <span className="arr" aria-hidden="true"><i>↗</i><i>↗</i></span>
       </button>
       <p role="status">
         {status === "draft"
-          ? "Send your draft in your email app to complete the enquiry."
+          ? "Your email draft is ready. Review it in your email app and send when you’re ready."
           : status === "error"
-            ? "Your enquiry could not be sent. Try again or email hello@getmorph.com."
+            ? "We couldn’t send your enquiry. Please try again or email hello@getmorph.com."
             : ""}
       </p>
     </form>

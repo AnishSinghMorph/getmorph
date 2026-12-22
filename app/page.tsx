@@ -1,227 +1,157 @@
 import { sitePath } from "../lib/site";
-import { services, projects, articles } from "../lib/content";
-import { technologies } from "../lib/technology";
-import Showreel from "../components/Showreel";
-import { WorkCard } from "../components/Work";
+import { projects } from "../lib/content";
+import { home, emerging } from "../lib/copy";
+import { Btn, Title, Eyebrow, Head, WorkCard, ArticleRows, Faq, Closing } from "../components/Blocks";
+import Grain from "../components/Grain";
 import Clients from "../components/Clients";
-export const metadata = {
-  title: { absolute: "Morph | AI Filmmaking, Experience Centres & Creative Technology" },
-  description: "Morph is a Bengaluru-based AI film production and creative technology company specialising in turnkey experience centres, immersive experiences and interactive solutions.",
-  alternates: { canonical: "/" } };
+import ServiceSwitcher from "../components/ServiceSwitcher";
+import Method from "../components/Method";
+import Showreel from "../components/Showreel";
+import { StructuredData } from "../components/StructuredData";
+
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
+  const [first, ...rest] = home.work.items.map(([slug, title]) => [projects.find((p) => p.slug === slug)!, title] as const);
   return (
     <>
-      <section className="masthead" aria-label="Morph studio">
-        <div className="mastIntro">
-          <div className="heroTop">
-            <span className="eyebrow">
-              <i /> Creative technology. AI filmmaking. Experience engineering.
-            </span>
-            <span className="heroLoc">Bengaluru, India</span>
-          </div>
-          <div className="mastLayout">
-            <h1 className="mastTitle">
-              Creating what’s{" "}
-              <em>
-                NXT<span>+</span>
-              </em>
-            </h1>
-            <div className="mastCopy">
-              <p>AI films, experience centres and emerging technology for brands and enterprises worldwide.</p>
-              <div className="mastActions">
-                <a className="pill primary" href={sitePath("/contact/")}>
-                  Let’s create what’s next <span>↗</span>
-                </a>
-                <a href="#services" className="lineLink">
-                  What we do ↓
-                </a>
-              </div>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: home.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
+      <section className="hero">
+        <Grain />
+        <Eyebrow>{home.eyebrow}</Eyebrow>
+        <div className="heroGrid">
+          <Title text={home.title} as="h1" className="display" split />
+          <div className="heroSide">
+            <p className="lede">{home.lede}</p>
+            <div className="btns">
+              <Btn href={home.ctas[0][1]} tone="light">{home.ctas[0][0]}</Btn>
+              <Btn href={home.ctas[1][1]} tone="ghost">{home.ctas[1][0]}</Btn>
             </div>
           </div>
         </div>
-        <div className="reelFrame">
-          <img
-            src={sitePath("/stills/entrance.webp")}
-            alt="A striped entrance tunnel lit by rows of warm bulbs"
-            fetchPriority="high"
-          />
-          <div className="filmControls">
-            <span className="filmCredit">
-              Bain in Wonderland <small>Entrance installation</small>
-            </span>
-            <Showreel />
-          </div>
+        <div className="heroRow mono">
+          <span>{home.row.slice(0, 3).join(". ")}.</span>
+          <span>{home.row[3]}</span>
+          <span>(Scroll to explore ↓)</span>
+        </div>
+        <div className="heroMark" aria-hidden="true">
+          <img src={sitePath("/wordmark.svg")} alt="" width="1200" height="276" />
+          <sup>®</sup>
         </div>
       </section>
-      <section className="section what intro" aria-labelledby="intro">
-        <div className="sectionHead">
-          <span className="kicker">Creating what’s next</span>
-          <h2 id="intro">
-            Stories. Technology. Experiences<span>.</span>
-          </h2>
+
+      <section className="partners">
+        <Head eyebrow={home.partners.label} title={home.partners.title} body={home.partners.body} />
+        <Clients />
+      </section>
+
+      <section className="section intro">
+        <div className="left">
+          <Eyebrow>{home.studio.label}</Eyebrow>
+          <Title text={home.studio.title} className="display" split />
         </div>
-        <div className="introCopy">
-          <p className="introLead">
-            We bring imagination to life through filmmaking, artificial intelligence, immersive experiences and emerging technologies.
+        <div className="right" data-reveal>
+          <p className="statement">
+            Filmmakers. Storytellers. Designers. Technologists. Engineers. Different minds working together to turn{" "}
+            <span className="hl">imagination into reality.</span>
           </p>
-          <p>
-            Morph is a creative technology and experience engineering company based in Bengaluru, India, working with brands and enterprises worldwide.
-          </p>
-          <p>
-            From cinematic AI films to intelligent applications and fully integrated experience centres, we conceptualise, design, develop and build solutions that transform how businesses communicate, engage and connect.
-          </p>
-          <p className="strong">One team. From imagination to implementation.</p>
-          <dl className="stats">
-            {[["2009", "Since"], ["1,000+", "Projects"], ["100+", "Brands"]].map(([n, l]) => (
-              <div key={l}>
-                <dt>{l}</dt>
-                <dd>{n}</dd>
-              </div>
-            ))}
-          </dl>
+          <Btn href={home.studio.cta[1]} tone="orange">{home.studio.cta[0]}</Btn>
         </div>
       </section>
-      <section className="section" id="services">
-        <div className="bar">
-          <div className="sectionHead">
-            <span className="kicker">What we do</span>
-            <h2>
-              Three verticals<span>.</span>
-            </h2>
-          </div>
+
+      <section className="section tight">
+        <Head eyebrow={home.work.label} title={home.work.title} cta={home.work.cta} />
+        <div className="cards">
+          <div className="wide"><WorkCard p={first[0]} title={first[1]} wide /></div>
+          {rest.map(([p, title]) => <WorkCard key={p.slug} p={p} title={title} />)}
         </div>
-        <div className="verticals">
-          {services.map((v, i) => (
-            <article key={v.slug}>
-              <a className="vHead" href={sitePath("/" + v.slug + "/")}>
-                <div className="crop">
-                  <img src={sitePath("/stills/" + v.image + ".webp")} loading="lazy" alt="" />
+      </section>
+
+      <section className="panel orange section">
+        <Head eyebrow={home.services.label} title={home.services.title} cta={home.services.cta} />
+        <ServiceSwitcher />
+      </section>
+
+      <section className="panel dark section">
+        <div className="aboutGrid">
+          <div>
+            <Eyebrow>{home.about.label}</Eyebrow>
+            <Title text={home.about.title} className="h2" split />
+            <dl className="stats">
+              {home.stats.map(([n, l]) => (
+                <div key={l}>
+                  <dt className="mono">{l}</dt>
+                  <dd data-count>{n}</dd>
                 </div>
-                <em className="num">0{i + 1} / 0{services.length}</em>
-                <h3>
-                  {v.name} <span aria-hidden="true">↗</span>
-                </h3>
-                <p>
-                  <strong>{v.title}</strong> {v.line}.
-                </p>
-                <span className="lineLink">Explore →</span>
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="section">
-        <div className="bar">
-          <div className="sectionHead">
-            <span className="kicker">Project archive</span>
-            <h2>
-              Selected work<span>.</span>
-            </h2>
+              ))}
+            </dl>
           </div>
-          <a className="lineLink" href={sitePath("/case-studies/")}>
-            All case studies ↗
-          </a>
-        </div>
-        <div className="grid3">
-          {["wipro-silicon-valley-innovation-centre", "baxter-experiences", "etihad-etihad-guest"].map((slug) => projects.find((p) => p.slug === slug)!).map((p) => (
-            <WorkCard p={p} key={p.slug} />
-          ))}
-        </div>
-      </section>
-      <Clients />
-      <section className="section studio">
-        <img
-          loading="lazy"
-          src={sitePath("/stills/train.webp")}
-          alt="A fighter cockpit simulator facing a curved panoramic display"
-        />
-        <div>
-          <span className="kicker">Why Morph?</span>
-          <h2>
-            Creativity backed
-            <br />
-            by engineering.
-          </h2>
-          <p>
-            We are filmmakers, designers, storytellers, software developers, technologists and experience engineers working as one integrated team. Our strength lies in connecting disciplines that traditionally operate independently.
-          </p>
-          <p>
-            <strong>We don’t just imagine possibilities. We build them.</strong>
-          </p>
-          <p>
-            With experience across technology, banking and financial services, healthcare, pharmaceuticals, manufacturing, aerospace, automotive, retail and hospitality, we understand how to translate complex ideas into meaningful experiences.
-          </p>
-          <p>
-            <strong>One partner. Multiple disciplines. Limitless possibilities.</strong>
-          </p>
-          <a className="lineLink" href={sitePath("/about/")}>
-            Meet Morph ↗
-          </a>
-        </div>
-      </section>
-      <section className="section">
-        <span className="kicker">How we work</span>
-        <h2>
-          From imagination to implementation<span>.</span>
-        </h2>
-        <ol className="steps">
-          {["Strategy", "Concept", "Design", "Content", "Technology", "Build"].map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      </section>
-      <section className="section">
-        <div className="bar">
-          <div className="sectionHead">
-            <span className="kicker">Emerging technology</span>
-            <h2>
-              Twelve technologies<span>.</span>
-            </h2>
+          <div>
+            <div className="portrait" data-parallax>
+              <img src={sitePath("/stills/train.webp")} alt="A fighter cockpit simulator facing a curved panoramic display" loading="lazy" />
+              <span className="chipTag"><span className="live" />{home.row[3]}</span>
+            </div>
+            <p className="lede">{home.about.body}</p>
           </div>
-          <a className="lineLink" href={sitePath("/emerging-technologies/")}>
-            See all 12 ↗
-          </a>
         </div>
-        <ul className="tags">
-          {technologies.map(([name]) => (
-            <li key={name}>{name}</li>
+      </section>
+
+      <section className="reelBlock">
+        <video className="bg" src={sitePath("/films/morph-showreel.mp4")} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" poster={sitePath("/stills/entrance.webp")} />
+        <Eyebrow>{home.showreel.label}</Eyebrow>
+        <div className="foot">
+          <div style={{ display: "grid", gap: 20, maxWidth: 760 }}>
+            <Title text={home.showreel.title} className="h1" split />
+            <p className="lede">{home.showreel.body}</p>
+          </div>
+          <Showreel />
+        </div>
+      </section>
+
+      <section className="method">
+        <Head eyebrow={home.method.label} title={home.method.title} body={home.method.steps.join(". ") + "."} />
+        <Method steps={home.method.steps.map((s) => [s, ""] as [string, string])} />
+      </section>
+
+      <section className="panel sand section intro">
+        <div className="left">
+          <Eyebrow>{home.why.label}</Eyebrow>
+        </div>
+        <div className="right" data-reveal>
+          <Title text={home.why.title} className="h2" split />
+          <p className="lede">{home.why.body}</p>
+        </div>
+      </section>
+
+      <section className="panel dark section">
+        <Head eyebrow={home.tech.label} title={home.tech.title} body={home.tech.body} cta={home.tech.cta} />
+        <ul className="tagCloud">
+          {emerging.items.map(([name, , href]) => (
+            <li key={name} className="hasLink">
+              <a href={sitePath(href)}>{name}</a>
+            </li>
           ))}
         </ul>
       </section>
-      <section className="section">
-        <div className="bar">
-          <div className="sectionHead">
-            <span className="kicker">Explore what’s next</span>
-            <h2>
-                Insights<span>.</span>
-            </h2>
-          </div>
-          <a className="lineLink" href={sitePath("/insights/")}>
-            All insights ↗
-          </a>
+
+      <section className="section tight twoCol">
+        <div>
+          <Eyebrow>{home.insights.label}</Eyebrow>
+          <Title text={home.insights.title} className="h2" split />
+          <p className="lede">{home.insights.body}</p>
+          <div><Btn href={home.insights.cta[1]}>{home.insights.cta[0]}</Btn></div>
         </div>
-        {["experience-centre-cost-india", "ai-or-live-action"].map((slug) => articles.find((a) => a.slug === slug)!).map((a) => (
-          <a
-            className="storyRow"
-            key={a.slug}
-            href={sitePath("/insights/" + a.slug + "/")}
-          >
-            <span>{a.topic}</span>
-            <strong>{a.title}</strong>
-            <b>↗</b>
-          </a>
-        ))}
+        <ArticleRows slugs={home.insights.slugs} />
       </section>
-      <section className="section closing">
-        <span className="kicker">Creating what’s next. Together.</span>
-        <h2>Let’s create what’s next.</h2>
-        <p>
-          Whether you are looking to produce a cinematic AI film, build a world-class experience centre, develop an intelligent application or create an immersive brand experience, Morph brings together the creative and technical expertise to make it happen.
-        </p>
-        <a className="pill primary" href={sitePath("/contact/")}>
-          Let’s create what’s next <span>↗</span>
-        </a>
+
+      <section className="section tight twoCol">
+        <div>
+          <Title text="Frequently asked questions" className="h2" split />
+        </div>
+        <Faq items={home.faq} />
       </section>
+
+      <Closing title={home.closing.title} body={home.closing.body} cta={home.closing.cta} />
     </>
   );
 }

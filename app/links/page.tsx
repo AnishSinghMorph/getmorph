@@ -1,21 +1,25 @@
 import { sitePath } from "../../lib/site";
 import content from "../../lib/collections.json";
+import { PageHero } from "../../components/Blocks";
 export const metadata = {
   title: "Studio resources",
   alternates: { canonical: "/links/" },
 };
 export default function Resources() {
   return (
-    <section className="section">
-      <span className="kicker">Studio library</span>
-      <h1>Portfolios &amp; reels.</h1>
-      {content.resources.map((r) => (
-        <a className="storyRow" key={r.href} href={sitePath(r.href)}>
-          <span>{r.href.includes("youtu.be") ? "Film" : "Presentation"}</span>
-          <strong>{r.name}</strong>
-          <b>↗</b>
-        </a>
-      ))}
-    </section>
+    <>
+      <PageHero eyebrow="Studio library" title="Portfolios & reels" lede="Presentations and films from the Morph studio library." />
+      <section className="section tight" style={{ paddingTop: 0 }}>
+        <div className="rows">
+          {content.resources.map((r) => (
+            <a key={r.href} href={sitePath(r.href)}>
+              <strong>{r.name}</strong>
+              <span className="arrow" aria-hidden="true">↗</span>
+              <p className="mono">{r.href.includes("youtu.be") ? "Film" : "Presentation"}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

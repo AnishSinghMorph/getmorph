@@ -2,8 +2,8 @@ import { sitePath } from "../lib/site";
 import { absoluteUrl } from "../lib/seo";
 import { StructuredData } from "../components/StructuredData";
 import type { Metadata } from "next";
-import "@fontsource/barlow-condensed/latin-600.css";
-import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource-variable/inter-tight/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
 import "lenis/dist/lenis.css";
 import "./style.css";
 import Motion from "../components/Motion";
@@ -11,11 +11,11 @@ import { Header, Footer } from "../components/Shell";
 export const metadata: Metadata = {
   metadataBase: new URL(absoluteUrl("/")),
   title: {
-    default: "Morph — Creative technology studio",
+    default: "Morph — We make the unexpected real",
     template: "%s | Morph",
   },
   description:
-    "Films, experience centres and interactive installations from Morph Digital Solutions in Bengaluru.",
+    "Stories that move. Spaces that respond. Technology that thinks. Films, immersive experiences and intelligent applications from Morph Digital Solutions, Bengaluru.",
   icons: { icon: sitePath("/favicon.ico") },
 };
 const init =

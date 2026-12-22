@@ -1,174 +1,124 @@
-import { sitePath } from "../../lib/site";
 import { notFound } from "next/navigation";
-import { services, projects, articles, enquiry } from "../../lib/content";
-import { servicePages } from "../../lib/specialties";
+import { servicePages as records } from "../../lib/specialties";
+import { servicePages, type Block } from "../../lib/copy";
 import { absoluteUrl } from "../../lib/seo";
 import { Breadcrumbs, StructuredData } from "../../components/StructuredData";
+import { PageHero, Head, Eyebrow, Title, WorkGrid, ArticleRows, LinkRows, Faq, Closing } from "../../components/Blocks";
+import Method from "../../components/Method";
 import Visit from "../../components/Visit";
-import { WorkCard } from "../../components/Work";
+
 type Params = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
-  return servicePages.map(({ slug }) => ({ slug }));
+  return records.map(({ slug }) => ({ slug }));
 }
 async function find(params: Params["params"]) {
   const { slug } = await params;
-  return servicePages.find((s) => s.slug === slug) ?? notFound();
+  const record = records.find((s) => s.slug === slug);
+  const copy = servicePages.find((s) => s.slug === slug);
+  return record && copy ? { record, copy } : notFound();
 }
 export async function generateMetadata({ params }: Params) {
-  const s = await find(params);
+  const { record, copy } = await find(params);
   return {
-    title: s.name,
-    description: s.description,
-    alternates: { canonical: absoluteUrl("/" + s.slug + "/") },
+    title: record.name,
+    description: copy.lede,
+    alternates: { canonical: absoluteUrl("/" + copy.slug + "/") },
   };
 }
+
+function Section({ b, i }: { b: Block; i: number }) {
+  switch (b.kind) {
+    case "list":
+      return (
+        <section className="section tight twoCol">
+          <div><Eyebrow>{b.label}</Eyebrow>{b.title && <Title text={b.title} />}</div>
+          <ul className="rows">
+            {b.items.map((x) => <li key={x}><strong>{x}</strong></li>)}
+          </ul>
+        </section>
+      );
+    case "groups":
+      return (
+        <section className="section tight">
+          <Head title={b.title ?? b.label} />
+          <div className={"groupGrid" + (b.groups.length === 3 ? " three" : "")}>
+            {b.groups.map(([h, p], n) => (
+              <div key={h}>
+                <span className="mono"><span>{String(n + 1).padStart(2, "0")}</span></span>
+                <div><h3>{h}</h3><p>{p}</p></div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    case "steps":
+      return (
+        <section className="method">
+          <Head title={b.title ?? b.label} body={b.steps.map(([t]) => t).join(" — ")} />
+          <Method steps={b.steps.map(([t, p]) => [t, p])} />
+        </section>
+      );
+    case "statement":
+      return (
+        <section className={"panel section intro " + (i % 2 ? "sand" : "dark")}>
+          <div className="left">{b.label !== b.title && <Eyebrow>{b.label}</Eyebrow>}</div>
+          <div className="right" data-reveal>
+            <Title text={b.title} />
+            <p className="lede">{b.body}</p>
+          </div>
+        </section>
+      );
+    case "work":
+      return (
+        <section className="section tight">
+          <Head eyebrow="Work" title={b.title ?? b.label} cta={b.cta} />
+          <WorkGrid slugs={b.slugs} />
+        </section>
+      );
+    case "links":
+      return (
+        <section className="section tight twoCol">
+          <div><Eyebrow>{b.label}</Eyebrow>{b.title && <Title text={b.title} />}</div>
+          <LinkRows links={b.links} />
+        </section>
+      );
+    case "faq":
+      return (
+        <section className="section tight twoCol">
+          <div><Title text={b.label} split /></div>
+          <Faq items={b.items} />
+        </section>
+      );
+    case "reading":
+      return (
+        <section className="section tight twoCol">
+          <div><Eyebrow>{b.label}</Eyebrow></div>
+          <ArticleRows slugs={b.slugs} />
+        </section>
+      );
+    case "visit":
+      return <Visit />;
+  }
+}
+
 export default async function Service({ params }: Params) {
-  const s = (await find(params)) as Awaited<ReturnType<typeof find>> & { intro?: string[]; proof?: string[]; proofTitle?: string; reading?: string[] };
-  // A named proof list (from the wireframe) leads; the rest of the discipline's archive follows.
-  const named = (s.proof ?? []).map((slug) => projects.find((p) => p.slug === slug)!);
-  const related = [...named, ...projects.filter((p) => p.service === s.parent && !named.includes(p))];
-  const intro = s.slug === s.parent && s.intro ? s.intro : [s.description];
-  const reading = (s.reading ?? []).map((slug) => articles.find((a) => a.slug === slug)!);
+  const { record, copy } = await find(params);
   return (
     <>
-      <Breadcrumbs items={[[s.name, "/" + s.slug + "/"]]} />
-      <StructuredData data={{ "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.description, url: absoluteUrl("/" + s.slug + "/"), provider: { "@id": absoluteUrl("/#organization") } }} />
-      <section className="splitHero">
-        <div>
-          <span className="kicker">{s.title}</span>
-          <h1>{s.name}</h1>
-          {intro.map((t) => (
-            <p key={t}>{t}</p>
-          ))}
-          <a className="pill primary" href={sitePath(enquiry(s.parent, s.parent === s.slug ? undefined : s.name))}>
-            Discuss a project ↗
-          </a>
-        </div>
-        <img
-          src={sitePath("/stills/" + s.image + ".webp")}
-          alt={services.find(p => p.slug === s.parent)!.name + " portfolio still"}
-        />
-      </section>
-      <section className="section what">
-        <div className="sectionHead">
-          <span className="kicker">Capabilities</span>
-          <h2>
-            What we deliver<span>.</span>
-          </h2>
-        </div>
-        <div>
-        <ul className="typeList">
-          {s.capabilities.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-        {"outro" in s && <p className="lede wide">{s.outro}</p>}
-        </div>
-      </section>
-      {s.slug === "experience-centers" && <Visit />}
-      {servicePages.some(page => page.parent === s.parent && page.slug !== s.slug) && (
-        <section className="section">
-          <h2>Explore this discipline.</h2>
-          {servicePages.filter(page => page.parent === s.parent && page.slug !== s.slug).map(page => (
-            <a className="storyRow" key={page.slug} href={sitePath("/" + page.slug + "/")}><strong>{page.name}</strong><b aria-hidden="true">↗</b></a>
-          ))}
-        </section>
-      )}
-      <section className="section">
-        <div className="bar">
-          <h2>
-            {s.proofTitle ?? "Related studio work"}<span>.</span>
-          </h2>
-          <a href={sitePath("/case-studies/?service=" + s.parent)}>
-            View archive ↗
-          </a>
-        </div>
-        <div className="grid3">
-          {related.slice(0, Math.max(3, named.length)).map((p) => (
-            <WorkCard p={p} key={p.slug} />
-          ))}
-        </div>
-      </section>
-      <section className="section">
-        <span className="kicker">Process</span>
-        <h2>{s.stages.join(". ") === "Concept. Content. Technology. Design. Build" ? "Concept. Content. Technology. Design. Build." : "From brief to delivery."}</h2>
-        <ol className="steps">
-          {s.stages.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ol>
-      </section>
-      <section className="section studio">
-        <div>
-          <span className="kicker">Why work with Morph?</span>
-          <h2>One partner. Multiple disciplines.</h2>
-        </div>
-        <p>
-          Filmmakers, designers, software developers and experience engineers work on your brief as one team, from concept and content through technology, build and handover. Projects span technology, banking, healthcare, manufacturing, aerospace, automotive and retail.
-        </p>
-      </section>
-      {reading.length > 0 && (
-        <section className="section">
-          <span className="kicker">Related reading</span>
-          {reading.map((a) => (
-            <a className="storyRow" key={a.slug} href={sitePath("/insights/" + a.slug + "/")}>
-              <span>{a.topic}</span>
-              <strong>{a.title}</strong>
-              <b aria-hidden="true">↗</b>
-            </a>
-          ))}
-        </section>
-      )}
-      {s.related && (
-        <section className="section">
-          <span className="kicker">Explore related solutions</span>
-          {s.related.map((slug) => services.find((r) => r.slug === slug)!).map((r) => (
-            <a className="storyRow" key={r.slug} href={sitePath("/" + r.slug + "/")}>
-              <span>{r.line}</span>
-              <strong>{r.name}</strong>
-              <b aria-hidden="true">↗</b>
-            </a>
-          ))}
-        </section>
-      )}
-      {s.slug === "experience-centers" && (
-        <section className="section">
-          <h2>Planning your centre.</h2>
-          <details>
-            <summary>Can an existing space be upgraded?</summary>
-            <p>
-              We assess the room, existing infrastructure and visitor journey to
-              identify suitable changes.
-            </p>
-          </details>
-          <details>
-            <summary>Can Morph deliver the full installation?</summary>
-            <p>
-              Our team covers strategy, design, content, software and
-              integration. The agreed scope defines delivery and handover.
-            </p>
-          </details>
-        </section>
-      )}
-      {s.slug === "ai-film-production" && (
-        <section className="section">
-          <h2>Production questions.</h2>
-          <details>
-            <summary>Can a production combine AI and live action?</summary>
-            <p>
-              Yes. We choose the technique shot by shot around the brief and the
-              visual direction.
-            </p>
-          </details>
-          <details>
-            <summary>How is a film priced?</summary>
-            <p>
-              Scope, shot complexity, formats and deliverables determine the
-              estimate.
-            </p>
-          </details>
-        </section>
-      )}
+      <Breadcrumbs items={[[record.name, "/" + copy.slug + "/"]]} />
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "Service", name: record.name, description: copy.lede, url: absoluteUrl("/" + copy.slug + "/"), provider: { "@id": absoluteUrl("/#organization") } }} />
+      <PageHero
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        lede={copy.lede}
+        name={copy.name}
+        cta={copy.cta}
+        image={"/stills/" + copy.image + ".webp"}
+        alt={copy.name + " portfolio still"}
+        chip={copy.name}
+      />
+      {copy.blocks.map((b, i) => <Section b={b} i={i} key={i} />)}
+      <Closing title={copy.closing.title} cta={copy.closing.cta} />
     </>
   );
 }

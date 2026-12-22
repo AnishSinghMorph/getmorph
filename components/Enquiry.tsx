@@ -69,23 +69,23 @@ export default function Enquiry() {
       </label>
       <div className="formGrid">
         <label>
-          Name
-          <input required name="name" autoComplete="name" />
+          Your name
+          <input required name="name" autoComplete="name" placeholder="Full name" />
         </label>
         <label>
           Company
-          <input required name="company" autoComplete="organization" />
+          <input required name="company" autoComplete="organization" placeholder="Company or brand" />
         </label>
         <label>
           Work email
-          <input required type="email" name="email" autoComplete="email" />
+          <input required type="email" name="email" autoComplete="email" placeholder="Your business email" />
         </label>
         <label>
-          Phone (optional)
-          <input type="tel" name="phone" autoComplete="tel" />
+          Phone
+          <input type="tel" name="phone" autoComplete="tel" placeholder="Optional" />
         </label>
         <label>
-          I’m interested in
+          What are you exploring?
           <select
             name="service"
             value={service}
@@ -100,7 +100,7 @@ export default function Enquiry() {
           </select>
         </label>
         <label>
-          Timeline
+          When do you need it?
           <select name="timeline">
             <option>Still exploring</option>
             <option>Within 3 months</option>
@@ -110,12 +110,12 @@ export default function Enquiry() {
         </label>
       </div>
       <label>
-        Project brief
+        Tell us about the project
         <textarea
           required
           name="message"
-          rows={4}
-          placeholder="What would you like to create?"
+          rows={5}
+          placeholder="A few lines about your idea, audience, objectives, timeline and any existing references."
         />
       </label>
       {project && <p>Project reference · {project}</p>}
@@ -126,20 +126,19 @@ export default function Enquiry() {
           <a href={sitePath("/privacy/")}>Privacy notice</a>
         </span>
       </label>
-      <button className="pill primary" disabled={state === "sending"}>
+      <button className="btn orange" disabled={state === "sending"}>
         {state === "sending"
           ? "Sending…"
-          : emailEnquiries
-            ? "Open email draft ↗"
-            : "Send enquiry ↗"}
+          : "Send your brief"}
+        <span className="arr" aria-hidden="true"><i>↗</i><i>↗</i></span>
       </button>
       <p role="status">
         {state === "draft"
-          ? "Send your draft in your email app to complete the enquiry."
+          ? "Your email draft is ready. Review it in your email app and send when you’re ready."
           : state === "sent"
-            ? "Thank you. Your enquiry has been sent."
+            ? "Thanks for sharing your idea. Your enquiry has been received."
             : state === "error"
-              ? "Your enquiry could not be sent. Try again or email hello@getmorph.com."
+              ? "We couldn’t send your enquiry. Please try again or email hello@getmorph.com."
               : ""}
       </p>
     </form>

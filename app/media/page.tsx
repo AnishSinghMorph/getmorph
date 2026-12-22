@@ -1,94 +1,57 @@
 import { sitePath } from "../../lib/site";
-import CollectionHero from "../../components/CollectionHero";
 import content from "../../lib/collections.json";
+import { media as s } from "../../lib/copy";
+import { PageHero, Head, Btn, Closing } from "../../components/Blocks";
 export const metadata = {
   title: "LED displays and product catalogue",
+  description: s.lede,
   alternates: { canonical: "/media/" },
 };
 export default function Media() {
   return (
     <>
-      <CollectionHero
-        label="Illuminum / Displays"
-        title="Every pixel matters."
-        description="Modular LED displays for retail, exhibition halls and architectural installations. Compare the surface, viewing distance and pixel pitch for your space."
-        image="/stills/light.webp"
-        alt="A curved LED stage in a ballroom"
-      >
-        <a className="lineLink" href="#series">
-          Explore the series ↓
-        </a>
-      </CollectionHero>
-      <section className="section">
-        <div className="sectionHead">
-          <h2>Display formats.</h2>
-        </div>
-        <div className="grid3 catalogue">
-          {[
-            "Indoor LED",
-            "Outdoor LED",
-            "Custom LED",
-            "Transparent LED",
-            "Flexible LED",
-            "GOB LED",
-          ].map((name, i) => (
-            <figure key={name}>
-              <img
-                alt=""
-                loading="lazy"
-                src={sitePath("/collection-media/product_" + (i + 1) + ".webp")}
-              />
-              <figcaption>{name}</figcaption>
+      <PageHero eyebrow={s.eyebrow} title={s.title} lede={s.lede} name="LED catalogue" cta={["Explore the display series", "#series"]} image="/stills/light.webp" alt="A curved LED stage in a ballroom" chip="Illuminum by Morph" />
+      <section className="section tight">
+        <Head title="Display formats" />
+        <div className="tiles">
+          {s.formats.map(([name, body], i) => (
+            <figure className="tile" key={name} style={{ margin: 0 }}>
+              <div className="tileImg"><img alt="" loading="lazy" src={sitePath("/collection-media/product_" + (i + 1) + ".webp")} /></div>
+              <figcaption className="tileBody"><h3>{name}</h3><p>{body}</p></figcaption>
             </figure>
           ))}
         </div>
       </section>
-      <section className="section" id="series">
-        <h2>Product series.</h2>
-        {content.series.map((s) => (
-          <details key={s.name}>
-            <summary>{s.name}</summary>
-            <div className="specRow">
-              <img loading="lazy" src={sitePath(s.image)} alt={s.name} />
-              <div>
-                <p>{s.description}</p>
-                {s.sizes.map((size) => (
-                  <p key={size}>{size}</p>
-                ))}
-                <a
-                  className="lineLink"
-                  href={sitePath(
-                    "/contact/?project=" + encodeURIComponent(s.name),
-                  )}
-                >
-                  Enquire about this series ↗
-                </a>
+      <section className="section tight" id="series">
+        <Head title="Product series" />
+        <div className="specs">
+          {content.series.map((x) => (
+            <details key={x.name}>
+              <summary>{x.name}</summary>
+              <div className="specRow">
+                <img loading="lazy" src={sitePath(x.image)} alt={x.name} />
+                <div>
+                  <p>{x.description}</p>
+                  {x.sizes.map((size) => <p key={size}>{size}</p>)}
+                  <a className="textLink" href={sitePath("/contact/?project=" + encodeURIComponent(x.name))}>Discuss a display ↗</a>
+                </div>
               </div>
-            </div>
-          </details>
-        ))}
-      </section>
-      <section className="section what">
-        <h2>Indoor or outdoor?</h2>
-        <div>
-          <p>
-            Choose pixel pitch around the closest viewing position. Indoor
-            modules can be assembled to match the screen dimensions. Outdoor
-            installations also need brightness, weather protection and service
-            access.
-          </p>
-          <a
-            className="lineLink"
-            href={sitePath("/insights/led-or-projection/")}
-          >
-            Read the display guide ↗
-          </a>
-          <br />
-          <a className="lineLink" href={sitePath("/warranty/")}>
-            Warranty and field support ↗
-          </a>
+            </details>
+          ))}
         </div>
       </section>
+      <section className="panel dark section intro">
+        <div className="left"><span className="eyebrow">Illuminum</span></div>
+        <div className="right" data-reveal>
+          <h2 className="h2">Choose for the space<span className="dot">.</span></h2>
+          <p className="lede">{s.choose}</p>
+          <div className="btns">
+            <Btn href="/insights/led-or-projection/" tone="light">Read the display guide</Btn>
+            <Btn href="/warranty/" tone="ghost">Warranty & field support</Btn>
+          </div>
+        </div>
+      </section>
+      <Closing title={s.closing.title} cta={s.closing.cta} />
     </>
   );
 }

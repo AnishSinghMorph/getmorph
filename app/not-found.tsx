@@ -1,12 +1,4 @@
-import { sitePath } from "../lib/site";
+import { PageHero } from "../components/Blocks";
 export default function Missing() {
-  return (
-    <section className="section">
-      <span className="kicker">404</span>
-      <h1>Page not found.</h1>
-      <a className="pill primary" href={sitePath("/")}>
-        Back to Morph ↗
-      </a>
-    </section>
-  );
+  return <PageHero eyebrow="404" title="Page not found" lede="This page has moved or never existed." cta={["Back to Morph", "/"]} />;
 }

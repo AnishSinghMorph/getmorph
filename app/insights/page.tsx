@@ -1,34 +1,38 @@
 import { sitePath } from "../../lib/site";
-import { articles, audiences } from "../../lib/content";
+import { articles } from "../../lib/content";
+import { insightsPage as s, articleCopy } from "../../lib/copy";
+import { PageHero } from "../../components/Blocks";
 export const metadata = {
   title: "Studio insights",
+  description: s.lede,
   alternates: { canonical: "/insights/" },
 };
 export default function Insights() {
   return (
-    <section className="section">
-      <span className="kicker">Insights</span>
-      <h1>
-        A source of industry knowledge, not only a service provider<span>.</span>
-      </h1>
-      <div className="grid3">
-        {articles.map((a) => (
-          <a
-            className="workCard"
-            key={a.slug}
-            href={sitePath("/insights/" + a.slug + "/")}
-          >
-            <div className="crop">
-              <img src={sitePath("/stills/" + a.image + ".webp")} alt="" />
-            </div>
-            <small>
-              {a.topic}
-              {audiences[a.slug] ? " · For " + audiences[a.slug].charAt(0).toLowerCase() + audiences[a.slug].slice(1) : ""}
-            </small>
-            <h3>{a.title} ↗</h3>
-          </a>
-        ))}
-      </div>
-    </section>
+    <>
+      <PageHero eyebrow={s.eyebrow} title={s.title} lede={s.lede}>
+        <ul className="chips">
+          {s.topics.map((t) => <li key={t} className="chipTag line">{t}</li>)}
+        </ul>
+      </PageHero>
+      <section className="section tight" style={{ paddingTop: 0 }}>
+        <div className="tiles">
+          {articles.map((a) => {
+            const c = articleCopy[a.slug];
+            return (
+              <a className="tile" key={a.slug} href={sitePath("/insights/" + a.slug + "/")}>
+                <div className="tileImg"><img src={sitePath("/stills/" + a.image + ".webp")} alt="" loading="lazy" /></div>
+                <div className="tileBody">
+                  <span className="mono muted">{c.eyebrow}</span>
+                  <h3>{c.title}</h3>
+                  <p>{c.intro}</p>
+                  <span className="textLink" style={{ justifySelf: "start", marginTop: 8 }}>Explore an idea ↗</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,44 +1,41 @@
 import { sitePath } from "../../lib/site";
-import CollectionHero from "../../components/CollectionHero";
 import content from "../../lib/collections.json";
+import { illuminum as s } from "../../lib/copy";
+import { PageHero, Head, Title, Closing } from "../../components/Blocks";
 export const metadata = {
   title: "Illuminum",
+  description: s.lede,
   alternates: { canonical: "/concept/" },
 };
 export default function Concept() {
   return (
     <>
-      <CollectionHero
-        label="Morph / Illuminum"
-        title="Light in motion."
-        description="Illuminum brings moving images to façades, shopfronts and public spaces. Morph develops the idea, creates the content and engineers the display."
-        image="/collection-media/vision_bg.webp"
-        alt="Illuminum architectural display concept"
-      >
-        <a href={sitePath("/media/")} className="lineLink">
-          See the LED catalogue ↗
-        </a>
-      </CollectionHero>
-      <section className="section">
-        <h2>Building the installation.</h2>
-        <div className="grid3 catalogue">
-          {content.concept.map((c) => (
-            <figure key={c.title}>
-              <img loading="lazy" src={sitePath(c.image)} alt="" />
-              <figcaption>{c.title}</figcaption>
-              <p>{c.body}</p>
+      <PageHero eyebrow={s.eyebrow} title={s.title} lede={s.lede} name="Illuminum" cta={["See the LED catalogue", "/media/"]} image="/collection-media/vision_bg.webp" alt="Illuminum architectural display concept" chip="Illuminum" />
+      <section className="section tight">
+        <Head title="Three elements. One installation" />
+        <div className="tiles">
+          {s.elements.map(([h, p], i) => (
+            <figure className="tile" key={h} style={{ margin: 0 }}>
+              <div className="tileImg"><img loading="lazy" src={sitePath(content.concept[i].image)} alt="" /></div>
+              <figcaption className="tileBody"><span className="mono muted">{String(i + 1).padStart(2, "0")}</span><h3>{h}</h3><p>{p}</p></figcaption>
             </figure>
           ))}
         </div>
       </section>
-      <section className="section what">
-        <h2>Spaces we design for.</h2>
-        <ul className="typeList">
-          {content.uses.map((u) => (
-            <li key={u}>{u}</li>
-          ))}
+      <section className="panel dark section twoCol">
+        <div><Title text="Where light comes to life" split /></div>
+        <ul className="tagCloud" style={{ alignContent: "start" }}>
+          {s.places.map((u) => <li key={u}>{u}</li>)}
         </ul>
       </section>
+      <section className="section tight intro">
+        <div className="left"><span className="eyebrow">Illuminum</span></div>
+        <div className="right" data-reveal>
+          <Title text="Design meets engineering" split />
+          <p className="lede">{s.design}</p>
+        </div>
+      </section>
+      <Closing title={s.closing.title} cta={s.closing.cta} />
     </>
   );
 }

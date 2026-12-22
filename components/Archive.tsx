@@ -2,7 +2,7 @@
 import { flushSync } from "react-dom";
 import { useState, useEffect } from "react";
 import { services, projects } from "../lib/content";
-import { WorkCard } from "./Work";
+import { WorkCard } from "./Blocks";
 export default function Archive() {
   const [filter, setFilter] = useState("");
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function Archive() {
       <p className="count" aria-live="polite">
         {filtered.length} projects
       </p>
-      <div className="grid3">
+      <div className="cards">
         {filtered.map((p) => (
           <WorkCard p={p} key={p.slug} />
         ))}

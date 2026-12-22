@@ -12,8 +12,8 @@ export default function EventGallery() {
   const current = gallery[index];
   const dialog = useRef<HTMLDialogElement>(null);
   return (
-    <section className="section" id="fabrication">
-      <h2>Inside the installations.</h2>
+    <section className="section tight" id="fabrication">
+      <div className="head"><h2 className="h2">Built in-house. Built for the stage<span className="dot">.</span></h2></div>
       <div className="filters">
         {[...new Set(["all", ...content.gallery.map((x) => x.category)])].map(
           (cat) => (
@@ -30,19 +30,18 @@ export default function EventGallery() {
           ),
         )}
       </div>
-      <div className="grid3 catalogue">
+      <div className="tiles">
         {gallery.map((g, i) => (
           <button
-            className="galleryItem"
+            className="tile"
             key={g.image}
             onClick={() => {
               setIndex(i);
               dialog.current?.showModal();
             }}
           >
-            <img src={sitePath(g.image)} loading="lazy" alt={g.alt} />
-            <strong>{g.title}</strong>
-            <small>{g.place}</small>
+            <span className="tileImg"><img src={sitePath(g.image)} loading="lazy" alt={g.alt} /></span>
+            <span className="tileBody"><h3>{g.title}</h3><small>{g.place}</small></span>
           </button>
         ))}
       </div>
