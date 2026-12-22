@@ -1,36 +1,38 @@
 "use client";
 import { useState } from "react";
 import { sitePath } from "../lib/site";
-import { disciplines } from "../lib/copy";
-import { Btn } from "./Blocks";
+import { disciplines, homeZ } from "../lib/copy";
 
+// Numbered rows; the active one opens to show its copy, tags and a taller image.
 export default function ServiceSwitcher() {
-  const [i, setI] = useState(0);
-  const d = disciplines[i];
+  const [open, setOpen] = useState(0);
   return (
-    <div className="switcher">
-      <ol aria-label="Disciplines">
-        {disciplines.map((x, n) => (
-          <li key={x.slug}>
-            <button aria-pressed={i === n} onClick={() => setI(n)} onPointerEnter={() => setI(n)}>
-              <small>{String(n + 1).padStart(2, "0")}</small>
-              {x.name}
+    <ol className="svc">
+      {homeZ.services.items.map(([name, body, tags], n) => {
+        const d = disciplines[n];
+        return (
+        <li key={d.slug} className={open === n ? "on" : undefined} onPointerEnter={() => setOpen(n)}>
+          <div className="svcText">
+            <button aria-expanded={open === n} aria-controls={"svc-" + n} onClick={() => setOpen(n)}>
+              <span className="num">{String(n + 1).padStart(2, "0")}</span>
+              <h3>{name}</h3>
             </button>
-          </li>
-        ))}
-      </ol>
-      <div className="media">
-        <img key={d.slug} src={sitePath("/stills/" + d.image + ".webp")} alt={d.name + " portfolio still"} />
-        <span className="chipTag">{String(i + 1).padStart(2, "0")} — {d.name}</span>
-      </div>
-      <div className="copy" aria-live="polite">
-        <h3>{d.title}<span>.</span></h3>
-        <p>{d.body}</p>
-        <ul className="chips">
-          {d.tags.map((t) => <li className="chipTag line" key={t}>{t}</li>)}
-        </ul>
-        <Btn href={"/" + d.slug + "/"}>{d.cta}</Btn>
-      </div>
-    </div>
+            <div className="svcBody" id={"svc-" + n}>
+              <div>
+                <p>{body}</p>
+                <span className="capLabel">Capabilities</span>
+                <ul className="chips">
+                  {tags.map((t) => <li className="chipTag dark" key={t}>{t}</li>)}
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div className="svcImg">
+            <img src={sitePath("/stills/" + d.image + ".webp")} alt={name + " portfolio still"} loading="lazy" />
+          </div>
+        </li>
+        );
+      })}
+    </ol>
   );
 }

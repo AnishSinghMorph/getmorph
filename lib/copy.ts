@@ -506,3 +506,95 @@ export const footer = {
   ] as [string, Link[]][],
   socials: [["LinkedIn", "https://www.linkedin.com/company/getmorph/"], ["YouTube", "https://www.youtube.com/@illuminum_media"], ["Instagram", "https://www.instagram.com/morph.digital.solutions/"]] as Link[],
 };
+
+// Home page copy for the Zephyr layout (Morph_Zephyr_Website_Content.pdf).
+export const homeZ = {
+  kicker: "Your creative technology partner",
+  title: "Creative thinking. Real-world impact.",
+  lede: "We combine storytelling, immersive experiences and emerging technology to help ambitious brands communicate, connect and create what’s next.",
+  row: ["AI Filmmaking", "Immersive Experiences", "Creative Technology"],
+  about: {
+    label: "About the studio",
+    title: "An integrated approach to extraordinary experiences.",
+    body: "We are a creative technology company helping brands unlock new possibilities through filmmaking, experience engineering and intelligent digital solutions.",
+    more: "Our strength lies in bringing creative and technical expertise together, transforming ideas into experiences that inspire and engage.",
+    stats: [["2009", "Established"], ["1,000+", "Projects delivered"], ["100+", "Brands worldwide"]] as [string, string][],
+  },
+  clients: { label: "Clients", title: "Trusted by ambitious brands.", body: "Working with global enterprises and forward-thinking organisations to bring meaningful ideas to life." },
+  portfolio: {
+    label: "Our portfolio",
+    title: "Ideas transformed. Experiences delivered.",
+    body: "A selection of projects where creativity, innovation and technology come together.",
+    items: [
+      ["wipro-silicon-valley-innovation-centre", "Wipro", "Enterprise Innovation Centre"],
+      ["baxter-experiences", "Baxter", "Healthcare Experience Centre"],
+      ["etihad-etihad-guest", "Etihad", "Etihad Guest, UAE"],
+    ] as [string, string, string][],
+    cta: ["Explore all projects", "/case-studies/"] as Link,
+  },
+  services: {
+    label: "What we do",
+    title: "Expertise that connects creativity and technology.",
+    items: [
+      ["Films & AI Filmmaking", "Compelling visual storytelling that combines cinematic craftsmanship with the possibilities of artificial intelligence.", ["Corporate films", "Generative AI films", "Traditional filmmaking", "Hybrid production", "Animation"]],
+      ["Immersive Experiences & Events", "Engaging physical and digital environments designed to transform how audiences discover, interact and experience brands.", ["Experience centres", "Innovation centres", "Immersive installations", "Exhibitions & events", "Turnkey execution"]],
+      ["Digital & AI Technology", "Intelligent technology solutions designed to create more interactive, intuitive and engaging experiences.", ["AI applications", "Extended reality", "Interactive installations", "Digital twins", "Simulations"]],
+    ] as [string, string, string[]][],
+    cta: ["Explore our services", "/services/"] as Link,
+  },
+  engagement: {
+    label: "Built around your requirements",
+    title: "The right expertise for every ambition.",
+    items: [
+      ["Project-based", "Specialised creative or technology solutions for a defined requirement."],
+      ["Integrated solutions", "Multiple disciplines working together on a unified experience."],
+      ["End-to-end execution", "Complete project delivery from research and conceptualisation to implementation."],
+    ] as [string, string][],
+    cta: ["Discuss your project", "/contact/"] as Link,
+  },
+  process: {
+    label: "Our process",
+    title: "From possibility to progress.",
+    steps: [
+      ["Discover", "We understand your business, objectives, audience and challenges."],
+      ["Strategise", "We establish a clear creative and technical roadmap aligned with your goals."],
+      ["Create", "We develop concepts, visual experiences, content and technology solutions."],
+      ["Deliver", "We integrate, test and execute the experience with attention to every detail."],
+    ] as [string, string][],
+  },
+  why: {
+    label: "Why Morph?",
+    title: "Better together. Stronger by design.",
+    points: ["Multidisciplinary expertise", "Creative and technical integration", "End-to-end project execution", "Emerging technology capabilities", "Global project experience"],
+    body: "One team bringing together the expertise needed to transform complex ideas into compelling experiences.",
+  },
+  tech: {
+    label: "Future-ready capabilities",
+    title: "Exploring technology. Expanding possibilities.",
+    body: "We leverage emerging technologies to develop new ways for businesses to communicate, engage and innovate.",
+    items: ["Generative AI", "Spatial Computing", "AI Filmmaking", "Digital Twins", "Conversational AI", "Gesture Recognition", "Computer Vision", "Projection Mapping", "Advanced LED Displays", "AI Digital Humans", "Simulation & Gamification", "Real-time 3D & XR"],
+    cta: ["Explore our technology", "/emerging-technologies/"] as Link,
+  },
+  faq: {
+    label: "Frequently asked questions",
+    title: "Everything you need to know.",
+    items: [
+      ["What services does Morph offer?", "We specialise in filmmaking, immersive experiences and AI-powered digital technologies."],
+      ["Do you provide complete project execution?", "Yes. We bring together strategy, design, content, technology and implementation."],
+      ["Do you work with international clients?", "Yes. Based in Bengaluru, we work with brands and enterprises worldwide."],
+      ["How much does a project cost?", "Project requirements, scope and technical complexity determine the investment. We can discuss a tailored proposal based on your brief."],
+    ] as [string, string][],
+  },
+  insights: {
+    label: "Ideas & perspectives",
+    title: "Exploring the future of experiences.",
+    body: "Discover new perspectives on creative technology, filmmaking, artificial intelligence and experience engineering.",
+    cta: ["Read our insights", "/insights/"] as Link,
+  },
+  closing: {
+    label: "Let’s work together",
+    title: "Your vision. Our expertise.",
+    body: "Let’s create something meaningful. Tell us about your next project and discover what we can achieve together.",
+    cta: ["Start a conversation", "/contact/"] as Link,
+  },
+};

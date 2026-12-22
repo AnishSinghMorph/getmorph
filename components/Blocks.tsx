@@ -73,19 +73,36 @@ export function Head({ eyebrow, title, body, cta, as = "h2" }: { eyebrow?: strin
   );
 }
 
-export function WorkCard({ p, wide = false, title }: { p: Project; wide?: boolean; title?: string }) {
+export function WorkCard({ p, wide = false, title, category }: { p: Project; wide?: boolean; title?: string; category?: string }) {
   const c = projectCopy[p.slug];
   return (
     <a className={"card" + (wide ? " wide" : "")} href={sitePath("/case-studies/" + p.slug + "/")} data-reveal>
       <img loading="lazy" src={sitePath(p.image)} alt={p.client + " — " + p.scope} style={{ viewTransitionName: "case-" + p.slug }} />
-      <span className="chipTag tl">{p.scope}</span>
-      <span className="chipTag dark tr">{p.place}</span>
       <span className="bl">
-        <span className="mono">{p.client}</span>
         <h3>{title ?? c?.title ?? p.scope}</h3>
+        {!category && <span>{p.client}, {p.place}</span>}
       </span>
-      <span className="go" aria-hidden="true">↗</span>
+      <span className="br">{category ?? p.scope}</span>
     </a>
+  );
+}
+
+export function ArticleCards({ slugs }: { slugs: string[] }) {
+  return (
+    <div className="posts">
+      {slugs.map((slug) => {
+        const a = articles.find((x) => x.slug === slug);
+        const c = articleCopy[slug];
+        if (!a || !c) return null;
+        return (
+          <a key={slug} href={sitePath("/insights/" + slug + "/")} data-reveal>
+            <span className="postImg"><img src={sitePath("/stills/" + a.image + ".webp")} alt="" loading="lazy" /></span>
+            <h3>{c.title}</h3>
+            <span>{c.eyebrow}</span>
+          </a>
+        );
+      })}
+    </div>
   );
 }
 
@@ -143,13 +160,18 @@ export function Faq({ items }: { items: [string, string][] }) {
   );
 }
 
-export function Closing({ title, body, cta, tone = "orange" }: { title: string; body?: string; cta: Link; tone?: "orange" | "dark" }) {
+export function Closing({ title, body, cta, tone = "orange", eyebrow = "Let’s talk", email = false }: { title: string; body?: string; cta: Link; tone?: "orange" | "dark"; eyebrow?: string; email?: boolean }) {
   return (
     <section className={"panel section closing " + tone}>
-      <span className="eyebrow">Let’s talk</span>
+      <span className="eyebrow">{eyebrow}</span>
       <Title text={title} className="big" split />
       <div className="foot">
-        {body ? <p className="lede">{body}</p> : <span className="mono">hello@getmorph.com — +91 7568 7568 00</span>}
+        {body ? (
+          <div className="closingText">
+            <p className="lede">{body}</p>
+            {email && <a className="closingMail" href="mailto:hello@getmorph.com">hello@getmorph.com</a>}
+          </div>
+        ) : <span className="mono">hello@getmorph.com — +91 7568 7568 00</span>}
         <Btn href={cta[1]} tone={tone === "orange" ? "" : "light"}>{cta[0]}</Btn>
       </div>
     </section>

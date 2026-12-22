@@ -120,9 +120,8 @@ export function startMotion() {
     });
     const hero = root.querySelector(".hero");
     if (hero) {
-      gsap.from(hero.querySelectorAll(".heroSide > *, .heroRow, .eyebrow"), { y: 24, opacity: 0, duration: 1, stagger: 0.08, delay: 0.35, ease: "power3.out", clearProps: "transform,opacity" });
-      gsap.from(hero.querySelector(".heroMark img"), { yPercent: 60, duration: 1.4, delay: 0.2, ease: "expo.out", clearProps: "transform" });
-      gsap.to(hero.querySelector(".heroMark"), { yPercent: 30, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+      gsap.from(hero.querySelectorAll(".heroKicker, .heroLede, .heroList li"), { y: 24, opacity: 0, duration: 1, stagger: 0.07, delay: 0.35, ease: "power3.out", clearProps: "transform,opacity" });
+      gsap.fromTo(hero.querySelector(".heroBg"), { scale: 1.5 }, { scale: 1.32, duration: 2.2, ease: "expo.out" });
     }
   }, root);
   return () => {

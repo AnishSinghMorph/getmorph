@@ -1,0 +1,4 @@
+:HL["/getmorph/v2/_next/static/css/b2b0a719b91842e1.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"case-studies","h":96,"c":"$Q2"}]]
+0:{"b":"YHkAsr65V2Sf60JBs0JV1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

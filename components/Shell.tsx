@@ -14,11 +14,14 @@ export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [hide, setHide] = useState(false);
+  const [top, setTop] = useState(true);
+  const isHome = path === "/" || path === sitePath("/");
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     let last = scrollY;
     const onScroll = () => {
       const y = scrollY;
+      setTop(y < 60);
       if (y > 240 && y > last + 4) setHide(true);
       else if (y < last - 4) setHide(false);
       last = y;
@@ -39,7 +42,7 @@ export function Header() {
   const here = (url: string) => (path?.startsWith(sitePath(url)) || path?.startsWith(url) ? "page" : undefined);
   return (
     <>
-      <header className={"nav" + (hide && !open ? " hide" : "")}>
+      <header className={"nav" + (hide && !open ? " hide" : "") + (isHome && top && !open ? "" : " solid")}>
         <a className="logo" href={sitePath("/")} aria-label="Morph home">
           <Spark />
           <img src={sitePath("/wordmark.svg")} width="83" height="19" alt="Morph" />
@@ -108,16 +111,26 @@ function Themes() {
 export function Footer() {
   return (
     <footer>
+      <div className="footHead">
+        <div className="footMark" aria-hidden="true">
+          <img src={sitePath("/wordmark.svg")} alt="" width="1200" height="276" />
+          <sup>®</sup>
+        </div>
+        <div className="contactLines">
+          <a href="mailto:hello@getmorph.com">hello@getmorph.com</a>
+          <a href="tel:+917568756800">+91 7568 7568 00</a>
+        </div>
+      </div>
       <div className="footTop">
         <div className="about">
           <h2>{footer.title}</h2>
           <b>{footer.company}</b>
           <span>{footer.line}</span>
           <span>{footer.where}</span>
-          <div className="contactLines">
-            <a href="mailto:hello@getmorph.com">hello@getmorph.com</a>
-            <a href="tel:+917568756800">+91 7568 7568 00</a>
-          </div>
+          <a className="btn light" href={sitePath("/contact/")}>
+            Let’s talk
+            <span className="arr" aria-hidden="true"><i>↗</i><i>↗</i></span>
+          </a>
         </div>
         <div className="footCols">
           {footer.columns.map(([label, links]) => (
@@ -136,13 +149,10 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="footBar mono">
+      <div className="footBar">
         <span>© Morph Digital Solutions</span>
         <a href={sitePath("/privacy/")}>Privacy notice</a>
         <Themes />
-      </div>
-      <div className="footMark" aria-hidden="true">
-        <img src={sitePath("/wordmark.svg")} alt="" width="1200" height="276" />
       </div>
     </footer>
   );
