@@ -1,6 +1,6 @@
-:HL["/getmorph/_next/static/css/ba46c49eedc583c9.css","style"]
+:HL["/getmorph/_next/static/css/6f1bb448740e8343.css","style"]
 :HL["/getmorph/stills/work-12.webp","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"blr-pulse-app-promotion","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"case-studies","h":96,"c":"$Q2"}]]
-0:{"b":"3SFjvIG-S-SWKghRc-MsL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"-yiPY8_DIV82M_q6foJXz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
