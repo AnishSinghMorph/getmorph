@@ -7,6 +7,7 @@ import Clients from "../components/Clients";
 import ServiceSwitcher from "../components/ServiceSwitcher";
 import Method from "../components/Method";
 import Showreel from "../components/Showreel";
+import Voices from "../components/Voices";
 import { StructuredData } from "../components/StructuredData";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -150,6 +151,8 @@ export default function Home() {
         </div>
         <Faq items={home.faq} />
       </section>
+
+      <Voices />
 
       <Closing title={home.closing.title} body={home.closing.body} cta={home.closing.cta} />
     </>
