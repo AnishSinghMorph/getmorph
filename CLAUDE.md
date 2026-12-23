@@ -23,6 +23,32 @@ Morph Digital Solutions (Bengaluru, India; Dubai studio) makes AI/brand films, i
 
 v2, v3 and lab are prebuilt static files in `public/v2/`, `public/v3/` and `public/lab/`, so every normal build carries them unchanged. All three are `noindex` and are not in the sitemap. Do not edit them by hand. To rebuild one: check out its commit in a worktree, run `npm ci` there (v3 needs its own install, because its fonts are no longer in main's node_modules), build with `NEXT_PUBLIC_BASE_PATH=/getmorph/v2` (or `/v3`), remove `lab/`, `sitemap.xml` and `robots.txt` from that build, add `<meta name="robots" content="noindex"/>` to every HTML file, then replace the folder in `public/`.
 
+## v2, v3 and lab in detail
+
+**/v2/ — the Kontra design** (added 2026-12-22)
+- The whole site as it was at main commit `34a8f55`: Kontra layout, Kontra PDF wording, plus the two-row "The work speaks." carousel. That carousel is in the current site too.
+- Built from that commit with `NEXT_PUBLIC_BASE_PATH=/getmorph/v2`; the static output is stored in `public/v2/` (about 32 MB).
+- It used the hosted-form mode, like the live site.
+
+**/v3/ — the original design** (added 2026-12-23)
+- The whole site as it was at main commit `57cd4b8`, just before the Kontra redesign (`0ba7190`). Headline "Creating what's NXT+", built from the positioning brief and the wireframe.
+- Built from that commit with `NEXT_PUBLIC_BASE_PATH=/getmorph/v3`; the static output is stored in `public/v3/` (about 31 MB).
+- That commit uses the Barlow Condensed and Instrument Sans fonts, so it needs its own `npm ci` in its worktree; linking main's node_modules fails.
+
+**/lab/ — the animation lab** (added 2026-12-14)
+- Plain HTML in `public/lab/`, with no Next.js involved. `index.html` is the gallery and links to seven prototypes:
+  - `shatter-v20.html` — Glass shatter
+  - `grass-v4.html` — Living field
+  - `ocean-v2.html` — Mirror × Ocean
+  - `city-v12.html` — The city that builds itself
+  - `inside-morph.html` — Inside Morph
+  - `world-underneath.html` — The World Underneath
+  - `experience-centre.html` — The Experience Centre (its media is in `ec-media/`)
+- The `.jpg` files in `public/lab/` are real Morph stills that the prototypes use.
+- The originals came from a brainstorm folder in the old `getmorph.com` repo. The copies here are now the ones to edit: change the file in `public/lab/`, keep its links relative, and redeploy.
+
+The live root, v2 and v3 are three separate copies of the site. A change to the main site does **not** affect v2 or v3. Only change them if the user asks.
+
 ## Design history (newest first)
 
 1. **Zephyr (current).** Reference: https://zephyr-studio.webflow.io/. Cream paper (`--paper #faf7e8`), black rounded panels, orange accent (`--orange #f26b2b`), mint hero headline (`--mint`), Archivo font, pill buttons with an orange dot, section labels as "• Label".
