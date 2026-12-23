@@ -1,0 +1,13 @@
+:HL["/getmorph/v3/_next/static/css/123a0a68a46bba09.css","style"]
+:HL["/getmorph/v3/stills/lab.webp","image"]
+:HL["/getmorph/v3/stills/light.webp","image"]
+:HL["/getmorph/v3/stills/work-20.webp","image"]
+:HL["/getmorph/v3/stills/work-3.webp","image"]
+:HL["/getmorph/v3/stills/spatial.webp","image"]
+:HL["/getmorph/v3/stills/work-19.webp","image"]
+:HL["/getmorph/v3/stills/entrance.webp","image"]
+:HL["/getmorph/v3/stills/work-10.webp","image"]
+:HL["/getmorph/v3/stills/work-15.webp","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"insights","h":96,"c":"$Q2"}]]
+0:{"b":"2q0OAFfaO7O8ZjI_7f5Ik","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
